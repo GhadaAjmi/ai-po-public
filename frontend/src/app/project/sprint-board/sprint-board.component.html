@@ -1,0 +1,96 @@
+<section class="db-section active">
+
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Sprint Board</h1>
+      <p class="section-sub">Sprints réels générés par l'IA (Delivery), avancement réel des stories.</p>
+    </div>
+  </div>
+
+  <p class="sb-hint" *ngIf="!loading && sprints.length === 0">
+    Aucun sprint disponible. Lance et valide la phase Delivery pour en générer.
+  </p>
+
+  <ng-container *ngIf="sprints.length > 0">
+
+    <div class="sb-tabs">
+      <button
+        class="sb-tab"
+        *ngFor="let sprint of sprints; let i = index"
+        [class.active]="i === selectedSprintIndex"
+        (click)="selectSprint(i)">
+        {{ sprint.name }}
+      </button>
+    </div>
+
+    <div class="sb-kpis" *ngIf="selectedSprint as sprint">
+      <div class="sb-kpi">
+        <span>Sprint</span>
+        <strong>{{ sprint.name }}</strong>
+        <small>{{ sprint.goal }}</small>
+      </div>
+
+      <div class="sb-kpi">
+        <span>Prévu</span>
+        <strong>{{ plannedPoints }} pts</strong>
+        <small>{{ sprint.stories.length }} stories</small>
+      </div>
+
+      <div class="sb-kpi">
+        <span>Réalisé</span>
+        <strong>{{ completedPoints }} pts</strong>
+        <small>terminé</small>
+      </div>
+
+      <div class="sb-kpi">
+        <span>Progression</span>
+        <strong>{{ progressPercent }}%</strong>
+        <small>réelle</small>
+      </div>
+    </div>
+
+    <div class="sb-charts">
+      <div class="sb-chart-panel">
+        <h3>Vélocité par sprint</h3>
+        <p>Points prévus vs réellement terminés, tous sprints Delivery.</p>
+        <div class="sb-chart-box">
+          <canvas id="sprintVelocityChart"></canvas>
+        </div>
+      </div>
+
+      <div class="sb-chart-panel">
+        <h3>Répartition par statut</h3>
+        <p>Stories du sprint sélectionné, par statut réel.</p>
+        <div class="sb-chart-box small">
+          <canvas id="sprintStatusChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="board">
+      <div class="board-column" *ngFor="let col of columns">
+        <div class="column-title">
+          <span>{{ col.title }}</span>
+          <strong>{{ storiesFor(col.status).length }}</strong>
+        </div>
+
+        <div class="task-card" *ngFor="let story of storiesFor(col.status)" [class.done]="col.status === 'DONE'">
+          <div class="task-top">
+            <span class="priority-tag" [ngClass]="'priority-' + (story.priority | lowercase)">{{ story.priority }}</span>
+          </div>
+
+          <h4>{{ story.title }}</h4>
+
+          <div class="task-meta">
+            <span>{{ story.epic_title }}</span>
+            <strong>{{ story.story_points }} pts</strong>
+          </div>
+
+          <span class="tag-pill" *ngIf="story.assignee">{{ story.assignee.full_name }}</span>
+        </div>
+      </div>
+    </div>
+
+  </ng-container>
+
+</section>

@@ -1,0 +1,276 @@
+.epic-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.epic-kpi,
+.epic-card {
+  background: var(--sf);
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+}
+
+.epic-kpi {
+  padding: 16px;
+}
+
+.epic-kpi span {
+  display: block;
+  font-size: .72rem;
+  color: var(--tx3);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 6px;
+}
+
+.epic-kpi strong {
+  display: block;
+  color: var(--tx);
+  font-size: 1.35rem;
+}
+
+.epic-kpi small {
+  color: var(--tx3);
+  font-size: .74rem;
+}
+
+.epic-toolbar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.epic-search {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--sf);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 0 12px;
+}
+
+.epic-search i {
+  color: var(--tx3);
+}
+
+.epic-search input,
+.epic-toolbar select {
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--tx);
+  padding: 11px 4px;
+  width: 100%;
+  font-size: .84rem;
+}
+
+.epic-toolbar select {
+  width: 190px;
+  background: var(--sf);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 11px 12px;
+}
+
+.epic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.epic-card {
+  padding: 16px;
+}
+
+.epic-card-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.epic-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.epic-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.epic-id {
+  color: var(--pur);
+  font-size: .7rem;
+  font-weight: 900;
+  font-family: monospace;
+  margin-bottom: 3px;
+}
+
+.epic-main h3 {
+  margin: 0;
+  color: var(--tx);
+  font-size: .98rem;
+  line-height: 1.35;
+}
+
+.epic-desc {
+  color: var(--tx3);
+  font-size: .8rem;
+  line-height: 1.55;
+  margin: 0 0 12px;
+}
+
+.epic-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  color: var(--tx3);
+  font-size: .76rem;
+  margin-bottom: 14px;
+}
+
+.epic-meta span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.priority-tag {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: .68rem;
+  font-weight: 800;
+}
+
+.priority-high {
+  color: #ef4444;
+  background: rgba(239, 68, 68, .1);
+}
+
+.priority-medium {
+  color: #f59e0b;
+  background: rgba(245, 158, 11, .12);
+}
+
+.priority-low {
+  color: #94a3b8;
+  background: rgba(148, 163, 184, .12);
+}
+
+.progress-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--tx3);
+  font-size: .76rem;
+  margin-bottom: 7px;
+}
+
+.progress-top strong {
+  color: var(--tx);
+}
+
+.progress-bar {
+  height: 8px;
+  background: rgba(148, 163, 184, .16);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-bar div {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.epic-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.epic-stats div {
+  background: rgba(255,255,255,.03);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+}
+
+.epic-stats strong {
+  display: block;
+  color: var(--tx);
+  font-size: 1rem;
+}
+
+.epic-stats span {
+  color: var(--tx3);
+  font-size: .68rem;
+}
+
+.features-list {
+  border-top: 1px solid var(--bd);
+  padding-top: 12px;
+}
+
+.features-list h4 {
+  margin: 0 0 8px;
+  color: var(--tx);
+  font-size: .82rem;
+}
+
+.feature-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  color: var(--tx3);
+  font-size: .76rem;
+}
+
+.feature-item strong {
+  font-size: .68rem;
+  font-weight: 800;
+}
+
+.feature-done {
+  color: #34d399;
+}
+
+.feature-progress {
+  color: #f59e0b;
+}
+
+.feature-todo {
+  color: #94a3b8;
+}
+
+.empty-epics {
+  text-align: center;
+  color: var(--tx3);
+  padding: 28px;
+}
+
+@media (max-width: 950px) {
+  .epic-kpis,
+  .epic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .epic-toolbar {
+    flex-direction: column;
+  }
+
+  .epic-toolbar select {
+    width: 100%;
+  }
+}

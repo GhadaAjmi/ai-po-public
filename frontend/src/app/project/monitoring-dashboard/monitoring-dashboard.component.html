@@ -1,0 +1,211 @@
+<section class="db-section active">
+
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Monitoring — Résultats détaillés</h1>
+      <p class="section-sub">Retour complet et explicite des 3 agents Monitoring (KPI, Adoption, Risques), sur des métriques réelles.</p>
+    </div>
+
+    <span class="bst" [class]="statusClass()" *ngIf="run">{{ statusLabel() }}</span>
+  </div>
+
+  <p class="md-hint" *ngIf="!loading && !run">
+    Aucune run Monitoring générée pour ce projet. Rends-toi dans l'atelier Monitoring pour en lancer une.
+  </p>
+
+  <div class="md-error" *ngIf="run?.status === PipelineStatus.FAILED">
+    <i class="fa-solid fa-triangle-exclamation"></i> {{ run?.error }}
+  </div>
+
+  <ng-container *ngIf="output as out">
+
+    <!-- ============================================================ -->
+    <!-- MÉTRIQUES RÉELLES (calculées, pas générées par le LLM)        -->
+    <!-- ============================================================ -->
+    <div class="md-real-header">
+      <span class="md-real-badge"><i class="fa-solid fa-database"></i> RÉEL — base de données</span>
+    </div>
+
+    <div class="md-kpis" *ngIf="out.real_metrics as m">
+      <div class="md-kpi">
+        <span>Stories terminées</span>
+        <strong>{{ m.done_stories }} / {{ m.total_stories }}</strong>
+        <small>{{ m.completion_rate_pct }}% réel</small>
+      </div>
+
+      <div class="md-kpi">
+        <span>Points livrés</span>
+        <strong>{{ m.completed_points }} / {{ m.total_points }}</strong>
+        <small>story points</small>
+      </div>
+
+      <div class="md-kpi">
+        <span>Vélocité moyenne</span>
+        <strong>{{ m.average_velocity }}</strong>
+        <small>pts / sprint</small>
+      </div>
+
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- RETOURS RÉELS (feedback + sprint review/retro, captés en      -->
+    <!-- réunion, jamais générés par un LLM)                           -->
+    <!-- ============================================================ -->
+    <div class="md-feedback-block" *ngIf="out.real_feedback as fb">
+      <div class="md-feedback-head">
+        <i class="fa-solid fa-comments"></i>
+        <h3>Retours réels captés en réunion</h3>
+        <span class="md-agent-count">{{ fb.feedback_insights.length + fb.review_retro_meetings.length }} source(s)</span>
+      </div>
+      <p class="md-feedback-sub">
+        Automatiquement récupérés (insights FEEDBACK + réunions Sprint Review/Retrospective) — c'est ce qui doit ancrer en priorité l'estimation d'adoption ci-dessous.
+      </p>
+
+      <div class="md-feedback-list" *ngIf="fb.feedback_insights.length || fb.review_retro_meetings.length">
+        <div class="md-feedback-item" *ngFor="let f of fb.feedback_insights">
+          <span class="md-feedback-tag">FEEDBACK</span>
+          <div>
+            <strong>{{ f.title }}</strong>
+            <p>{{ f.description }}</p>
+            <small>Réunion : {{ f.meeting_title }}</small>
+          </div>
+        </div>
+
+        <div class="md-feedback-item" *ngFor="let r of fb.review_retro_meetings">
+          <span class="md-feedback-tag">{{ r.meeting_type === 'SPRINT_REVIEW' ? 'REVIEW' : 'RETRO' }}</span>
+          <div>
+            <strong>{{ r.meeting_title }}</strong>
+            <p>{{ r.summary }}</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="md-hint" *ngIf="!fb.feedback_insights.length && !fb.review_retro_meetings.length">
+        Aucun retour capté en réunion pour ce projet — l'agent Adoption se rabat sur une pure projection.
+      </p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- GRAPHIQUES                                                    -->
+    <!-- ============================================================ -->
+    <div class="md-charts">
+      <div class="md-chart-panel">
+        <h3><i class="fa-solid fa-chart-column" style="color:var(--pur)"></i> Points par sprint</h3>
+        <p>Prévu vs réellement terminé, sur tous les sprints Delivery.</p>
+        <div class="md-chart-box">
+          <canvas id="monVelocityChart"></canvas>
+        </div>
+        <p class="md-hint" *ngIf="!out.real_metrics?.sprints?.length">Aucun sprint disponible.</p>
+      </div>
+
+      <div class="md-chart-panel">
+        <h3><i class="fa-solid fa-chart-pie" style="color:#f87171"></i> Risques par sévérité</h3>
+        <p>Répartition des risques identifiés par niveau d'impact.</p>
+        <div class="md-chart-box small">
+          <canvas id="monRiskChart"></canvas>
+        </div>
+        <p class="md-hint" *ngIf="!out.risks?.length">Aucun risque identifié.</p>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- AGENT 1 : KPI                                                 -->
+    <!-- ============================================================ -->
+    <div class="md-agent-section">
+      <div class="md-agent-header">
+        <i class="fa-solid fa-gauge-high"></i>
+        <h2>Agent KPI</h2>
+        <span class="md-agent-count">{{ out.kpis.length }} indicateur(s)</span>
+      </div>
+
+      <div class="md-kpi-cards" *ngIf="out.kpis.length">
+        <div class="md-kpi-card" *ngFor="let kpi of out.kpis">
+          <div class="md-kpi-card-top">
+            <span>{{ kpi.name }}</span>
+            <i [class]="trendIcon(kpi.trend)"></i>
+          </div>
+          <strong>{{ kpi.value }}</strong>
+          <small>{{ kpi.trend }}</small>
+        </div>
+      </div>
+      <p class="md-hint" *ngIf="!out.kpis.length">Aucun KPI généré par l'agent.</p>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- AGENT 2 : ADOPTION                                            -->
+    <!-- ============================================================ -->
+    <div class="md-agent-section">
+      <div class="md-agent-header">
+        <i class="fa-solid fa-chart-line"></i>
+        <h2>Agent Adoption</h2>
+        <span class="md-estime-badge">ESTIMÉ</span>
+      </div>
+
+      <p class="md-disclaimer">
+        <i class="fa-solid fa-circle-info"></i>
+        Estimation qualitative — aucune donnée d'usage réelle (analytics produit) n'est disponible dans cette application. Ancrée sur les retours réels captés en réunion ci-dessus quand ils existent, sinon une pure projection.
+      </p>
+
+      <div class="md-adoption-banner">
+        <i class="fa-solid fa-users"></i>
+        <span>{{ out.adoption_rate_estimate || 'Non estimée' }}</span>
+      </div>
+
+      <div class="md-adoption-columns">
+        <div class="md-adoption-col md-adoption-blockers">
+          <h4><i class="fa-solid fa-hand"></i> Freins à l'adoption</h4>
+          <ul *ngIf="out.adoption_blockers?.length">
+            <li *ngFor="let b of out.adoption_blockers">{{ b }}</li>
+          </ul>
+          <p class="md-hint" *ngIf="!out.adoption_blockers?.length">Aucun frein identifié.</p>
+        </div>
+
+        <div class="md-adoption-col md-adoption-recos">
+          <h4><i class="fa-solid fa-lightbulb"></i> Recommandations</h4>
+          <ul *ngIf="out.adoption_recommendations?.length">
+            <li *ngFor="let r of out.adoption_recommendations">{{ r }}</li>
+          </ul>
+          <p class="md-hint" *ngIf="!out.adoption_recommendations?.length">Aucune recommandation.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================================ -->
+    <!-- AGENT 3 : RISK MONITORING                                     -->
+    <!-- ============================================================ -->
+    <div class="md-agent-section">
+      <div class="md-agent-header">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <h2>Agent Risk Monitoring</h2>
+        <span class="md-agent-count">{{ out.risks.length }} risque(s)</span>
+      </div>
+
+      <div class="md-risk-grid" *ngIf="out.risks.length">
+        <div class="md-risk-card" *ngFor="let risk of out.risks" [class]="severityClass(risk.impact)">
+          <div class="md-risk-head">
+            <strong>{{ risk.title }}</strong>
+            <span class="md-risk-category">{{ risk.category }}</span>
+          </div>
+
+          <div class="md-risk-badges">
+            <span class="bst" [class]="severityClass(risk.impact) === 'sev-high' ? 'failed' : (severityClass(risk.impact) === 'sev-medium' ? 'progress' : 'todo')">
+              Impact {{ risk.impact }}
+            </span>
+            <span class="bst" [class]="severityClass(risk.probability) === 'sev-high' ? 'failed' : (severityClass(risk.probability) === 'sev-medium' ? 'progress' : 'todo')">
+              Probabilité {{ risk.probability }}
+            </span>
+          </div>
+
+          <p class="md-risk-mitigation"><i class="fa-solid fa-shield-halved"></i> {{ risk.mitigation }}</p>
+        </div>
+      </div>
+      <p class="md-hint" *ngIf="!out.risks.length">Aucun risque post-livraison identifié.</p>
+    </div>
+
+    <p class="md-sources" *ngIf="out.intake_sources?.length">
+      <i class="fa-solid fa-layer-group"></i> Sources combinées pour cette analyse : {{ out.intake_sources.join(' · ') }}
+    </p>
+
+  </ng-container>
+
+</section>

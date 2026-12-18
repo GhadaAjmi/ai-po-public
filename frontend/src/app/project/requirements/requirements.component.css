@@ -1,0 +1,353 @@
+.req-card {
+  background: var(--bg2);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  padding: 20px 22px;
+  max-width: 760px;
+  margin-bottom: 20px;
+}
+
+.req-card-title {
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--tx);
+  margin: 0 0 14px;
+}
+
+.req-source-block {
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--bd);
+}
+
+.req-source-block:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.req-field-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--tx2);
+  margin-bottom: 10px;
+}
+
+.req-field-label i {
+  color: var(--pur);
+}
+
+.req-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.req-check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  font-size: .82rem;
+  color: var(--tx2);
+  cursor: pointer;
+}
+
+.req-check-item:hover {
+  border-color: rgba(139, 92, 246, .4);
+}
+
+.req-check-item input[type="checkbox"] {
+  accent-color: var(--pur, #8b5cf6);
+  cursor: pointer;
+}
+
+.req-textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--tx);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: .85rem;
+  resize: vertical;
+  margin-bottom: 4px;
+}
+
+.req-textarea:focus {
+  outline: none;
+  border-color: rgba(139, 92, 246, .5);
+}
+
+.req-hint {
+  color: var(--tx3);
+  font-size: .78rem;
+  font-style: italic;
+  margin: 8px 0 0;
+}
+
+.req-sources-used {
+  color: var(--tx3);
+  font-size: .78rem;
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.req-sources-used i {
+  color: var(--pur);
+}
+
+.req-upload-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border: 1px dashed var(--bd);
+  border-radius: 10px;
+  color: var(--tx3);
+  font-size: .82rem;
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+
+.req-upload-btn:hover {
+  border-color: var(--pur);
+  color: var(--tx);
+}
+
+.req-launch-btn {
+  font-size: .85rem;
+}
+
+.req-result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.req-error {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(248, 113, 113, .1);
+  color: #f87171;
+  font-size: .82rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.req-section-title {
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--tx3);
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.req-section-title i {
+  color: var(--pur);
+}
+
+.req-agent-block {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--bd);
+}
+
+.req-agent-block:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* Product Vision */
+.req-vision-card {
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+}
+
+.req-vision-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--tx);
+  font-size: .95rem;
+  margin-bottom: 8px;
+}
+
+.req-tagline {
+  color: var(--tx3);
+  font-size: .8rem;
+  font-style: italic;
+}
+
+.req-vision-card p {
+  margin: 6px 0;
+  color: var(--tx2);
+  font-size: .82rem;
+}
+
+.req-value-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.req-value-item {
+  background: rgba(52, 211, 153, .12);
+  color: #34d399;
+  border-radius: 100px;
+  padding: 3px 10px;
+  font-size: .74rem;
+}
+
+.req-personas {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.req-persona {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: .82rem;
+  color: var(--tx2);
+}
+
+.req-persona i {
+  color: var(--pur);
+  margin-top: 2px;
+}
+
+.req-persona-actions {
+  color: var(--tx3);
+  font-size: .76rem;
+}
+
+/* Business Requirements / Stories / AC */
+.req-requirement {
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+
+.req-requirement-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--tx);
+  font-size: .87rem;
+}
+
+.req-requirement > p {
+  margin: 6px 0 10px;
+  color: var(--tx3);
+  font-size: .8rem;
+}
+
+.req-story {
+  margin: 10px 0 0 14px;
+  padding: 8px 12px;
+  border-left: 2px solid var(--bd);
+}
+
+.req-story-title {
+  color: var(--tx2);
+  font-size: .82rem;
+  font-weight: 600;
+}
+
+.req-story-fmt {
+  color: var(--tx3);
+  font-size: .78rem;
+  margin-top: 2px;
+}
+
+.req-ac-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  color: var(--tx3);
+  font-size: .76rem;
+}
+
+/* NFR */
+.req-nfr-category {
+  margin-bottom: 12px;
+}
+
+.req-nfr-title {
+  color: var(--tx2);
+  font-size: .84rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.req-nfr-list {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--tx3);
+  font-size: .8rem;
+}
+
+/* Risks */
+.req-risk {
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.req-risk-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--tx);
+  font-size: .85rem;
+}
+
+.req-risk-badges {
+  display: flex;
+  gap: 6px;
+}
+
+.req-risk p {
+  margin: 6px 0 0;
+  color: var(--tx3);
+  font-size: .8rem;
+}
+
+/* Couleurs des badges de statut, locales a ce composant */
+.bst.todo { background: rgba(148, 163, 184, .14); color: var(--tx3); }
+.bst.progress { background: rgba(251, 191, 36, .14); color: #fbbf24; }
+.bst.done { background: rgba(52, 211, 153, .15); color: #34d399; }
+.bst.failed { background: rgba(248, 113, 113, .14); color: #f87171; }

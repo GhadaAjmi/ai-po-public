@@ -1,0 +1,150 @@
+<div id="arch-page">
+
+  <!-- NAVBAR -->
+  <nav id="nbar" class="scr">
+    <div class="container">
+      <div class="d-flex align-items-center justify-content-between w-100">
+
+        <a routerLink="/" class="d-flex align-items-center gap-2"
+           style="font-size:1.2rem;font-weight:700;color:var(--tx)">
+          <div class="logo-i">
+            <i class="fa-solid fa-brain"></i>
+          </div>
+          <span class="nav-title">AI Product Owner</span>
+        </a>
+
+        <div class="d-flex align-items-center gap-2">
+          <button
+            class="boc d-flex align-items-center justify-content-center"
+            (click)="onThemeToggle()"
+            style="width:38px;height:38px;padding:0;border-radius:12px"
+            aria-label="Changer le thème">
+            <i class="fa-solid fa-circle-half-stroke"></i>
+          </button>
+
+          <a routerLink="/" class="boc px-3 py-2 d-flex align-items-center gap-2">
+            <i class="fa-solid fa-arrow-left fa-sm"></i>
+            Retour à l'accueil
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header class="arch-hero">
+    <div class="container">
+      <p class="arch-eyebrow arch-rv">Architecture</p>
+      <h1 class="arch-rv">Comment fonctionne AI Product Owner</h1>
+      <p class="arch-hero-sub arch-rv">
+        19 agents IA, répartis sur 5 phases séquentielles, orchestrés par LangGraph.
+        Chaque phase ne fait que proposer — rien n'est jamais écrit dans vos données tant
+        que vous, le Product Owner, n'avez pas explicitement validé.
+      </p>
+
+      <div class="arch-phase-strip arch-rv">
+        <ng-container *ngFor="let p of phases; let last = last">
+          <a [href]="'#' + p.id" class="arch-phase-pill" [style.--pc]="p.color">
+            <i class="fa-solid" [class]="p.icon"></i>
+            {{ p.title }}
+          </a>
+          <i class="fa-solid fa-arrow-right arch-phase-arrow" *ngIf="!last"></i>
+        </ng-container>
+      </div>
+    </div>
+  </header>
+
+  <!-- PHASES -->
+  <section class="arch-phase-section arch-rv" *ngFor="let phase of phases" [id]="phase.id">
+    <div class="container">
+
+      <div class="arch-phase-head">
+        <div class="arch-phase-icon" [style.background]="phase.color + '1f'" [style.color]="phase.color">
+          <i class="fa-solid" [class]="phase.icon"></i>
+        </div>
+        <div>
+          <h2>{{ phase.title }}</h2>
+          <p>{{ phase.subtitle }}</p>
+        </div>
+      </div>
+
+      <div class="arch-flow">
+        <i class="fa-solid fa-diagram-project"></i>
+        {{ phase.flow }}
+      </div>
+
+      <div class="arch-agent-grid">
+        <div class="arch-agent-card" *ngFor="let agent of phase.agents" [style.--pc]="phase.color">
+          <div class="arch-agent-name">
+            <i class="fa-solid fa-robot"></i>
+            {{ agent.name }}
+          </div>
+          <p>{{ agent.role }}</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INFRASTRUCTURE PARTAGÉE -->
+  <section class="arch-infra arch-rv" id="infrastructure">
+    <div class="container">
+      <p class="arch-eyebrow">Socle technique</p>
+      <h2>Ce qui est partagé par les 19 agents</h2>
+
+      <div class="arch-infra-grid">
+        <div class="arch-infra-card">
+          <i class="fa-solid fa-diagram-project"></i>
+          <h3>LangGraph</h3>
+          <p>Chaque phase est un graphe d'agents fail-fast : si un agent échoue, la chaîne s'arrête net plutôt que de continuer sur des données incomplètes.</p>
+        </div>
+
+        <div class="arch-infra-card">
+          <i class="fa-solid fa-server"></i>
+          <h3>Ollama · Llama 3</h3>
+          <p>Un modèle de langage local (pas d'API externe), appelé via un client centralisé qui impose systématiquement une sortie structurée et le français.</p>
+        </div>
+
+        <div class="arch-infra-card">
+          <i class="fa-solid fa-database"></i>
+          <h3>ChromaDB · RAG</h3>
+          <p>Les sorties validées et les insights de réunion sont indexés en mémoire vectorielle, pour alimenter le chat projet avec le contexte réel du projet.</p>
+        </div>
+
+        <div class="arch-infra-card">
+          <i class="fa-solid fa-microphone-lines"></i>
+          <h3>Whisper</h3>
+          <p>Transcription automatique des réunions, analysées ensuite pour en extraire décisions, insights et retours utilisateurs réels.</p>
+        </div>
+
+        <div class="arch-infra-card">
+          <i class="fa-solid fa-user-check"></i>
+          <h3>Validation humaine</h3>
+          <p>Chaque run reste un brouillon tant qu'il n'est pas validé par le Product Owner — aucune donnée n'est jamais écrite en base automatiquement.</p>
+        </div>
+
+        <div class="arch-infra-card">
+          <i class="fa-solid fa-chart-simple"></i>
+          <h3>Réel vs estimé</h3>
+          <p>Chaque métrique affichée précise sa nature : calculée depuis vos vraies données, ou estimée qualitativement par un agent — jamais confondues.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="arch-cta arch-rv">
+    <div class="container text-center">
+      <h2>Prêt à essayer ?</h2>
+      <p>Créez un projet et lancez votre premier pipeline en quelques minutes.</p>
+      <button
+        class="bgrd btn px-4 py-2"
+        routerLink="/">
+        Commencer
+        <i class="fa-solid fa-arrow-right fa-sm ms-1"></i>
+      </button>
+    </div>
+  </section>
+
+</div>

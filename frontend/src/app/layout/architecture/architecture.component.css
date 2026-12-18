@@ -1,0 +1,266 @@
+#arch-page {
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+/* ---------------------------------------------------------------- */
+/* Reveal-on-scroll (meme mecanisme que la landing page)             */
+/* ---------------------------------------------------------------- */
+
+.arch-rv {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+.arch-rv.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------------------------------------------------------------- */
+/* HERO                                                              */
+/* ---------------------------------------------------------------- */
+
+.arch-hero {
+  padding: 140px 0 60px;
+  text-align: center;
+}
+
+.arch-eyebrow {
+  color: var(--pur);
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin-bottom: 10px;
+}
+
+.arch-hero h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 800;
+  color: var(--tx);
+  margin: 0 0 16px;
+}
+
+.arch-hero-sub {
+  max-width: 680px;
+  margin: 0 auto 36px;
+  color: var(--tx2);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.arch-phase-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.arch-phase-pill {
+  --pc: #8b5cf6;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: color-mix(in srgb, var(--pc) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--pc) 35%, transparent);
+  color: var(--pc);
+  border-radius: 999px;
+  padding: 8px 16px;
+  font-size: .85rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform .15s ease;
+}
+
+.arch-phase-pill:hover {
+  transform: translateY(-2px);
+}
+
+.arch-phase-arrow {
+  color: var(--tx3);
+  font-size: .78rem;
+}
+
+/* ---------------------------------------------------------------- */
+/* SECTIONS PAR PHASE                                                 */
+/* ---------------------------------------------------------------- */
+
+.arch-phase-section {
+  padding: 50px 0;
+  border-top: 1px solid var(--bd);
+  scroll-margin-top: 90px;
+}
+
+.arch-phase-head {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.arch-phase-icon {
+  flex: 0 0 auto;
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+}
+
+.arch-phase-head h2 {
+  margin: 0;
+  color: var(--tx);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.arch-phase-head p {
+  margin: 4px 0 0;
+  color: var(--tx3);
+  font-size: .9rem;
+}
+
+.arch-flow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg2);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 12px 16px;
+  color: var(--tx2);
+  font-size: .82rem;
+  margin-bottom: 22px;
+}
+
+.arch-flow i {
+  color: var(--pur);
+  flex: 0 0 auto;
+}
+
+.arch-agent-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.arch-agent-card {
+  --pc: #8b5cf6;
+  background: var(--sf);
+  border: 1px solid var(--bd);
+  border-left: 3px solid var(--pc);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.arch-agent-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tx);
+  font-weight: 700;
+  font-size: .92rem;
+  margin-bottom: 8px;
+}
+
+.arch-agent-name i {
+  color: var(--pc);
+}
+
+.arch-agent-card p {
+  margin: 0;
+  color: var(--tx2);
+  font-size: .82rem;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------------- */
+/* INFRASTRUCTURE                                                    */
+/* ---------------------------------------------------------------- */
+
+.arch-infra {
+  padding: 60px 0;
+  border-top: 1px solid var(--bd);
+  background: var(--bg2);
+  text-align: center;
+}
+
+.arch-infra h2 {
+  color: var(--tx);
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 0 0 32px;
+}
+
+.arch-infra-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+  text-align: left;
+}
+
+.arch-infra-card {
+  background: var(--sf);
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.arch-infra-card i {
+  color: var(--pur);
+  font-size: 1.3rem;
+  margin-bottom: 10px;
+  display: block;
+}
+
+.arch-infra-card h3 {
+  color: var(--tx);
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 8px;
+}
+
+.arch-infra-card p {
+  color: var(--tx3);
+  font-size: .82rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ---------------------------------------------------------------- */
+/* CTA                                                                */
+/* ---------------------------------------------------------------- */
+
+.arch-cta {
+  padding: 70px 0 90px;
+  text-align: center;
+}
+
+.arch-cta h2 {
+  color: var(--tx);
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin: 0 0 10px;
+}
+
+.arch-cta p {
+  color: var(--tx3);
+  font-size: .92rem;
+  margin: 0 0 22px;
+}
+
+@media (max-width: 700px) {
+  .arch-hero {
+    padding: 120px 0 40px;
+  }
+
+  .arch-phase-head {
+    flex-direction: column;
+    text-align: center;
+  }
+}

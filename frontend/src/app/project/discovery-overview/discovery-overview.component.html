@@ -1,0 +1,166 @@
+<section class="db-section active">
+
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Discovery — Résultats</h1>
+      <p class="section-sub">Opportunités produit, retours clients et analyse marché issus de la dernière run Discovery validée.</p>
+    </div>
+
+    <button
+      class="boc btn px-3 py-2"
+      style="font-size:.85rem"
+      [routerLink]="['/project', currentProjectId, 'discovery-lab']"
+    >
+      <i class="fa-solid fa-play me-2"></i>
+      Relancer Discovery
+    </button>
+  </div>
+
+  <div class="dov-empty" *ngIf="!loading && !run">
+    <i class="fa-solid fa-magnifying-glass-chart"></i>
+    <p>Aucune run Discovery validée pour ce projet.</p>
+    <button class="bgrd btn px-3 py-2" [routerLink]="['/project', currentProjectId, 'discovery-lab']">
+      Lancer Discovery
+    </button>
+  </div>
+
+  <ng-container *ngIf="output as out">
+
+    <!-- KPIs -->
+    <div class="dov-kpis">
+      <div class="dov-kpi">
+        <span>Opportunités</span>
+        <strong>{{ out.opportunities.length }}</strong>
+      </div>
+      <div class="dov-kpi">
+        <span>Douleurs clients (VOC)</span>
+        <strong>{{ out.voc_opportunities.length }}</strong>
+      </div>
+      <div class="dov-kpi">
+        <span>Tendances marché</span>
+        <strong>{{ out.market_trends.length }}</strong>
+      </div>
+      <div class="dov-kpi">
+        <span>Concurrents identifiés</span>
+        <strong>{{ out.market_competitors.length }}</strong>
+      </div>
+    </div>
+
+    <!-- OPPORTUNITÉS, groupées par impact -->
+    <div class="dov-block">
+      <div class="dov-block-head">
+        <i class="fa-solid fa-wand-magic-sparkles"></i>
+        <h2>Opportunités produit</h2>
+        <span class="dov-count">{{ out.opportunities.length }}</span>
+      </div>
+      <p class="dov-block-sub">Synthèse des retours clients et de l'analyse marché — priorisez par impact estimé.</p>
+
+      <div class="dov-empty-inline" *ngIf="out.opportunities.length === 0">Aucune opportunité produite.</div>
+
+      <div class="dov-impact-group" *ngFor="let group of groupedOpportunities">
+        <div class="dov-impact-label" [style.color]="impactColor(group.level)">
+          <span class="dov-impact-dot" [style.background]="impactColor(group.level)"></span>
+          {{ group.label }} ({{ group.items.length }})
+        </div>
+
+        <div class="dov-opportunity-grid">
+          <div class="dov-opportunity-card" *ngFor="let opp of group.items" [style.--ic]="impactColor(group.level)">
+            <strong>{{ opp.title }}</strong>
+            <p>{{ opp.description }}</p>
+            <div class="dov-evidence" *ngIf="opp.evidence_sources?.length">
+              <i class="fa-solid fa-quote-left"></i> {{ opp.evidence_sources.join(' · ') }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VOC + MARKET côte à côte -->
+    <div class="dov-columns">
+
+      <div class="dov-block">
+        <div class="dov-block-head">
+          <i class="fa-solid fa-comment-dots"></i>
+          <h2>Voice of Customer</h2>
+          <span class="dov-count">{{ vocOpportunities.length }}</span>
+        </div>
+        <p class="dov-block-sub">Douleurs exprimées et résultat recherché par les utilisateurs.</p>
+
+        <div class="dov-empty-inline" *ngIf="vocOpportunities.length === 0">Aucune douleur client extraite.</div>
+
+        <div class="dov-voc-card" *ngFor="let v of vocOpportunities">
+          <div class="dov-voc-pain"><i class="fa-solid fa-triangle-exclamation"></i> {{ v.pain }}</div>
+          <div class="dov-voc-outcome"><i class="fa-solid fa-arrow-right"></i> {{ v.desired_outcome }}</div>
+          <div class="dov-evidence" *ngIf="v.evidence_excerpt">
+            <i class="fa-solid fa-quote-left"></i> {{ v.evidence_excerpt }}
+          </div>
+        </div>
+      </div>
+
+      <div class="dov-block">
+        <div class="dov-block-head">
+          <i class="fa-solid fa-chart-line"></i>
+          <h2>Tendances marché</h2>
+          <span class="dov-count">{{ marketTrends.length }}</span>
+        </div>
+        <p class="dov-block-sub">Signaux marché externes, avec niveau de confiance de l'agent.</p>
+
+        <div class="dov-empty-inline" *ngIf="marketTrends.length === 0">Aucune tendance identifiée.</div>
+
+        <div class="dov-trend-card" *ngFor="let t of marketTrends">
+          <div class="dov-trend-head">
+            <span>{{ t.trend }}</span>
+            <span class="dov-confidence-val">{{ confidencePercent(t.confidence) }}%</span>
+          </div>
+          <div class="dov-confidence-bar">
+            <div [style.width.%]="confidencePercent(t.confidence)"></div>
+          </div>
+          <div class="dov-evidence">
+            <i class="fa-solid fa-link"></i> {{ t.source_type === 'WEB' ? 'Web' : 'Document' }} · {{ t.source_reference }}
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- CONCURRENTS -->
+    <div class="dov-block">
+      <div class="dov-block-head">
+        <i class="fa-solid fa-people-arrows"></i>
+        <h2>Concurrents</h2>
+        <span class="dov-count">{{ marketCompetitors.length }}</span>
+      </div>
+      <p class="dov-block-sub">Positionnement, forces et faiblesses des acteurs déjà présents sur le marché.</p>
+
+      <div class="dov-empty-inline" *ngIf="marketCompetitors.length === 0">Aucun concurrent identifié.</div>
+
+      <div class="dov-competitor-grid">
+        <div class="dov-competitor-card" *ngFor="let c of marketCompetitors">
+          <div class="dov-competitor-head">
+            <strong>{{ c.name }}</strong>
+            <span class="dov-positioning-tag" [style.color]="positioningMeta(c.positioning).color" [style.background]="positioningMeta(c.positioning).color + '1f'">
+              {{ positioningMeta(c.positioning).label }}
+            </span>
+          </div>
+          <div class="dov-competitor-meta">
+            <span><i class="fa-solid fa-users"></i> {{ c.target_segment || 'Segment non précisé' }}</span>
+            <span><i class="fa-solid fa-tag"></i> {{ c.pricing_model || 'Prix inconnu' }}</span>
+          </div>
+          <div class="dov-strengths" *ngIf="c.strengths.length">
+            <i class="fa-solid fa-plus"></i> {{ c.strengths.join(' · ') }}
+          </div>
+          <div class="dov-weaknesses" *ngIf="c.weaknesses.length">
+            <i class="fa-solid fa-minus"></i> {{ c.weaknesses.join(' · ') }}
+          </div>
+          <p class="dov-notes" *ngIf="c.notes">{{ c.notes }}</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="dov-sources" *ngIf="out.intake_sources?.length">
+      <i class="fa-solid fa-layer-group"></i> Sources combinées pour cette analyse : {{ out.intake_sources.join(' · ') }}
+    </p>
+
+  </ng-container>
+
+</section>

@@ -1,0 +1,43 @@
+<section class="db-section active">
+
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Répartition par sprint</h1>
+      <p class="section-sub">Répartition des epics (en points) sur les sprints planifiés par l'IA.</p>
+    </div>
+  </div>
+
+  <p class="sd-hint" *ngIf="!loading && sprints.length === 0">
+    Aucun sprint disponible. Lance et valide la phase Delivery pour en générer.
+  </p>
+
+  <ng-container *ngIf="sprints.length > 0">
+
+    <div class="sd-chart-panel">
+      <h3>Points par epic et par sprint</h3>
+      <p>Chaque barre est un sprint, chaque segment de couleur un epic.</p>
+      <div class="sd-chart-box">
+        <canvas id="sprintDistributionChart"></canvas>
+      </div>
+    </div>
+
+    <div class="sd-sprint-list">
+      <div class="sd-sprint-card" *ngFor="let item of breakdown">
+        <div class="sd-sprint-head">
+          <strong>{{ item.sprint.name }}</strong>
+          <span class="sd-total">{{ item.totalPoints }} pts</span>
+        </div>
+        <p class="sd-goal">{{ item.sprint.goal }}</p>
+
+        <div class="sd-epic-row" *ngFor="let epic of item.epics">
+          <span class="sd-epic-dot" [style.background]="colorFor(epic.epicTitle)"></span>
+          <span class="sd-epic-name">{{ epic.epicTitle }}</span>
+          <span class="sd-epic-meta">{{ epic.storyCount }} story(ies) · {{ epic.points }} pts</span>
+        </div>
+        <p class="sd-hint" *ngIf="item.epics.length === 0">Aucune story rattachée à un epic connu.</p>
+      </div>
+    </div>
+
+  </ng-container>
+
+</section>

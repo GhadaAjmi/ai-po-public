@@ -1,0 +1,94 @@
+.sd-hint {
+  color: var(--tx3);
+  font-size: .85rem;
+  font-style: italic;
+}
+
+.sd-chart-panel {
+  background: var(--bg2);
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.sd-chart-panel h3 {
+  margin: 0;
+  color: var(--tx);
+  font-size: 1rem;
+}
+
+.sd-chart-panel p {
+  margin: 5px 0 16px;
+  color: var(--tx3);
+  font-size: .8rem;
+}
+
+.sd-chart-box {
+  height: 320px;
+  position: relative;
+}
+
+.sd-sprint-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+
+.sd-sprint-card {
+  background: var(--bg2);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.sd-sprint-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--tx);
+  font-size: .88rem;
+  margin-bottom: 6px;
+}
+
+.sd-total {
+  color: var(--pur);
+  font-family: monospace;
+  font-size: .78rem;
+}
+
+.sd-goal {
+  color: var(--tx3);
+  font-size: .78rem;
+  margin: 0 0 12px;
+}
+
+.sd-epic-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid var(--bd);
+  font-size: .78rem;
+}
+
+.sd-epic-row:first-of-type {
+  border-top: none;
+}
+
+.sd-epic-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.sd-epic-name {
+  color: var(--tx2);
+  flex: 1;
+}
+
+.sd-epic-meta {
+  color: var(--tx3);
+  font-size: .72rem;
+}

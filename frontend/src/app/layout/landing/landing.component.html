@@ -1,0 +1,1149 @@
+  <!-- ======================== LANDING PAGE ======================== -->
+      <div id="landing">
+        <!-- NAVBAR -->
+<nav id="nbar">
+   <div class="container">
+      <div class="d-flex align-items-center justify-content-between w-100">
+
+         <!-- LOGO -->
+         <a href="#" class="d-flex align-items-center gap-2"
+            style="font-size:1.2rem;font-weight:700;color:var(--tx)">
+
+            <div class="logo-i">
+               <i class="fa-solid fa-brain"></i>
+            </div>
+
+            <span class="nav-title">AI Product Owner</span>
+
+         </a>
+
+         <!-- MENU DESKTOP -->
+         <div class="d-none d-lg-flex align-items-center gap-1 mx-auto">
+
+            <a href="#features" class="nav-link">
+               Agents IA
+            </a>
+
+            <a href="#integrations" class="nav-link">
+               Technologies
+            </a>
+
+            <a href="#how" class="nav-link">
+               Fonctionnement
+            </a>
+
+          
+
+         </div>
+
+         <!-- ACTIONS -->
+         <div class="d-flex align-items-center gap-2">
+
+            <!-- CONNEXION -->
+            <button
+               class="boc px-3 py-2 d-none d-sm-flex align-items-center gap-1"
+               data-bs-toggle="offcanvas"
+               data-bs-target="#lofc"
+               onclick="swTab('login')">
+
+               <i class="fa-regular fa-user fa-sm"></i>
+
+               Connexion
+
+            </button>
+
+            <!-- COMMENCER -->
+            <button
+               class="bgrd btn px-3 py-2 d-none d-sm-flex align-items-center gap-1"
+               data-bs-toggle="offcanvas"
+               data-bs-target="#lofc"
+               onclick="swTab('signup')">
+
+               Commencer
+
+               <i class="fa-solid fa-arrow-right fa-sm"></i>
+
+            </button>
+
+            <!-- MENU MOBILE -->
+            <button
+               class="boc d-lg-none px-2 py-2"
+               id="mbtog"
+               style="border-radius:10px">
+
+               <i class="fa-solid fa-bars" id="barIcon"></i>
+
+               <i class="fa-solid fa-xmark"
+                  id="xIcon"
+                  style="display:none"></i>
+
+            </button>
+
+         </div>
+
+      </div>
+   </div>
+</nav>
+
+<!-- MENU MOBILE -->
+<div id="mbmenu">
+
+   <a href="#features"
+      class="nav-link d-block py-3 border-bottom"
+      style="border-color:var(--bd)!important">
+
+      Agents IA
+
+   </a>
+
+   <a href="#integrations"
+      class="nav-link d-block py-3 border-bottom"
+      style="border-color:var(--bd)!important">
+
+      Technologies
+
+   </a>
+
+   <a href="#how"
+      class="nav-link d-block py-3 border-bottom"
+      style="border-color:var(--bd)!important">
+
+      Fonctionnement
+
+   </a>
+
+ 
+
+   <div class="d-flex gap-2 mt-3">
+
+      <button
+         class="boc flex-fill py-2 btn"
+         data-bs-toggle="offcanvas"
+         data-bs-target="#lofc"
+         onclick="swTab('login')">
+
+         Connexion
+
+      </button>
+
+      <button
+         class="bgrd flex-fill py-2 btn"
+         data-bs-toggle="offcanvas"
+         data-bs-target="#lofc"
+         onclick="swTab('signup')">
+
+         Commencer
+
+      </button>
+
+   </div>
+
+</div>
+
+      <!-- HERO -->
+<section id="hero">
+
+   <div class="aur aur-a" style="top:-80px;left:-120px"></div>
+   <div class="aur aur-b" style="top:180px;right:-180px"></div>
+   <div class="aur aur-a" style="bottom:-80px;left:45%;transform:translateX(-50%);opacity:.4"></div>
+
+   <div class="container position-relative" style="z-index:2">
+
+      <div class="text-center">
+
+         <!-- BADGE -->
+         <div class="afu" style="animation-delay:.05s">
+            <span class="hbadge">
+               <span class="bdot"></span>
+               Propulsé par LangGraph • LangChain • Ollama • RAG
+            </span>
+         </div>
+
+         <!-- TITRE -->
+         <h1 class="h1 afu" style="animation-delay:.12s">
+            Assistant Product Owner<br>
+            <span class="gt">Intelligent Multi-Agents</span>
+         </h1>
+
+         <!-- DESCRIPTION -->
+         <p class="mx-auto afu"
+            style="max-width:700px;font-size:clamp(.95rem,1.8vw,1.2rem);color:var(--tx2);margin-bottom:36px;animation-delay:.2s">
+
+            Transformez une simple idée en opportunités, vision produit, backlog priorisé,
+            sprints, scénarios UAT et suivi post-livraison : 5 phases orchestrées par
+            LangGraph, chacune pilotée par une équipe d'agents IA spécialisés,
+            avec la validation du Product Owner à chaque étape.
+
+         </p>
+
+         <!-- BOUTONS -->
+         <div class="d-flex align-items-center justify-content-center gap-3 flex-wrap afu"
+              style="animation-delay:.28s">
+
+            <button
+               class="bgrd btn px-4 py-3 fs-6"
+               data-bs-toggle="offcanvas"
+               data-bs-target="#lofc"
+               onclick="swTab('signup')">
+
+               Commencer maintenant
+
+            </button>
+
+            <a routerLink="/architecture"
+               class="boc btn px-4 py-3 fs-6">
+
+               <i class="fa-solid fa-diagram-project me-2"
+                  style="color:var(--pur)"></i>
+
+               Voir l'architecture
+
+            </a>
+
+         </div>
+
+         <!-- TECHNOLOGIES -->
+         <div class="mt-5 afu" style="animation-delay:.4s">
+
+            <p style="font-size:.71rem;color:var(--tx3);text-transform:uppercase;letter-spacing:.12em;margin-bottom:14px">
+
+               Technologies principales
+
+            </p>
+
+            <div class="d-flex align-items-center justify-content-center gap-4 flex-wrap">
+
+               <span class="tlog">Angular</span>
+               <span class="tlog">Django</span>
+               <span class="tlog">PostgreSQL</span>
+               <span class="tlog">LangChain</span>
+               <span class="tlog">LangGraph</span>
+               <span class="tlog">Ollama</span>
+               <span class="tlog">Whisper</span>
+               <span class="tlog">ChromaDB</span>
+
+            </div>
+
+         </div>
+
+      </div>
+
+      <!-- DASHBOARD PREVIEW -->
+      <div class="row justify-content-center mt-5">
+
+         <div class="col-lg-11 adi">
+
+            <div class="dwrap">
+
+               <div class="dtbar">
+
+                  <span class="dd" style="background:#ff5f57"></span>
+                  <span class="dd" style="background:#ffbd2e"></span>
+                  <span class="dd" style="background:#28c840"></span>
+
+                  <span class="ms-auto me-auto"
+                        style="font-size:.76rem;color:var(--tx3)">
+
+                     AI Product Owner Dashboard — Aperçu
+
+                  </span>
+
+               </div>
+
+               <div class="dgrid">
+
+                  <!-- SIDEBAR -->
+                  <div class="dside">
+
+                     <div style="font-size:.64rem;text-transform:uppercase;letter-spacing:.1em;color:var(--tx3);padding:0 10px 10px;font-weight:700">
+
+                        Product Owner IA
+
+                     </div>
+
+                     <button class="dsi on">
+                        <i class="fa-solid fa-gauge-high"></i>
+                        Tableau de bord
+                     </button>
+
+                     <button class="dsi">
+                        <i class="fa-solid fa-robot"></i>
+                        Agents IA
+                     </button>
+
+                     <button class="dsi">
+                        <i class="fa-solid fa-diagram-project"></i>
+                        Projets
+                     </button>
+
+                     <button class="dsi">
+                        <i class="fa-solid fa-list-check"></i>
+                        Backlog
+                     </button>
+
+                     <button class="dsi">
+                        <i class="fa-solid fa-brain"></i>
+                        Mémoire
+                     </button>
+
+                  </div>
+
+                  <!-- CONTENU -->
+                  <div class="p-3">
+
+                     <!-- KPI -->
+                     <div class="row g-2 mb-3">
+
+                        <div class="col-6 col-sm-3">
+                           <div class="stpill">
+                              <div style="font-size:1.4rem;font-weight:700" class="gt">
+                                 48
+                              </div>
+                              <div style="font-size:.67rem;color:var(--tx3)">
+                                 User Stories
+                              </div>
+                           </div>
+                        </div>
+
+                        <div class="col-6 col-sm-3">
+                           <div class="stpill">
+                              <div style="font-size:1.4rem;font-weight:700">
+                                 96
+                              </div>
+                              <div style="font-size:.67rem;color:var(--tx3)">
+                                 Critères d'acceptation
+                              </div>
+                           </div>
+                        </div>
+
+                        <div class="col-6 col-sm-3">
+                           <div class="stpill">
+                              <div style="font-size:1.4rem;font-weight:700">
+                                 8
+                              </div>
+                              <div style="font-size:.67rem;color:var(--tx3)">
+                                 Epics
+                              </div>
+                           </div>
+                        </div>
+
+                        <div class="col-6 col-sm-3">
+                           <div class="stpill">
+                              <div style="font-size:1.4rem;font-weight:700">
+                                 19
+                              </div>
+                              <div style="font-size:.67rem;color:var(--tx3)">
+                                 Agents IA
+                              </div>
+                           </div>
+                        </div>
+
+                     </div>
+
+                     <!-- ACTIVITE -->
+                     <div class="row g-2">
+
+                        <div class="col-sm-7">
+
+                           <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:12px;padding:14px">
+
+                              <div style="font-size:.73rem;color:var(--tx3);margin-bottom:10px;font-weight:600">
+
+                                 <i class="fa-solid fa-chart-bar me-1"></i>
+
+                                 Activité des agents IA
+
+                              </div>
+
+                              <div style="display:flex;align-items:flex-end;gap:5px;height:76px">
+
+                                 <div class="bbar" style="height:40%"></div>
+                                 <div class="bbar" style="height:65%"></div>
+                                 <div class="bbar" style="height:58%"></div>
+                                 <div class="bbar" style="height:88%"></div>
+                                 <div class="bbar" style="height:75%"></div>
+                                 <div class="bbar" style="height:100%"></div>
+                                 <div class="bbar" style="height:82%"></div>
+
+                              </div>
+
+                           </div>
+
+                        </div>
+
+                        <!-- CHAT AGENT -->
+                        <div class="col-sm-5">
+
+                           <div style="background:var(--bg3);border:1px solid var(--bd);border-radius:12px;padding:12px;height:100%;display:flex;flex-direction:column;gap:8px">
+
+                              <div style="font-size:.71rem;color:var(--tx3);font-weight:600">
+
+                                 <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pur);box-shadow:0 0 6px var(--pur);margin-right:6px;animation:bpls 2s infinite"></span>
+
+                                 Pipeline IA — Phase Requirements
+                              </div>
+
+                              <div class="cbbl cbus">
+                                 Lancer la phase Requirements pour la plateforme de gestion des stages
+                              </div>
+
+                              <div class="cbbl cbai">
+
+                                 Vision produit et 3 personas générés.
+                                 <br><br>
+                                 6 exigences métier, 12 User Stories,
+                                 36 critères d'acceptation et 4 risques.
+                                 En attente de validation du PO.
+
+                              </div>
+
+                              <div style="display:flex;gap:4px;padding:8px 12px">
+
+                                 <div class="tdot"></div>
+                                 <div class="tdot" style="animation-delay:.15s"></div>
+                                 <div class="tdot" style="animation-delay:.3s"></div>
+
+                              </div>
+
+                           </div>
+
+                        </div>
+
+                     </div>
+
+                  </div>
+
+               </div>
+
+            </div>
+
+         </div>
+
+      </div>
+
+   </div>
+
+</section> 
+       <!-- SOCIAL PROOF -->
+
+<section id="proof">
+   <div class="container">
+
+
+  <div class="lscroll">
+
+     <div class="ltrack">
+
+        <span class="lbr">Angular</span>
+        <span class="lbr">Django</span>
+        <span class="lbr">PostgreSQL</span>
+        <span class="lbr">LangChain</span>
+        <span class="lbr">LangGraph</span>
+        <span class="lbr">Ollama</span>
+        <span class="lbr">Whisper</span>
+        <span class="lbr">ChromaDB</span>
+
+        <span class="lbr">Angular</span>
+        <span class="lbr">Django</span>
+        <span class="lbr">PostgreSQL</span>
+        <span class="lbr">LangChain</span>
+        <span class="lbr">LangGraph</span>
+        <span class="lbr">Ollama</span>
+        <span class="lbr">Whisper</span>
+        <span class="lbr">ChromaDB</span>
+
+     </div>
+
+  </div>
+
+
+   </div>
+</section>
+
+<!-- PROBLEM -->
+
+<section class="sp position-relative">
+
+   <div class="aur aur-b"
+        style="top:50%;right:-200px;transform:translateY(-50%)">
+   </div>
+
+   <div class="container position-relative" style="z-index:1">
+
+
+  <div class="text-center mb-5 rv">
+
+     <span class="slbl">
+        Les Défis du Product Owner
+     </span>
+
+     <h2 class="stitle">
+        Pourquoi un <span class="gt">Product Owner IA ?</span>
+     </h2>
+
+     <p class="ssub mx-auto">
+
+        Les Product Owners passent beaucoup de temps
+        à analyser les besoins, rédiger les User Stories,
+        gérer les réunions et maintenir le backlog produit.
+
+     </p>
+
+  </div>
+
+  <div class="row g-4">
+
+     <!-- PROBLEME 1 -->
+     <div class="col-md-4 rv">
+
+        <div class="gc p-4 h-100">
+
+           <div style="width:52px;height:52px;border-radius:14px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.2);display:flex;align-items:center;justify-content:center;margin-bottom:18px">
+
+              <i class="fa-solid fa-magnifying-glass fa-lg"
+                 style="color:#f87171"></i>
+
+           </div>
+
+           <h3 class="fw-semibold fs-5 mb-2">
+              Analyse complexe des besoins
+           </h3>
+
+           <p style="font-size:.875rem;color:var(--tx2)">
+
+              Les besoins sont souvent incomplets,
+              ambigus ou contradictoires.
+              Leur analyse nécessite de nombreuses
+              réunions et validations.
+
+           </p>
+
+        </div>
+
+     </div>
+
+     <!-- PROBLEME 2 -->
+     <div class="col-md-4 rv" style="transition-delay:.1s">
+
+        <div class="gc p-4 h-100">
+
+           <div style="width:52px;height:52px;border-radius:14px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.2);display:flex;align-items:center;justify-content:center;margin-bottom:18px">
+
+              <i class="fa-solid fa-list-check fa-lg"
+                 style="color:#fbbf24"></i>
+
+           </div>
+
+           <h3 class="fw-semibold fs-5 mb-2">
+              Création du backlog chronophage
+           </h3>
+
+           <p style="font-size:.875rem;color:var(--tx2)">
+
+              Générer des Epics, des User Stories et
+              des critères d'acceptation de qualité
+              demande beaucoup de temps et d'expertise Agile.
+
+           </p>
+
+        </div>
+
+     </div>
+
+     <!-- PROBLEME 3 -->
+     <div class="col-md-4 rv" style="transition-delay:.2s">
+
+        <div class="gc p-4 h-100">
+
+           <div style="width:52px;height:52px;border-radius:14px;background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.2);display:flex;align-items:center;justify-content:center;margin-bottom:18px">
+
+              <i class="fa-solid fa-brain fa-lg"
+                 style="color:#a78bfa"></i>
+
+           </div>
+
+           <h3 class="fw-semibold fs-5 mb-2">
+              Perte des connaissances projet
+           </h3>
+
+           <p style="font-size:.875rem;color:var(--tx2)">
+
+              Les décisions prises en réunion,
+              les documents et les discussions
+              sont souvent dispersés et difficiles à retrouver.
+
+           </p>
+
+        </div>
+
+     </div>
+
+  </div>
+
+
+   </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section id="features" class="sp" style="background:var(--bg2)">
+
+   <div class="container">
+
+
+  <div class="text-center mb-5 rv">
+
+     <span class="slbl">
+        Système multi-agents
+     </span>
+
+     <h2 class="stitle">
+        19 agents IA répartis en <span class="gt">5 phases</span>
+     </h2>
+
+     <p class="ssub mx-auto">
+        Chaque phase est un graphe LangGraph qui fait collaborer plusieurs agents spécialisés.
+        Le résultat d'une phase, validé par le Product Owner, alimente la suivante.
+     </p>
+
+  </div>
+
+  <div class="row g-3">
+
+     <!-- Phase 1 · Discovery -->
+     <div class="col-md-6 col-lg-4 rv" style="transition-delay:0.00s">
+        <div class="gc p-4 h-100">
+           <div class="ftico">
+              <i class="fa-solid fa-compass"></i>
+           </div>
+
+           <h3 class="fs-5 fw-semibold mb-2">
+              Phase 1 · Discovery
+           </h3>
+
+           <p style="font-size:.875rem;color:var(--tx2)">
+              Explore le besoin et le marché, puis synthétise les opportunités produit.
+           </p>
+
+           <ul style="font-size:.82rem;color:var(--tx2);padding-left:1.1rem;margin-bottom:14px">
+                 <li class="mb-1"><span style="color:var(--tx)">Voice of Customer</span> — besoins exprimés par les clients et en réunion</li>
+                 <li class="mb-1"><span style="color:var(--tx)">Market Insight</span> — veille web vérifiée, sources contrôlées</li>
+                 <li class="mb-1"><span style="color:var(--tx)">Opportunity Synthesis</span> — déduplique et priorise les opportunités</li>
+           </ul>
+
+           <span class="ftag">
+              3 agents · VOC et Market en parallèle
+           </span>
+
+        </div>
+     </div>
+
+     <!-- Phase 2 · Requirements -->
+     <div class="col-md-6 col-lg-4 rv" style="transition-delay:0.05s">
+        <div class="gc p-4 h-100">
+           <div class="ftico">
+              <i class="fa-solid fa-file-lines"></i>
+           </div>
+
+           <h3 class="fs-5 fw-semibold mb-2">
+              Phase 2 · Requirements
+           </h3>
+
+           <p style="font-size:.875rem;color:var(--tx2)">
+              Transforme les opportunités en vision, exigences et User Stories testables.
+           </p>
+
+           <ul style="font-size:.82rem;color:var(--tx2);padding-left:1.1rem;margin-bottom:14px">
+                 <li class="mb-1"><span style="color:var(--tx)">Product Vision</span> — vision produit et personas</li>
+                 <li class="mb-1"><span style="color:var(--tx)">Business Requirements</span> — exigences métier → Epics</li>
+                 <li class="mb-1"><span style="color:var(--tx)">User Story</span> — User Stories au format standard</li>
+                 <li class="mb-1"><span style="color:var(--tx)">Acceptance Criteria</span> — critères d'acceptation vérifiables</li>
+                 <li class="mb-1"><span style="color:var(--tx)">Non-Functional</span> — performance, sécurité, fiabilité…</li>
+                 <li class="mb-1"><span style="color:var(--tx)">Risk Analysis</span> — risques projet en amont</li>
+           </ul>
+
+           <span class="ftag">
+              6 agents en chaîne
+           </span>
+
+        </div>
+     </div>
+
+     <!-- Phase 3 · Backlog -->
+     <div class="col-md-6 col-lg-4 rv" style="transition-delay:0.10s">
+        <div class="gc p-4 h-100">
+           <div class="ftico">
+              <i class="fa-solid fa-list-check"></i>
+           </div>
+
+           <h3 class="fs-5 fw-semibold mb-2">
+              Phase 3 · Backlog
+           </h3>
+
+           <p style="font-size:.875rem;color:var(--tx2)">
+              Évalue, ordonne et planifie le backlog produit.
+           </p>
+
+           <ul style="font-size:.82rem;color:var(--tx2);padding-left:1.1rem;margin-bottom:14px">
+                 <li class="mb-1"><span style="color:var(--tx)">Business Value</span> — valeur métier de chaque story</li>
+                 <li class="mb-1"><span style="color:var(--tx)">Dependency Analysis</span> — dépendances bloquantes entre stories</li>
+                 <li class="mb-1"><span style="color:var(--tx)">Prioritization</span> — ordre final du backlog</li>
+                 <li class="mb-1"><span style="color:var(--tx)">Roadmap</span> — jalons de la roadmap</li>
+           </ul>
+
+           <span class="ftag">
+              4 agents en chaîne
+           </span>
+
+        </div>
+     </div>
+
+     <!-- Phase 4 · Delivery -->
+     <div class="col-md-6 col-lg-4 rv" style="transition-delay:0.15s">
+        <div class="gc p-4 h-100">
+           <div class="ftico">
+              <i class="fa-solid fa-rocket"></i>
+           </div>
+
+           <h3 class="fs-5 fw-semibold mb-2">
+              Phase 4 · Delivery
+           </h3>
+
+           <p style="font-size:.875rem;color:var(--tx2)">
+              Prépare la livraison : sprints, affectation et tests d'acceptation.
+           </p>
+
+           <ul style="font-size:.82rem;color:var(--tx2);padding-left:1.1rem;margin-bottom:14px">
+                 <li class="mb-1"><span style="color:var(--tx)">Sprint Planning</span> — story points et découpage en sprints</li>
+                 <li class="mb-1"><span style="color:var(--tx)">Task Assignment</span> — assigné proposé selon compétences et charge</li>
+                 <li class="mb-1"><span style="color:var(--tx)">UAT</span> — scénarios de test utilisateur</li>
+           </ul>
+
+           <span class="ftag">
+              3 agents en chaîne
+           </span>
+
+        </div>
+     </div>
+
+     <!-- Phase 5 · Monitoring -->
+     <div class="col-md-6 col-lg-4 rv" style="transition-delay:0.20s">
+        <div class="gc p-4 h-100">
+           <div class="ftico">
+              <i class="fa-solid fa-chart-line"></i>
+           </div>
+
+           <h3 class="fs-5 fw-semibold mb-2">
+              Phase 5 · Monitoring
+           </h3>
+
+           <p style="font-size:.875rem;color:var(--tx2)">
+              Suit le produit après la livraison à partir de métriques réelles.
+           </p>
+
+           <ul style="font-size:.82rem;color:var(--tx2);padding-left:1.1rem;margin-bottom:14px">
+                 <li class="mb-1"><span style="color:var(--tx)">KPI</span> — indicateurs calculés sur les données du projet</li>
+                 <li class="mb-1"><span style="color:var(--tx)">Adoption</span> — adoption estimée à partir des retours réels</li>
+                 <li class="mb-1"><span style="color:var(--tx)">Risk Monitoring</span> — risques post-livraison</li>
+           </ul>
+
+           <span class="ftag">
+              3 agents en chaîne
+           </span>
+
+        </div>
+     </div>
+
+     <!-- Transverse -->
+     <div class="col-md-6 col-lg-4 rv" style="transition-delay:.25s">
+        <div class="gc p-4 h-100">
+           <div class="ftico">
+              <i class="fa-solid fa-diagram-project"></i>
+           </div>
+
+           <h3 class="fs-5 fw-semibold mb-2">
+              Capacités transverses
+           </h3>
+
+           <p style="font-size:.875rem;color:var(--tx2)">
+              Partagées par toutes les phases.
+           </p>
+
+           <ul style="font-size:.82rem;color:var(--tx2);padding-left:1.1rem;margin-bottom:14px">
+                 <li class="mb-1"><span style="color:var(--tx)">Orchestration LangGraph</span> — un graphe par phase, gestion des erreurs</li>
+                 <li class="mb-1"><span style="color:var(--tx)">Mémoire RAG</span> — ChromaDB, une base par organisation</li>
+                 <li class="mb-1"><span style="color:var(--tx)">Assistant réunions</span> — transcription Whisper, résumé, décisions, actions</li>
+                 <li class="mb-1"><span style="color:var(--tx)">Validation PO</span> — chaque résultat est validé avant d'être utilisé</li>
+           </ul>
+
+           <span class="ftag">
+              LangGraph + RAG + Whisper
+           </span>
+
+        </div>
+     </div>
+
+  </div>
+
+
+   </div>
+
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section id="how" class="sp" style="background:var(--bg3)">
+
+   <div class="container">
+
+
+  <div class="text-center mb-5 rv">
+
+     <span class="slbl">
+        Fonctionnement
+     </span>
+
+     <h2 class="stitle">
+        De l'idée à la livraison en
+        <span class="gt">3 étapes</span>
+     </h2>
+
+  </div>
+
+  <div class="row g-4">
+
+     <div class="col-md-4 rv">
+
+        <div class="gc p-4 h-100 text-center">
+
+           <div class="hnum">1</div>
+
+           <h3 class="fs-5 fw-semibold mb-2">
+              Donnez le contexte
+           </h3>
+
+           <p style="font-size:.875rem;color:var(--tx2)">
+              Décrivez le projet et ajoutez vos documents
+              et vos réunions : ils alimentent la mémoire du projet.
+           </p>
+
+        </div>
+
+     </div>
+
+     <div class="col-md-4 rv" style="transition-delay:.1s">
+
+        <div class="gc p-4 h-100 text-center">
+
+           <div class="hnum">2</div>
+
+           <h3 class="fs-5 fw-semibold mb-2">
+              Lancez une phase
+           </h3>
+
+           <p style="font-size:.875rem;color:var(--tx2)">
+              Les agents de la phase travaillent ensemble
+              (Discovery, Requirements, Backlog, Delivery, Monitoring)
+              et produisent un résultat structuré.
+           </p>
+
+        </div>
+
+     </div>
+
+     <div class="col-md-4 rv" style="transition-delay:.2s">
+
+        <div class="gc p-4 h-100 text-center">
+
+           <div class="hnum">3</div>
+
+           <h3 class="fs-5 fw-semibold mb-2">
+              Validez et enchaînez
+           </h3>
+
+           <p style="font-size:.875rem;color:var(--tx2)">
+              Vous relisez et validez le résultat :
+              il devient l'entrée de la phase suivante.
+           </p>
+
+        </div>
+
+     </div>
+
+  </div>
+
+
+   </div>
+
+</section>
+
+<!-- TECHNOLOGIES -->
+
+<section id="integrations" class="sp position-relative">
+
+   <div class="aur aur-b"
+        style="top:50%;right:-200px;transform:translateY(-50%)">
+   </div>
+
+   <div class="container position-relative" style="z-index:1">
+
+  <div class="text-center mb-5 rv">
+
+     <span class="slbl">
+        Technologies
+     </span>
+
+     <h2 class="stitle">
+        Une stack moderne basée sur
+        <span class="gt">l'IA Générative</span>
+     </h2>
+
+     <p class="ssub mx-auto">
+        Des technologies open-source performantes pour construire un système intelligent et évolutif.
+     </p>
+
+  </div>
+
+  <div class="row g-3 justify-content-center rv">
+
+     <div class="col-6 col-md-3">
+        <div class="gc p-4 text-center h-100">
+           <i class="fa-brands fa-angular fa-2x mb-3"></i>
+           <div class="fw-semibold">Angular</div>
+        </div>
+     </div>
+
+     <div class="col-6 col-md-3">
+        <div class="gc p-4 text-center h-100">
+           <i class="fa-brands fa-python fa-2x mb-3"></i>
+           <div class="fw-semibold">Django</div>
+        </div>
+     </div>
+
+     <div class="col-6 col-md-3">
+        <div class="gc p-4 text-center h-100">
+           <i class="fa-solid fa-database fa-2x mb-3"></i>
+           <div class="fw-semibold">PostgreSQL</div>
+        </div>
+     </div>
+
+     <div class="col-6 col-md-3">
+        <div class="gc p-4 text-center h-100">
+           <i class="fa-solid fa-link fa-2x mb-3"></i>
+           <div class="fw-semibold">LangChain</div>
+        </div>
+     </div>
+
+     <div class="col-6 col-md-3">
+        <div class="gc p-4 text-center h-100">
+           <i class="fa-solid fa-diagram-project fa-2x mb-3"></i>
+           <div class="fw-semibold">LangGraph</div>
+        </div>
+     </div>
+
+     <div class="col-6 col-md-3">
+        <div class="gc p-4 text-center h-100">
+           <i class="fa-solid fa-robot fa-2x mb-3"></i>
+           <div class="fw-semibold">Ollama</div>
+        </div>
+     </div>
+
+     <div class="col-6 col-md-3">
+        <div class="gc p-4 text-center h-100">
+           <i class="fa-solid fa-microphone fa-2x mb-3"></i>
+           <div class="fw-semibold">Whisper</div>
+        </div>
+     </div>
+
+     <div class="col-6 col-md-3">
+        <div class="gc p-4 text-center h-100">
+           <i class="fa-solid fa-brain fa-2x mb-3"></i>
+           <div class="fw-semibold">ChromaDB</div>
+        </div>
+     </div>
+
+  </div>
+
+
+   </div>
+
+</section>
+
+
+     
+        <!-- FINAL CTA -->
+
+<section id="cta">
+
+   <div class="aur aur-a"
+        style="top:50%;left:50%;transform:translate(-50%,-50%)">
+   </div>
+
+   <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:400px;background:radial-gradient(ellipse,rgba(139,92,246,.2),transparent 70%);pointer-events:none">
+   </div>
+
+   <div class="container position-relative" style="z-index:2">
+
+
+  <div class="rv">
+
+     <span class="hbadge mb-4 d-inline-flex">
+        <span class="bdot"></span>
+        5 phases • 19 agents IA • IA Générative
+     </span>
+
+     <h2 style="font-size:clamp(2rem,5vw,3.8rem);font-weight:700;letter-spacing:-.025em;line-height:1.1;margin-bottom:18px">
+
+        Prêt à révolutionner le rôle du<br>
+        <span class="gt">Product Owner ?</span>
+
+     </h2>
+
+     <p style="font-size:1.05rem;color:var(--tx2);max-width:650px;margin:0 auto 36px">
+
+        De la découverte du besoin au suivi après livraison,
+        une équipe d'agents IA par phase vous accompagne,
+        avec LangGraph, LangChain, Ollama et le RAG.
+
+     </p>
+
+     <div class="d-flex align-items-center justify-content-center gap-3 flex-wrap">
+
+        <button
+           class="bgrd btn px-4 py-3 fs-6"
+           data-bs-toggle="offcanvas"
+           data-bs-target="#lofc"
+           onclick="swTab('signup')">
+
+           Commencer maintenant
+
+           <i class="fa-solid fa-arrow-right ms-1"></i>
+
+        </button>
+
+        <button
+           class="boc btn px-4 py-3 fs-6"
+           routerLink="/architecture">
+
+           <i class="fa-solid fa-diagram-project me-2"></i>
+
+           Découvrir l'architecture
+
+        </button>
+
+     </div>
+
+  </div>
+
+
+   </div>
+
+</section>
+
+<!-- FOOTER -->
+
+<footer id="foot">
+
+   <div class="container">
+
+
+  <div class="row g-5 mb-5">
+
+     <div class="col-lg-4">
+
+        <a class="d-flex align-items-center gap-2 mb-3"
+           href="#"
+           style="font-size:1.15rem;font-weight:700;color:var(--tx)">
+
+           <div class="logo-i">
+              <i class="fa-solid fa-brain"></i>
+           </div>
+
+           AI Product Owner
+
+        </a>
+
+        <p style="font-size:.875rem;color:var(--tx3);line-height:1.65;max-width:320px">
+
+           Assistant Product Owner intelligent multi-agents :
+           5 phases (Discovery, Requirements, Backlog, Delivery, Monitoring),
+           mémoire RAG et assistance aux réunions.
+
+        </p>
+
+     </div>
+
+     <div class="col-6 col-md-2 fcol">
+
+        <h5>Fonctionnalités</h5>
+
+        <a href="#features">Agents IA</a>
+        <a href="#how">Fonctionnement</a>
+        <a href="#integrations">Technologies</a>
+
+     </div>
+
+     <div class="col-6 col-md-3 fcol">
+
+        <h5>Phases</h5>
+        <a href="#features">Discovery</a>
+        <a href="#features">Requirements</a>
+        <a href="#features">Backlog</a>
+        <a href="#features">Delivery</a>
+        <a href="#features">Monitoring</a>
+
+     </div>
+
+     <div class="col-6 col-md-3 fcol">
+
+        <h5>Technologies</h5>
+
+        <a href="#">Angular</a>
+        <a href="#">Django REST</a>
+        <a href="#">LangGraph</a>
+        <a href="#">LangChain</a>
+        <a href="#">Ollama</a>
+        <a href="#">PostgreSQL</a>
+
+     </div>
+
+  </div>
+
+  <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 pt-4"
+       style="border-top:1px solid var(--bd)">
+
+     <p style="font-size:.8rem;color:var(--tx3);margin:0">
+
+        © 2026 AI Multi-Agent Product Owner Assistant
+
+     </p>
+
+     <div class="d-flex gap-2">
+
+        <a href="#" class="sico">
+           <i class="fa-brands fa-github"></i>
+        </a>
+
+        <a href="#" class="sico">
+           <i class="fa-brands fa-linkedin-in"></i>
+        </a>
+
+        <a href="#" class="sico">
+           <i class="fa-solid fa-envelope"></i>
+        </a>
+
+     </div>
+
+  </div>
+
+
+   </div>
+
+</footer>
+
+</div>
+<!-- /landing -->
+
+   <app-login></app-login> 
+ 

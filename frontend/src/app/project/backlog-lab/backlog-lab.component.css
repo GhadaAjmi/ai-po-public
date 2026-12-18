@@ -1,0 +1,271 @@
+.bl-card {
+  background: var(--bg2);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  padding: 20px 22px;
+  max-width: 760px;
+  margin-bottom: 20px;
+}
+
+.bl-card-title {
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--tx);
+  margin: 0 0 14px;
+}
+
+.bl-source-block {
+  margin-bottom: 20px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--bd);
+}
+
+.bl-source-block:last-of-type {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.bl-field-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--tx2);
+  margin-bottom: 10px;
+}
+
+.bl-field-label i {
+  color: var(--pur);
+}
+
+.bl-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 12px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.bl-check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: 8px;
+  font-size: .82rem;
+  color: var(--tx2);
+  cursor: pointer;
+}
+
+.bl-check-item:hover {
+  border-color: rgba(139, 92, 246, .4);
+}
+
+.bl-check-item input[type="checkbox"] {
+  accent-color: var(--pur, #8b5cf6);
+  cursor: pointer;
+}
+
+.bl-textarea {
+  width: 100%;
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  padding: 10px 12px;
+  color: var(--tx);
+  font-family: "Space Grotesk", sans-serif;
+  font-size: .85rem;
+  resize: vertical;
+  margin-bottom: 4px;
+}
+
+.bl-textarea:focus {
+  outline: none;
+  border-color: rgba(139, 92, 246, .5);
+}
+
+.bl-hint {
+  color: var(--tx3);
+  font-size: .78rem;
+  font-style: italic;
+  margin: 8px 0 0;
+}
+
+.bl-sources-used {
+  color: var(--tx3);
+  font-size: .78rem;
+  margin: 0 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bl-sources-used i {
+  color: var(--pur);
+}
+
+.bl-upload-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border: 1px dashed var(--bd);
+  border-radius: 10px;
+  color: var(--tx3);
+  font-size: .82rem;
+  cursor: pointer;
+  transition: border-color .15s, color .15s;
+}
+
+.bl-upload-btn:hover {
+  border-color: var(--pur);
+  color: var(--tx);
+}
+
+.bl-launch-btn {
+  font-size: .85rem;
+}
+
+.bl-result-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.bl-error {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(248, 113, 113, .1);
+  color: #f87171;
+  font-size: .82rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.bl-section-title {
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--tx3);
+  margin: 0 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bl-section-title i {
+  color: var(--pur);
+}
+
+.bl-agent-block {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--bd);
+}
+
+.bl-agent-block:first-of-type {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.bl-order {
+  font-family: monospace;
+  color: var(--tx3);
+  font-size: .76rem;
+}
+
+/* Prioritization */
+.bl-story {
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.bl-story-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--tx);
+  font-size: .85rem;
+}
+
+.bl-story-badges {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bl-value {
+  color: var(--tx3);
+  font-size: .74rem;
+  font-family: monospace;
+}
+
+.bl-story p {
+  margin: 6px 0 0;
+  color: var(--tx3);
+  font-size: .8rem;
+}
+
+/* Dependencies */
+.bl-dependency {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  margin-bottom: 8px;
+  font-size: .8rem;
+  color: var(--tx2);
+}
+
+/* Roadmap */
+.bl-milestone {
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+.bl-milestone-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--tx);
+  font-size: .85rem;
+}
+
+.bl-milestone p {
+  margin: 6px 0 0;
+  color: var(--tx3);
+  font-size: .8rem;
+}
+
+.bl-milestone-stories {
+  margin-top: 8px;
+  color: var(--tx3);
+  font-size: .76rem;
+  font-style: italic;
+}
+
+/* Couleurs des badges de statut, locales a ce composant */
+.bst.todo { background: rgba(148, 163, 184, .14); color: var(--tx3); }
+.bst.progress { background: rgba(251, 191, 36, .14); color: #fbbf24; }
+.bst.done { background: rgba(52, 211, 153, .15); color: #34d399; }
+.bst.failed { background: rgba(248, 113, 113, .14); color: #f87171; }

@@ -1,0 +1,142 @@
+<!-- ══ MÉMOIRE RAG ═════════════════════════════════════ -->
+<section class="db-section" [class.active]="activeSection === 'memory'">
+
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Mémoire RAG</h1>
+      <p class="section-sub">Base de connaissances indexée dans ChromaDB — sorties validées du pipeline, réunions et documents.</p>
+    </div>
+
+    <div class="d-flex gap-2">
+      <button
+        class="boc btn px-3 py-2"
+        style="font-size:.85rem"
+        [routerLink]="['/project', currentProjectId, 'chat']"
+      >
+        <i class="fa-solid fa-comment-dots me-2"></i>
+        Interroger via le Chat projet
+      </button>
+
+      <button
+        class="bgrd btn px-3 py-2"
+        style="font-size:.85rem"
+        [routerLink]="['/project', currentProjectId, 'documents']"
+      >
+        <i class="fa-solid fa-upload me-2"></i>
+        Indexer des documents
+      </button>
+    </div>
+  </div>
+
+  <p class="memory-hint" *ngIf="!loading && !stats">Impossible de charger la mémoire du projet.</p>
+
+  <ng-container *ngIf="stats as s">
+
+    <div class="memory-kpis">
+      <div class="memory-kpi">
+        <span>Total mémoire</span>
+        <strong>{{ s.total }}</strong>
+        <small>Éléments indexés</small>
+      </div>
+
+      <div class="memory-kpi" *ngFor="let b of s.breakdown.slice(0, 3)">
+        <span>{{ b.label }}</span>
+        <strong>{{ b.count }}</strong>
+        <small>{{ getBreakdownWidth(b.count) }}% du total</small>
+      </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+      <div class="col-md-4">
+        <div class="gc p-4">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="kpi-icon" style="background:rgba(124, 119, 255, .12)">
+              <i class="fa-solid fa-database fa-xl" style="color:#7c77ff"></i>
+            </div>
+            <div>
+              <div class="fw-semibold">ChromaDB</div>
+              <div style="font-size:.75rem;color:var(--tx3)">Vector Store</div>
+            </div>
+            <span class="bst ms-auto done">Connecté</span>
+          </div>
+          <div style="font-size:.8rem;color:var(--tx2)">
+            Stockage vectoriel des sorties de pipeline validées, des réunions et des documents indexés.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="gc p-4">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="kpi-icon" style="background:rgba(34, 211, 238, .12)">
+              <i class="fa-solid fa-brain fa-xl" style="color:#22d3ee"></i>
+            </div>
+            <div>
+              <div class="fw-semibold">RAG Pipeline</div>
+              <div style="font-size:.75rem;color:var(--tx3)">Retrieval Augmented Generation</div>
+            </div>
+            <span class="bst ms-auto progress">Actif</span>
+          </div>
+          <div style="font-size:.8rem;color:var(--tx2)">
+            Recherche contextuelle dans la mémoire indexée, utilisée par le Chat projet pour répondre avec des sources réelles.
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="gc p-4">
+          <div class="d-flex align-items-center gap-3 mb-3">
+            <div class="kpi-icon" style="background:rgba(52, 211, 153, .12)">
+              <i class="fa-solid fa-box-archive fa-xl" style="color:#34d399"></i>
+            </div>
+            <div>
+              <div class="fw-semibold">Mémoire long terme</div>
+              <div style="font-size:.75rem;color:var(--tx3)">Historique projet</div>
+            </div>
+            <span class="bst ms-auto done">{{ s.total }} indexés</span>
+          </div>
+          <div style="font-size:.8rem;color:var(--tx2)">
+            Historique des décisions, justifications ("pourquoi") et résumés de réunion, par phase du pipeline.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="memory-layout">
+      <div class="memory-panel">
+        <h3>Répartition par catégorie</h3>
+
+        <div *ngIf="s.breakdown.length === 0" class="memory-empty">Rien d'indexé pour ce projet pour le moment.</div>
+
+        <div class="breakdown-item" *ngFor="let b of s.breakdown">
+          <div class="breakdown-top">
+            <span>{{ b.label }}</span>
+            <strong>{{ b.count }}</strong>
+          </div>
+
+          <div class="breakdown-bar">
+            <div
+              [style.width.%]="getBreakdownWidth(b.count)"
+              [style.background]="groupColor(b.group)"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="memory-panel">
+        <h3>Dernières entrées indexées</h3>
+
+        <div *ngIf="s.recent_entries.length === 0" class="memory-empty">Rien d'indexé pour ce projet pour le moment.</div>
+
+        <div class="memory-entry" *ngFor="let entry of s.recent_entries.slice(0, 10)">
+          <span class="memory-entry-tag" [style.color]="groupColor(entry.group)" [style.background]="groupColor(entry.group) + '1f'">
+            {{ kindLabel(entry) }}
+          </span>
+          <p>{{ entry.text }}</p>
+        </div>
+      </div>
+    </div>
+
+  </ng-container>
+
+</section>

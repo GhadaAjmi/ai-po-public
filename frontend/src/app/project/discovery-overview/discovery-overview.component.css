@@ -1,0 +1,368 @@
+/* ---------------------------------------------------------------- */
+/* EMPTY STATE                                                        */
+/* ---------------------------------------------------------------- */
+
+.dov-empty {
+  background: var(--bg2);
+  border: 1px dashed var(--bd);
+  border-radius: 16px;
+  padding: 50px 20px;
+  text-align: center;
+  color: var(--tx3);
+}
+
+.dov-empty i {
+  font-size: 2rem;
+  color: var(--pur);
+  margin-bottom: 14px;
+  display: block;
+}
+
+.dov-empty p {
+  margin: 0 0 18px;
+  font-size: .9rem;
+}
+
+.dov-empty-inline {
+  color: var(--tx3);
+  font-size: .82rem;
+  font-style: italic;
+  padding: 6px 0 14px;
+}
+
+/* ---------------------------------------------------------------- */
+/* KPIs                                                               */
+/* ---------------------------------------------------------------- */
+
+.dov-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.dov-kpi {
+  background: var(--bg2);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.dov-kpi span {
+  display: block;
+  font-size: .72rem;
+  color: var(--tx3);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 6px;
+}
+
+.dov-kpi strong {
+  display: block;
+  color: var(--tx);
+  font-size: 1.4rem;
+}
+
+/* ---------------------------------------------------------------- */
+/* BLOCKS                                                             */
+/* ---------------------------------------------------------------- */
+
+.dov-block {
+  background: var(--bg2);
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+}
+
+.dov-block-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dov-block-head i {
+  color: var(--pur);
+  font-size: 1.05rem;
+}
+
+.dov-block-head h2 {
+  margin: 0;
+  color: var(--tx);
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.dov-count {
+  margin-left: auto;
+  background: rgba(139, 92, 246, .14);
+  color: var(--pur);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: .72rem;
+  font-weight: 600;
+}
+
+.dov-block-sub {
+  color: var(--tx3);
+  font-size: .8rem;
+  margin: 5px 0 16px;
+}
+
+.dov-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.dov-columns .dov-block {
+  margin-bottom: 0;
+}
+
+/* ---------------------------------------------------------------- */
+/* OPPORTUNITÉS (groupées par impact)                                 */
+/* ---------------------------------------------------------------- */
+
+.dov-impact-group {
+  margin-top: 18px;
+}
+
+.dov-impact-group:first-of-type {
+  margin-top: 0;
+}
+
+.dov-impact-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 10px;
+}
+
+.dov-impact-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dov-opportunity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.dov-opportunity-card {
+  --ic: #8b5cf6;
+  background: rgba(255, 255, 255, .03);
+  border: 1px solid var(--bd);
+  border-left: 3px solid var(--ic);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.dov-opportunity-card strong {
+  display: block;
+  color: var(--tx);
+  font-size: .88rem;
+  margin-bottom: 6px;
+}
+
+.dov-opportunity-card p {
+  margin: 0;
+  color: var(--tx2);
+  font-size: .8rem;
+  line-height: 1.5;
+}
+
+/* ---------------------------------------------------------------- */
+/* VOICE OF CUSTOMER                                                  */
+/* ---------------------------------------------------------------- */
+
+.dov-voc-card {
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background: rgba(255, 255, 255, .03);
+}
+
+.dov-voc-pain {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--tx);
+  font-size: .85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.dov-voc-pain i {
+  color: #f87171;
+  margin-top: 2px;
+}
+
+.dov-voc-outcome {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--tx2);
+  font-size: .82rem;
+  margin-bottom: 6px;
+}
+
+.dov-voc-outcome i {
+  color: #34d399;
+  margin-top: 2px;
+}
+
+/* ---------------------------------------------------------------- */
+/* TENDANCES MARCHÉ                                                   */
+/* ---------------------------------------------------------------- */
+
+.dov-trend-card {
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  background: rgba(255, 255, 255, .03);
+}
+
+.dov-trend-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--tx);
+  font-size: .85rem;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.dov-confidence-val {
+  color: var(--pur);
+  font-size: .76rem;
+  font-weight: 700;
+}
+
+.dov-confidence-bar {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, .16);
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.dov-confidence-bar div {
+  height: 100%;
+  background: var(--grad);
+  border-radius: inherit;
+}
+
+/* ---------------------------------------------------------------- */
+/* CONCURRENTS                                                        */
+/* ---------------------------------------------------------------- */
+
+.dov-competitor-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+}
+
+.dov-competitor-card {
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, .03);
+}
+
+.dov-competitor-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.dov-competitor-head strong {
+  color: var(--tx);
+  font-size: .88rem;
+}
+
+.dov-positioning-tag {
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: .66rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.dov-competitor-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--tx3);
+  font-size: .76rem;
+  margin-bottom: 10px;
+}
+
+.dov-competitor-meta i {
+  color: var(--pur);
+  margin-right: 4px;
+}
+
+.dov-strengths,
+.dov-weaknesses {
+  font-size: .78rem;
+  margin-bottom: 4px;
+  line-height: 1.4;
+}
+
+.dov-strengths {
+  color: #34d399;
+}
+
+.dov-weaknesses {
+  color: #f87171;
+}
+
+.dov-strengths i,
+.dov-weaknesses i {
+  margin-right: 4px;
+}
+
+.dov-notes {
+  margin: 8px 0 0;
+  color: var(--tx3);
+  font-size: .76rem;
+  font-style: italic;
+}
+
+/* ---------------------------------------------------------------- */
+/* SHARED (evidence quotes, sources)                                  */
+/* ---------------------------------------------------------------- */
+
+.dov-evidence {
+  color: var(--tx3);
+  font-size: .72rem;
+  line-height: 1.4;
+}
+
+.dov-sources {
+  color: var(--tx3);
+  font-size: .76rem;
+  margin-top: 4px;
+}
+
+@media (max-width: 1000px) {
+  .dov-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dov-columns {
+    grid-template-columns: 1fr;
+  }
+}

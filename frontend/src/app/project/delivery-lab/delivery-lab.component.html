@@ -1,0 +1,152 @@
+<section class="db-section active">
+
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Delivery</h1>
+      <p class="section-sub">Sprints, assignation, scénarios UAT et statut de release — générés à partir du backlog priorisé validé.</p>
+    </div>
+  </div>
+
+  <div class="del-card" *ngIf="!backlogValidated">
+    <p class="del-hint">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      Aucune run Backlog validée pour ce projet. Lance et valide Backlog avant de pouvoir lancer Delivery.
+    </p>
+  </div>
+
+  <div class="del-card" *ngIf="backlogValidated">
+
+    <h3 class="del-card-title">Contexte additionnel (optionnel)</h3>
+
+    <div class="del-source-block">
+      <label class="del-field-label"><i class="fa-solid fa-keyboard"></i> Prompt</label>
+      <textarea
+        class="del-textarea"
+        rows="4"
+        placeholder="Contrainte de capacité, date de release visée..."
+        [(ngModel)]="promptText"></textarea>
+    </div>
+
+    <div class="del-source-block">
+      <label class="del-field-label"><i class="fa-solid fa-file-lines"></i> Cahier(s) des charges</label>
+
+      <div class="del-checklist" *ngIf="documents.length > 0">
+        <label class="del-check-item" *ngFor="let doc of documents">
+          <input
+            type="checkbox"
+            [checked]="selectedDocumentIds.has(doc.id)"
+            (change)="toggleDocument(doc.id)">
+          <span>{{ doc.title }}</span>
+        </label>
+      </div>
+      <p class="del-hint" *ngIf="documents.length === 0">Aucun document indexé pour ce projet.</p>
+
+      <label class="del-upload-btn">
+        <i class="fa-solid fa-upload me-2"></i>
+        {{ uploading ? 'Envoi en cours...' : 'Déposer un nouveau document ici' }}
+        <input type="file" hidden [disabled]="uploading" (change)="onFileSelected($event)">
+      </label>
+    </div>
+
+    <div class="del-source-block">
+      <label class="del-field-label"><i class="fa-solid fa-microphone-lines"></i> Réunion(s) déjà analysée(s)</label>
+
+      <div class="del-checklist" *ngIf="meetings.length > 0">
+        <label class="del-check-item" *ngFor="let m of meetings">
+          <input
+            type="checkbox"
+            [checked]="selectedMeetingIds.has(m.id)"
+            (change)="toggleMeeting(m.id)">
+          <span>{{ m.title }}</span>
+        </label>
+      </div>
+      <p class="del-hint" *ngIf="meetings.length === 0">Aucune réunion terminée n'est disponible pour ce projet.</p>
+    </div>
+
+    <button
+      *ngIf="canManage"
+      class="bgrd btn px-3 py-2 del-launch-btn"
+      [disabled]="!canLaunch()"
+      (click)="launch()">
+      <i class="fa-solid fa-spinner fa-spin me-2" *ngIf="launching"></i>
+      <i class="fa-solid fa-play me-2" *ngIf="!launching"></i>
+      Lancer Delivery
+    </button>
+  </div>
+
+  <div class="del-card" *ngIf="currentRun">
+
+    <div class="del-result-head">
+      <h3 class="del-card-title">Résultat</h3>
+      <span class="bst" [class]="statusClass()">{{ statusLabel() }}</span>
+    </div>
+
+    <div class="del-error" *ngIf="currentRun.status === PipelineStatus.FAILED">
+      <i class="fa-solid fa-triangle-exclamation"></i> {{ currentRun.error }}
+    </div>
+
+    <ng-container *ngIf="output() as out">
+
+      <p class="del-sources-used" *ngIf="out.intake_sources?.length">
+        <i class="fa-solid fa-layer-group"></i> Sources combinées : {{ out.intake_sources.join(' · ') }}
+      </p>
+
+      <!-- AGENT : Sprint Planning + Task Assignment -->
+      <div class="del-agent-block">
+        <h4 class="del-section-title"><i class="fa-solid fa-calendar-check"></i> Agents Sprint Planning &amp; Task Assignment ({{ out.sprints.length }} sprint(s))</h4>
+
+        <div class="del-sprint" *ngFor="let sprint of out.sprints">
+          <div class="del-sprint-head">
+            <span class="del-order">#{{ sprint.order }}</span>
+            <strong>{{ sprint.name }}</strong>
+            <span class="del-duration"><i class="fa-solid fa-clock"></i> {{ sprint.duration_days }} j</span>
+          </div>
+          <p>{{ sprint.goal }}</p>
+
+          <div class="del-story" *ngFor="let story of sprint.stories">
+            <span>{{ story.story_title }}</span>
+            <div class="del-story-meta">
+              <span class="del-points">{{ story.story_points }} pts</span>
+              <span class="del-duration">{{ story.estimated_days }} j</span>
+              <span class="del-assignee" *ngIf="assigneeFor(story.story_title) as name">
+                <i class="fa-solid fa-user"></i> {{ name }}
+              </span>
+              <span class="del-assignee del-unassigned" *ngIf="!assigneeFor(story.story_title)">
+                <i class="fa-solid fa-user-slash"></i> Non assigné
+              </span>
+            </div>
+          </div>
+        </div>
+        <p class="del-hint" *ngIf="out.sprints.length === 0">Aucun sprint généré.</p>
+      </div>
+
+      <!-- AGENT : UAT -->
+      <div class="del-agent-block">
+        <h4 class="del-section-title"><i class="fa-solid fa-vial"></i> Agent UAT ({{ out.uat_scenarios.length }})</h4>
+
+        <div class="del-uat" *ngFor="let s of out.uat_scenarios">
+          <strong>{{ s.story_title }}</strong>
+          <p>{{ s.scenario }}</p>
+          <ol class="del-uat-steps" *ngIf="s.steps?.length">
+            <li *ngFor="let step of s.steps">{{ step }}</li>
+          </ol>
+          <div class="del-uat-expected"><i class="fa-solid fa-check"></i> {{ s.expected_result }}</div>
+        </div>
+        <p class="del-hint" *ngIf="out.uat_scenarios.length === 0">Aucun scénario de test généré.</p>
+      </div>
+
+      <button
+        class="btn px-3 py-2 del-launch-btn"
+        *ngIf="canManage && currentRun.status === PipelineStatus.COMPLETED"
+        [disabled]="validating"
+        (click)="validate()">
+        <i class="fa-solid fa-spinner fa-spin me-2" *ngIf="validating"></i>
+        <i class="fa-solid fa-check me-2" *ngIf="!validating"></i>
+        Valider et appliquer les assignations
+      </button>
+
+    </ng-container>
+
+  </div>
+
+</section>

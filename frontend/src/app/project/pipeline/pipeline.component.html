@@ -1,0 +1,147 @@
+<section class="db-section active">
+
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Pipeline IA</h1>
+      <p class="section-sub">Discovery → Requirements → Backlog · génération assistée par IA, validée à chaque étape.</p>
+    </div>
+
+    <button
+      class="bgrd btn px-3 py-2"
+      style="font-size:.85rem"
+      [disabled]="isBusy()"
+      (click)="runFullPipeline()">
+      <i class="fa-solid fa-spinner fa-spin me-2" *ngIf="runningAll"></i>
+      <i class="fa-solid fa-forward me-2" *ngIf="!runningAll"></i>
+      Lancer tout le pipeline
+    </button>
+  </div>
+
+  <div class="pipeline-stepper">
+
+    <div class="pipeline-step" *ngFor="let step of steps; let i = index; let last = last">
+
+      <div class="pipeline-step-head">
+        <div class="pipeline-step-num" [class.done]="getRun(step.phase)?.status === PipelineStatus.VALIDATED">
+          <i class="fa-solid fa-check" *ngIf="getRun(step.phase)?.status === PipelineStatus.VALIDATED"></i>
+          <span *ngIf="getRun(step.phase)?.status !== PipelineStatus.VALIDATED">{{ i + 1 }}</span>
+        </div>
+        <div class="pipeline-step-connector" *ngIf="!last"></div>
+      </div>
+
+      <div class="pipeline-step-card" [class.locked]="!isUnlocked(i)">
+
+        <div class="pipeline-step-title-row">
+          <div class="pipeline-step-title">
+            <i [class]="step.icon"></i>
+            <span>{{ step.title }}</span>
+          </div>
+          <span class="bst" [class]="statusClass(getRun(step.phase)?.status)">
+            {{ statusLabel(getRun(step.phase)?.status) }}
+          </span>
+        </div>
+
+        <p class="pipeline-step-desc">{{ step.description }}</p>
+
+        <div class="pipeline-step-actions" *ngIf="isUnlocked(i)">
+          <button
+            class="bgrd btn px-3 py-2"
+            style="font-size:.85rem"
+            [disabled]="isBusy()"
+            (click)="launch(step.phase)">
+            <i class="fa-solid fa-play me-2" *ngIf="launchingPhase !== step.phase"></i>
+            <i class="fa-solid fa-spinner fa-spin me-2" *ngIf="launchingPhase === step.phase"></i>
+            {{ getRun(step.phase) ? 'Relancer' : 'Lancer' }}
+          </button>
+
+          <button
+            class="btn px-3 py-2"
+            style="font-size:.85rem"
+            *ngIf="getRun(step.phase)?.status === PipelineStatus.COMPLETED"
+            [disabled]="isBusy()"
+            (click)="validate(getRun(step.phase)!)">
+            <i class="fa-solid fa-spinner fa-spin me-2" *ngIf="validatingRunId === getRun(step.phase)?.id"></i>
+            <i class="fa-solid fa-check me-2" *ngIf="validatingRunId !== getRun(step.phase)?.id"></i>
+            Valider et continuer
+          </button>
+        </div>
+
+        <p class="pipeline-locked-hint" *ngIf="!isUnlocked(i)">
+          Valide l'étape précédente pour débloquer celle-ci.
+        </p>
+
+        <!-- Erreur -->
+        <div class="pipeline-error" *ngIf="getRun(step.phase)?.status === PipelineStatus.FAILED">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+          {{ getRun(step.phase)?.error }}
+        </div>
+
+        <!-- Revue Discovery -->
+        <div class="pipeline-review" *ngIf="step.phase === PipelinePhase.DISCOVERY && getRun(step.phase)?.output">
+          <div class="pipeline-opportunity" *ngFor="let opp of discoveryOutput(getRun(step.phase))?.opportunities">
+            <div class="pipeline-opportunity-head">
+              <strong>{{ opp.title }}</strong>
+              <span class="bst" [class]="impactClass(opp.estimated_impact)">{{ opp.estimated_impact }}</span>
+            </div>
+            <p>{{ opp.description }}</p>
+          </div>
+        </div>
+
+        <!-- Revue Requirements -->
+        <div class="pipeline-review" *ngIf="step.phase === PipelinePhase.REQUIREMENTS && getRun(step.phase)?.output">
+          <div class="pipeline-epic" *ngFor="let req of requirementsOutput(getRun(step.phase))?.business_requirements">
+            <div class="pipeline-epic-title"><i class="fa-solid fa-layer-group"></i> {{ req.title }}</div>
+            <ul class="pipeline-story-list">
+              <li *ngFor="let story of requirementsOutput(getRun(step.phase))?.user_stories" [hidden]="story.requirement_title !== req.title">
+                <strong>{{ story.title }}</strong>
+                <div class="pipeline-story-fmt">En tant que {{ story.as_a }}, je veux {{ story.i_want }}, afin de {{ story.so_that }}.</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Revue Backlog -->
+        <div class="pipeline-review" *ngIf="step.phase === PipelinePhase.BACKLOG && getRun(step.phase)?.output">
+          <div class="pipeline-backlog-item" *ngFor="let item of backlogOutput(getRun(step.phase))?.prioritized_backlog">
+            <span>{{ item.story_title }}</span>
+            <div class="pipeline-backlog-item-meta">
+              <span class="bst" [class]="priorityClass(item.priority)">{{ item.priority }}</span>
+              <span class="pipeline-value">#{{ item.order }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Revue Delivery -->
+        <div class="pipeline-review" *ngIf="step.phase === PipelinePhase.DELIVERY && getRun(step.phase)?.output">
+          <div class="pipeline-epic" *ngFor="let sprint of deliveryOutput(getRun(step.phase))?.sprints">
+            <div class="pipeline-epic-title"><i class="fa-solid fa-calendar-check"></i> {{ sprint.name }}</div>
+            <ul class="pipeline-story-list">
+              <li *ngFor="let story of sprint.stories">
+                <strong>{{ story.story_title }}</strong>
+                <div class="pipeline-story-fmt">{{ story.story_points }} pts</div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Revue Monitoring -->
+        <div class="pipeline-review" *ngIf="step.phase === PipelinePhase.MONITORING && getRun(step.phase)?.output">
+          <div class="pipeline-opportunity" *ngFor="let kpi of monitoringOutput(getRun(step.phase))?.kpis">
+            <div class="pipeline-opportunity-head">
+              <strong>{{ kpi.name }}</strong>
+              <span class="pipeline-value">{{ kpi.value }}</span>
+            </div>
+            <p>{{ kpi.trend }}</p>
+          </div>
+          <div class="pipeline-backlog-item" *ngIf="monitoringOutput(getRun(step.phase))?.adoption_rate_estimate as estimate">
+            <span>Adoption estimée</span>
+            <span class="pipeline-value">{{ estimate }}</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</section>

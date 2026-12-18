@@ -1,0 +1,466 @@
+.md-hint {
+  color: var(--tx3);
+  font-size: .85rem;
+  font-style: italic;
+}
+
+.md-error {
+  background: rgba(248, 113, 113, .1);
+  border: 1px solid rgba(248, 113, 113, .3);
+  color: #f87171;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-size: .85rem;
+  margin-bottom: 16px;
+}
+
+/* ================================================================ */
+/* KPI STRIP (métriques réelles)                                     */
+/* ================================================================ */
+
+.md-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.md-kpi {
+  background: var(--bg2);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.md-kpi span {
+  display: block;
+  font-size: .72rem;
+  color: var(--tx3);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 6px;
+}
+
+.md-kpi strong {
+  display: block;
+  color: var(--tx);
+  font-size: 1.3rem;
+  margin-bottom: 4px;
+}
+
+.md-kpi small {
+  color: var(--tx3);
+  font-size: .74rem;
+}
+
+.md-blocking-list {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.md-blocking-list li {
+  color: #fbbf24;
+  font-size: .8rem;
+  background: rgba(251, 191, 36, .08);
+  border: 1px solid rgba(251, 191, 36, .22);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+/* ================================================================ */
+/* BADGES RÉEL / ESTIMÉ                                              */
+/* ================================================================ */
+
+.md-real-header {
+  margin-bottom: 10px;
+}
+
+.md-real-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(52, 211, 153, .12);
+  border: 1px solid rgba(52, 211, 153, .35);
+  color: #34d399;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+}
+
+.md-estime-badge {
+  background: rgba(96, 165, 250, .14);
+  border: 1px solid rgba(96, 165, 250, .35);
+  color: #93c5fd;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: .68rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  margin-left: 10px;
+}
+
+/* ================================================================ */
+/* RETOURS RÉELS (feedback + sprint review/retro)                    */
+/* ================================================================ */
+
+.md-feedback-block {
+  background: var(--bg2);
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin-bottom: 22px;
+}
+
+.md-feedback-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.md-feedback-head i {
+  color: #34d399;
+}
+
+.md-feedback-head h3 {
+  margin: 0;
+  color: var(--tx);
+  font-size: .95rem;
+  font-weight: 700;
+}
+
+.md-feedback-sub {
+  color: var(--tx3);
+  font-size: .78rem;
+  margin: 0 0 14px;
+}
+
+.md-feedback-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.md-feedback-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: rgba(255, 255, 255, .03);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.md-feedback-tag {
+  flex: 0 0 auto;
+  background: rgba(52, 211, 153, .14);
+  color: #34d399;
+  border-radius: 999px;
+  padding: 3px 9px;
+  font-size: .65rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  white-space: nowrap;
+}
+
+.md-feedback-item strong {
+  display: block;
+  color: var(--tx);
+  font-size: .85rem;
+  margin-bottom: 3px;
+}
+
+.md-feedback-item p {
+  color: var(--tx2);
+  font-size: .8rem;
+  line-height: 1.4;
+  margin: 0 0 4px;
+}
+
+.md-feedback-item small {
+  color: var(--tx3);
+  font-size: .72rem;
+}
+
+/* ================================================================ */
+/* GRAPHIQUES                                                        */
+/* ================================================================ */
+
+.md-charts {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.md-chart-panel {
+  background: var(--bg2);
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.md-chart-panel h3 {
+  margin: 0;
+  color: var(--tx);
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.md-chart-panel p {
+  margin: 5px 0 14px;
+  color: var(--tx3);
+  font-size: .78rem;
+}
+
+.md-chart-box {
+  height: 240px;
+  position: relative;
+}
+
+.md-chart-box.small {
+  height: 220px;
+}
+
+/* ================================================================ */
+/* SECTIONS PAR AGENT                                                 */
+/* ================================================================ */
+
+.md-agent-section {
+  background: var(--bg2);
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 18px;
+}
+
+.md-agent-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.md-agent-header i {
+  color: var(--pur);
+  font-size: 1.05rem;
+}
+
+.md-agent-header h2 {
+  margin: 0;
+  color: var(--tx);
+  font-size: 1.02rem;
+  font-weight: 700;
+}
+
+.md-agent-count {
+  margin-left: auto;
+  background: rgba(124, 119, 255, .14);
+  color: var(--pur);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: .72rem;
+  font-weight: 600;
+}
+
+/* --- Agent KPI --- */
+
+.md-kpi-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.md-kpi-card {
+  background: rgba(255, 255, 255, .03);
+  border: 1px solid var(--bd);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.md-kpi-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--tx3);
+  font-size: .74rem;
+  margin-bottom: 8px;
+}
+
+.md-kpi-card-top i {
+  color: var(--pur);
+}
+
+.md-kpi-card strong {
+  display: block;
+  color: var(--tx);
+  font-size: 1.15rem;
+  margin-bottom: 4px;
+}
+
+.md-kpi-card small {
+  color: var(--tx3);
+  font-size: .74rem;
+}
+
+/* --- Agent Adoption --- */
+
+.md-disclaimer {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: rgba(96, 165, 250, .08);
+  border: 1px solid rgba(96, 165, 250, .22);
+  color: #93c5fd;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: .76rem;
+  margin-bottom: 14px;
+}
+
+.md-adoption-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(139, 92, 246, .08);
+  border: 1px solid rgba(139, 92, 246, .25);
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: var(--tx);
+  font-size: .95rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+.md-adoption-banner i {
+  color: var(--pur);
+  font-size: 1.2rem;
+}
+
+.md-adoption-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.md-adoption-col h4 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tx);
+  font-size: .85rem;
+  margin: 0 0 10px;
+}
+
+.md-adoption-blockers h4 i { color: #f87171; }
+.md-adoption-recos h4 i { color: #34d399; }
+
+.md-adoption-col ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.md-adoption-col li {
+  color: var(--tx2);
+  font-size: .82rem;
+  line-height: 1.4;
+}
+
+/* --- Agent Risk Monitoring --- */
+
+.md-risk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.md-risk-card {
+  background: rgba(255, 255, 255, .03);
+  border: 1px solid var(--bd);
+  border-left: 3px solid var(--tx3);
+  border-radius: 12px;
+  padding: 14px;
+}
+
+.md-risk-card.sev-high { border-left-color: #f87171; }
+.md-risk-card.sev-medium { border-left-color: #fbbf24; }
+.md-risk-card.sev-low { border-left-color: #94a3b8; }
+
+.md-risk-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.md-risk-head strong {
+  color: var(--tx);
+  font-size: .88rem;
+}
+
+.md-risk-category {
+  color: var(--tx3);
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .03em;
+  white-space: nowrap;
+}
+
+.md-risk-badges {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.md-risk-mitigation {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--tx2);
+  font-size: .78rem;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.md-risk-mitigation i {
+  color: #34d399;
+  margin-top: 2px;
+}
+
+.md-sources {
+  color: var(--tx3);
+  font-size: .76rem;
+  margin-top: 6px;
+}
+
+@media (max-width: 1100px) {
+  .md-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .md-charts {
+    grid-template-columns: 1fr;
+  }
+
+  .md-adoption-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .md-kpis {
+    grid-template-columns: 1fr;
+  }
+}

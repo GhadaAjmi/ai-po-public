@@ -1,0 +1,185 @@
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.velocity-chart,
+.weekly-chart {
+  height: 230px;
+  display: flex;
+  align-items: end;
+  gap: 18px;
+  padding: 18px 8px 0;
+}
+
+.velocity-item,
+.weekly-item {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.velocity-bars {
+  height: 185px;
+  width: 100%;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  gap: 7px;
+  border-bottom: 1px solid var(--bd);
+}
+
+.velocity-bar {
+  width: 15px;
+  min-height: 8px;
+  border-radius: 8px 8px 0 0;
+}
+
+.velocity-bar.planned {
+  background: rgba(168, 85, 247, .45);
+}
+
+.velocity-bar.actual {
+  background: linear-gradient(180deg, var(--pur), #22d3ee);
+}
+
+.velocity-item span,
+.weekly-item span {
+  color: var(--tx3);
+  font-size: .72rem;
+  margin-top: 8px;
+}
+
+.team-metrics,
+.agent-usage {
+  display: grid;
+  gap: 15px;
+  padding-top: 8px;
+}
+
+.metric-top,
+.agent-row-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--tx3);
+  font-size: .8rem;
+  margin-bottom: 7px;
+}
+
+.metric-top strong,
+.agent-row-top strong {
+  color: var(--tx);
+}
+
+.metric-bar,
+.agent-progress {
+  height: 8px;
+  background: rgba(148, 163, 184, .16);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.metric-bar div,
+.agent-progress div {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.stack-bar {
+  height: 185px;
+  width: 24px;
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-start;
+  border-bottom: 1px solid var(--bd);
+}
+
+.stack {
+  width: 100%;
+  min-height: 5px;
+}
+
+.stack.stories {
+  background: var(--pur);
+  border-radius: 7px 7px 0 0;
+}
+
+.stack.features {
+  background: #22d3ee;
+}
+
+.stack.bugs {
+  background: #f59e0b;
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  color: var(--tx3);
+  font-size: .75rem;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.planned-dot {
+  background: rgba(168, 85, 247, .65);
+}
+
+.actual-dot,
+.stories-dot {
+  background: var(--pur);
+}
+
+.features-dot {
+  background: #22d3ee;
+}
+
+.bugs-dot {
+  background: #f59e0b;
+}
+
+.range-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.range-tabs button {
+  border: 1px solid var(--bd);
+  background: transparent;
+  color: var(--tx3);
+  border-radius: 8px;
+  padding: 7px 12px;
+  font-size: .75rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.range-tabs button.active {
+  border-color: var(--pur);
+  background: var(--pur);
+  color: #fff;
+}
+
+@media (max-width: 1000px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}

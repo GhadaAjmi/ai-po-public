@@ -1,0 +1,39 @@
+.verify-email-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--bg, #f8fafc);
+}
+
+.verify-card {
+  max-width: 440px;
+  width: 100%;
+  text-align: center;
+  padding: 40px 32px;
+  border-radius: 16px;
+  background: var(--bg-card, #fff);
+  border: 1px solid var(--border, #e5e7eb);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .06);
+}
+
+.verify-icon {
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+
+.verify-icon.loading { color: var(--pur, #8b5cf6); }
+.verify-icon.success { color: #34d399; }
+.verify-icon.error { color: #ef4444; }
+
+.verify-card h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.verify-card p {
+  color: var(--tx3, #64748b);
+  margin: 0 0 24px;
+}

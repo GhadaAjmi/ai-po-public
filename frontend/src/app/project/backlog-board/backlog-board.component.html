@@ -1,0 +1,56 @@
+<section class="db-section active">
+
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Tableau Backlog</h1>
+      <p class="section-sub">User Stories du projet, réparties par statut.</p>
+    </div>
+  </div>
+
+  <div class="board-wrap">
+    <div class="board-column" *ngFor="let col of columns">
+
+      <div class="board-column-head">
+        <div class="board-column-title">
+          <i class="fa-solid" [ngClass]="col.icon"></i>
+          {{ col.title }}
+        </div>
+        <span class="board-count">{{ storiesFor(col.status).length }}</span>
+      </div>
+
+      <div class="board-column-body">
+        <div class="board-card" *ngFor="let story of storiesFor(col.status)">
+          <div class="board-card-head">
+            <strong>{{ story.title }}</strong>
+            <span class="bst" [class]="priorityClass(story.priority)">{{ story.priority }}</span>
+          </div>
+
+          <p class="board-card-feature" *ngIf="story.epic_title">{{ story.epic_title }}</p>
+          <p class="board-card-desc" *ngIf="story.description">{{ story.description }}</p>
+
+          <div class="board-card-meta">
+            <span><i class="fa-solid fa-chart-line"></i> VM {{ story.business_value }}</span>
+            <span *ngIf="story.story_points"><i class="fa-solid fa-bolt"></i> {{ story.story_points }} pts</span>
+            <span *ngIf="story.acceptance_criteria_count"><i class="fa-solid fa-list-check"></i> {{ story.acceptance_criteria_count }}</span>
+          </div>
+
+          <select
+            class="board-card-status"
+            [ngModel]="story.status"
+            [disabled]="updatingId === story.id"
+            (ngModelChange)="changeStatus(story, $event)">
+            <option *ngFor="let opt of statusOptions" [value]="opt.status">{{ opt.title }}</option>
+          </select>
+        </div>
+
+        <p class="board-empty" *ngIf="storiesFor(col.status).length === 0">Aucune story.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <p class="board-hint" *ngIf="!loading && stories.length === 0">
+    Aucune User Story pour ce projet. Valide la phase Requirements puis Backlog pour en générer.
+  </p>
+
+</section>

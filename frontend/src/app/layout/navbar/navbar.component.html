@@ -1,0 +1,115 @@
+<nav>
+ <div class="db-top-logo"  *ngIf="visibleLogo">
+      <!-- Logo -->
+  <div   class="db-logo">
+    <div class="logo-i">
+      <i class="fa-solid fa-brain"></i>
+    </div>
+    <span class="logo-txt">AI Product Owner</span>
+  </div></div>
+<header class="db-top">
+
+
+  <!-- Search -->
+  <div class="db-top-search" *ngIf="currentUser.role !== 'ADMIN'">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <input type="text" placeholder="Rechercher agents, projets, user stories…" [(ngModel)]="searchQuery" />
+  </div>
+
+  <!-- Right actions -->
+  <div class="top-actions">
+
+
+    <!-- Invitations de projet en attente -->
+    <div class="notif-wrap" #invitationsWrap *ngIf="currentUser.role !== 'ADMIN'">
+      <button class="icon-btn boc" (click)="toggleInvitations($event)" aria-label="Invitations">
+        <i class="fa-solid fa-user-group"></i>
+        <span class="notif-badge" *ngIf="pendingInvitations.length > 0">{{ pendingInvitations.length }}</span>
+      </button>
+
+      <div class="db-dropdown notif-dropdown" [class.open]="invitationsOpen">
+        <div class="dd-header">
+          <div class="dd-title">
+            <i class="fa-solid fa-user-group" style="color:var(--pur)"></i>
+            Invitations
+            <span class="unread-pill" *ngIf="pendingInvitations.length > 0">{{ pendingInvitations.length }} en attente</span>
+          </div>
+          <div class="dd-actions">
+            <button class="dd-close-btn" (click)="invitationsOpen = false">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="dd-body">
+          <div class="notif-item" *ngFor="let inv of pendingInvitations">
+            <div class="notif-ico" style="background: rgba(139,92,246,.12)">
+              <i class="fa-solid fa-diagram-project" style="color:#a78bfa"></i>
+            </div>
+            <div class="notif-content">
+              <div class="notif-title">Invitation à rejoindre un projet</div>
+              <div class="notif-body">
+                {{ inv.invited_by?.full_name || inv.invited_by?.username }} vous propose le rôle
+                « {{ inv.role }} »
+              </div>
+              <div class="invitation-actions">
+                <button class="bgrd btn btn-sm" (click)="respondToInvitation(inv, 'accept', $event)">
+                  <i class="fa-solid fa-check me-1"></i>Accepter
+                </button>
+                <button class="boc btn btn-sm" (click)="respondToInvitation(inv, 'decline', $event)">
+                  <i class="fa-solid fa-xmark me-1"></i>Refuser
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="notif-empty" *ngIf="!invitationsLoading && pendingInvitations.length === 0">
+            Aucune invitation en attente.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile -->
+    <div class="profile-wrap" #profileWrap>
+      <div class="db-user-pill" (click)="toggleProfile($event)">
+        <div class="db-avatar">{{ userInitial }}</div>
+        <div class="user-info">
+          <div class="user-name">{{ currentUser.first_name }}</div>
+          <div class="user-role">{{ currentUser.role }}</div>
+        </div>
+        <i class="fa-solid fa-chevron-down chevron" [class.rotated]="profileOpen"></i>
+      </div>
+
+      <div class="db-dropdown profile-dd" [class.open]="profileOpen">
+        <div class="profile-dd-top">
+          <div class="db-avatar lg">{{ userInitial }}</div>
+          <div>
+            <div class="pd-name">{{ currentUser.first_name }}</div>
+            <div class="pd-email">{{ currentUser.email }}</div>
+            <span class="bst son" style="font-size:.68rem;margin-top:5px;display:inline-block">Actif</span>
+          </div>
+        </div>
+
+        <div class="profile-menu">
+          <a class="profile-item" *ngIf="currentProjectId" [routerLink]="['/project', currentProjectId, 'memory']" (click)="profileOpen = false">
+            <i class="fa-solid fa-brain" style="color:#a78bfa"></i>Mémoire RAG
+          </a>
+          <a class="profile-item" routerLink="/admin-console" *ngIf="currentUser.role === 'ADMIN'">
+            <i class="fa-solid fa-user-shield" style="color:#34d399"></i>Administration
+          </a>
+          <a class="profile-item" *ngIf="currentProjectId" [routerLink]="['/project', currentProjectId, 'chat']" (click)="profileOpen = false">
+            <i class="fa-solid fa-robot" style="color:#34d399"></i>Console Chat IA
+          </a>
+          <div class="menu-divider"></div>
+          <button class="profile-item danger" (click)="logout()">
+            <i class="fa-solid fa-right-from-bracket" style="color:#f87171"></i>Déconnexion
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</header>
+</nav>

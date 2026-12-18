@@ -1,0 +1,245 @@
+<!-- ======================== LOGIN OFFCANVAS ======================== -->
+
+<div class="offcanvas offcanvas-end" tabindex="-1" id="lofc">
+
+  <div class="offcanvas-header">
+
+    <div class="d-flex align-items-center gap-2">
+
+      <div class="logo-i" style="width:30px;height:30px;font-size:.8rem">
+        <i class="fa-solid fa-brain"></i>
+      </div>
+
+      <h5 class="offcanvas-title mb-0">
+        AI Product Owner
+      </h5>
+
+    </div>
+
+    <button
+      type="button"
+      class="btn-close"
+      data-bs-dismiss="offcanvas"
+      style="filter:invert(1)">
+    </button>
+
+  </div>
+
+  <div class="offcanvas-body p-4">
+
+    <div class="tab-switch">
+
+      <button
+        type="button"
+        class="tab-sw-btn"
+        [class.on]="currentTab === 'login'"
+        (click)="swTab('login')">
+        Connexion
+      </button>
+
+      <button
+        type="button"
+        class="tab-sw-btn"
+        [class.on]="currentTab === 'signup'"
+        (click)="swTab('signup')">
+        Inscription
+      </button>
+
+    </div>
+
+    <!-- ================= LOGIN ================= -->
+
+    <form
+      *ngIf="currentTab === 'login'"
+      [formGroup]="loginForm"
+      (ngSubmit)="doLogin()">
+
+      <div class="ok-msg" *ngIf="signupSuccessMessage">
+        <i class="fa-solid fa-circle-check me-1"></i>
+        <span>{{ signupSuccessMessage }}</span>
+      </div>
+
+      <div class="err-msg" *ngIf="loginError">
+        <i class="fa-solid fa-circle-exclamation me-1"></i>
+        <span>{{ loginError }}</span>
+      </div>
+
+      <div class="resend-verification" *ngIf="showResendVerification">
+        <button
+          type="button"
+          [disabled]="resendLoading"
+          (click)="resendVerificationEmail()">
+          <i class="fa-solid fa-paper-plane me-1"></i>
+          {{ resendLoading ? 'Envoi en cours…' : "Renvoyer l'email de vérification" }}
+        </button>
+        <div class="resend-message" *ngIf="resendMessage">{{ resendMessage }}</div>
+      </div>
+
+      <label class="olbl">
+        <i class="fa-regular fa-envelope me-1"></i>
+        Adresse e-mail
+      </label>
+
+      <input
+        class="oinp"
+        type="email"
+        formControlName="email"
+        placeholder="exemple@email.com"
+        [class.is-invalid]="isInvalid(loginForm, 'email')">
+
+      <label class="olbl">
+        <i class="fa-solid fa-lock me-1"></i>
+        Mot de passe
+      </label>
+
+      <input
+        class="oinp"
+        type="password"
+        formControlName="password"
+        placeholder="********"
+        [class.is-invalid]="isInvalid(loginForm, 'password')">
+
+      <button
+        type="submit"
+        class="bgrd btn w-100 py-3 fw-semibold fs-6"
+        [disabled]="loginLoading">
+
+        <span *ngIf="!loginLoading">
+          Se connecter
+          <i class="fa-solid fa-arrow-right ms-1 fa-sm"></i>
+        </span>
+
+        <span *ngIf="loginLoading">
+          <i class="fa-solid fa-spinner fa-spin me-1"></i>
+          Connexion...
+        </span>
+
+      </button>
+
+      <p class="text-center mt-4" style="font-size:.82rem;color:var(--tx3)">
+        Vous n'avez pas de compte ?
+        <a href="#" style="color:var(--pur)" (click)="swTab('signup');$event.preventDefault()">
+          Créer un compte
+        </a>
+      </p>
+
+    </form>
+
+    <!-- ================= INSCRIPTION ================= -->
+
+    <form
+      *ngIf="currentTab === 'signup'"
+      [formGroup]="signupForm"
+      (ngSubmit)="doSignup()">
+
+      <div class="signup-scope-note">
+        <i class="fa-solid fa-circle-info me-1"></i>
+        Ce formulaire crée une nouvelle organisation dont vous devenez
+        administrateur. Pour rejoindre une organisation existante, demandez
+        à son administrateur de vous ajouter — vous recevrez un email pour
+        activer votre compte.
+      </div>
+
+      <div class="err-msg" *ngIf="signupError">
+        <i class="fa-solid fa-circle-exclamation me-1"></i>
+        <span>{{ signupError }}</span>
+      </div>
+
+      <label class="olbl">
+        <i class="fa-regular fa-user me-1"></i>
+        Prénom
+      </label>
+
+      <input
+        class="oinp"
+        type="text"
+        formControlName="first_name"
+        placeholder="Prénom"
+        [class.is-invalid]="isInvalid(signupForm, 'first_name')">
+
+      <label class="olbl">
+        <i class="fa-regular fa-user me-1"></i>
+        Nom
+      </label>
+
+      <input
+        class="oinp"
+        type="text"
+        formControlName="last_name"
+        placeholder="Nom"
+        [class.is-invalid]="isInvalid(signupForm, 'last_name')">
+
+      <label class="olbl">
+        <i class="fa-regular fa-envelope me-1"></i>
+        Adresse e-mail
+      </label>
+
+      <input
+        class="oinp"
+        type="email"
+        formControlName="email"
+        placeholder="exemple@email.com"
+        [class.is-invalid]="isInvalid(signupForm, 'email')">
+
+      <label class="olbl">
+        <i class="fa-solid fa-lock me-1"></i>
+        Mot de passe
+      </label>
+
+      <input
+        class="oinp"
+        type="password"
+        formControlName="password"
+        placeholder="Minimum 8 caractères"
+        [class.is-invalid]="isInvalid(signupForm, 'password')">
+
+      <label class="olbl">
+        <i class="fa-solid fa-lock me-1"></i>
+        Confirmer le mot de passe
+      </label>
+
+      <input
+        class="oinp"
+        type="password"
+        formControlName="confirm_password"
+        placeholder="Confirmer le mot de passe"
+        [class.is-invalid]="isInvalid(signupForm, 'confirm_password')">
+    
+      <label class="olbl">
+        <i class="fa-solid fa-buildings me-1"></i>
+        Organisation
+      </label>
+    <input
+        class="oinp"
+        type="text"
+        formControlName="organization_name"
+        placeholder="Nom de l'organisation"
+        [class.is-invalid]="isInvalid(signupForm, 'organization_name')">
+
+      <button
+        type="submit"
+        class="bgrd btn w-100 py-3 fw-semibold fs-6"
+        [disabled]="signupLoading">
+
+        <span *ngIf="!signupLoading">
+          Créer un compte
+          <i class="fa-solid fa-arrow-right ms-1 fa-sm"></i>
+        </span>
+
+        <span *ngIf="signupLoading">
+          <i class="fa-solid fa-spinner fa-spin me-1"></i>
+          Création...
+        </span>
+
+      </button>
+
+      <p class="text-center mt-3" style="font-size:.76rem;color:var(--tx3)">
+        En créant un compte, vous acceptez nos conditions d'utilisation
+        et notre politique de confidentialité.
+      </p>
+
+    </form>
+
+  </div>
+
+</div>

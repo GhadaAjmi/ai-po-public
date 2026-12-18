@@ -1,0 +1,189 @@
+<!-- ══ BACKLOG ═════════════════════════════════════════ -->
+<section class="db-section" [class.active]="activeSection === 'backlog'">
+
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Backlog Agile</h1>
+      <p class="section-sub">User Stories générées, scorées et priorisées par l'IA (phase Backlog validée).</p>
+    </div>
+
+    <button
+      class="bgrd btn px-3 py-2"
+      style="font-size:.85rem"
+      [disabled]="loading"
+      (click)="loadStories()"
+    >
+      <i class="fa-solid fa-spinner fa-spin me-2" *ngIf="loading"></i>
+      <i class="fa-solid fa-rotate me-2" *ngIf="!loading"></i>
+      Actualiser
+    </button>
+  </div>
+
+  <div class="backlog-kpis">
+    <div class="backlog-kpi">
+      <div>
+        <span>Total Stories</span>
+        <strong>{{ stories.length }}</strong>
+      </div>
+      <i class="fa-solid fa-list-check"></i>
+    </div>
+
+    <div class="backlog-kpi">
+      <div>
+        <span>Must Have</span>
+        <strong>{{ mustHaveCount }}</strong>
+      </div>
+      <i class="fa-solid fa-star"></i>
+    </div>
+
+    <div class="backlog-kpi">
+      <div>
+        <span>Valeur Moyenne</span>
+        <strong>{{ averageValue }}</strong>
+      </div>
+      <i class="fa-solid fa-chart-line"></i>
+    </div>
+
+    <div class="backlog-kpi">
+      <div>
+        <span>Effort Total</span>
+        <strong>{{ totalEffort }} pts</strong>
+      </div>
+      <i class="fa-solid fa-bolt"></i>
+    </div>
+  </div>
+
+  <div class="backlog-toolbar">
+    <div class="backlog-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input
+        type="text"
+        placeholder="Rechercher une user story..."
+        [(ngModel)]="searchTerm"
+      />
+    </div>
+
+    <select [(ngModel)]="selectedPriority">
+      <option value="All">Toutes les priorités</option>
+      <option value="CRITICAL">Critical</option>
+      <option value="HIGH">High</option>
+      <option value="MEDIUM">Medium</option>
+      <option value="LOW">Low</option>
+    </select>
+
+    <select [(ngModel)]="selectedColumn">
+      <option value="All">Toutes les catégories</option>
+      <option value="Must Have">Must Have</option>
+      <option value="Should Have">Should Have</option>
+      <option value="Could Have">Could Have</option>
+      <option value="Won't Have">Won't Have</option>
+    </select>
+  </div>
+
+  <div style="background:var(--sf);border:1px solid var(--bd);border-radius:18px;overflow:hidden">
+    <table class="db-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>User Story</th>
+          <th>Epic</th>
+          <th>Priorité</th>
+          <th>Valeur métier</th>
+          <th>Effort</th>
+          <th>MoSCoW</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <ng-container *ngFor="let story of filteredBacklogItems">
+          <tr (click)="toggleStory(story)" style="cursor:pointer" [class.active]="expandedStoryId === story.id">
+            <td>
+              <span class="story-id">US-{{ story.id }}</span>
+            </td>
+
+            <td>
+              <div style="font-weight:600">
+                <i class="fa-solid fa-chevron-right me-2" style="font-size:.7rem" [class.fa-rotate-90]="expandedStoryId === story.id"></i>
+                {{ story.title }}
+              </div>
+              <div style="font-size:.75rem;color:var(--tx3)">
+                {{ story.description }}
+              </div>
+            </td>
+
+            <td>
+              <span class="tag-pill" *ngIf="story.epic_title">{{ story.epic_title }}</span>
+            </td>
+
+            <td>
+              <span class="priority-tag" [ngClass]="priorityClass(story.priority)">
+                <span class="priority-dot"></span>
+                {{ story.priority }}
+              </span>
+            </td>
+
+            <td>
+              <div class="value-cell">
+                <span>{{ story.business_value }}</span>
+                <div class="value-bar">
+                  <div [style.width.%]="story.business_value"></div>
+                </div>
+              </div>
+            </td>
+
+            <td style="font-weight:600;color:var(--pur)">
+              {{ story.story_points }} pts
+            </td>
+
+            <td>
+              <span class="bst" [ngClass]="columnClass(story)">
+                {{ moscowColumn(story) }}
+              </span>
+            </td>
+          </tr>
+
+          <!-- Détail dépliable : critères d'acceptation -->
+          <tr *ngIf="expandedStoryId === story.id">
+            <td colspan="7" style="background:var(--bg);padding:16px 20px">
+              <div *ngIf="loadingDetail">
+                <i class="fa-solid fa-spinner fa-spin me-2"></i> Chargement des critères d'acceptation...
+              </div>
+
+              <div *ngIf="!loadingDetail && storyDetail">
+                <div style="font-size:.8rem;color:var(--tx3);margin-bottom:10px">
+                  <strong>En tant que</strong> {{ storyDetail.as_a }}
+                  <strong>je veux</strong> {{ storyDetail.i_want }}
+                  <strong>afin de</strong> {{ storyDetail.so_that }}
+                </div>
+
+                <div style="font-weight:600;margin-bottom:8px">
+                  <i class="fa-solid fa-list-check me-2"></i>
+                  Critères d'acceptation ({{ storyDetail.acceptance_criteria.length }})
+                </div>
+
+                <ul style="margin:0;padding-left:20px" *ngIf="storyDetail.acceptance_criteria.length > 0">
+                  <li *ngFor="let c of storyDetail.acceptance_criteria" style="margin-bottom:6px">
+                    {{ c.description }}
+                    <span class="bst" [ngClass]="c.status === 'APPROVED' ? 'done' : c.status === 'REJECTED' ? 'failed' : 'todo'" style="margin-left:6px">
+                      {{ c.status }}
+                    </span>
+                  </li>
+                </ul>
+                <p class="empty-state" *ngIf="storyDetail.acceptance_criteria.length === 0">
+                  Aucun critère d'acceptation pour cette story.
+                </p>
+              </div>
+            </td>
+          </tr>
+        </ng-container>
+
+        <tr *ngIf="!loading && filteredBacklogItems.length === 0">
+          <td colspan="7" class="empty-state">
+            Aucune user story trouvée. Lance et valide la phase Backlog (onglet "Lancer Backlog") pour en générer.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>

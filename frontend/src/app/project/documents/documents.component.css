@@ -1,0 +1,143 @@
+.doc-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.doc-stat {
+  background: var(--sf);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.doc-stat strong {
+  display: block;
+  color: var(--tx);
+  font-size: 1.35rem;
+}
+
+.doc-stat span {
+  color: var(--tx3);
+  font-size: .75rem;
+}
+
+.doc-table-card {
+  background: var(--sf);
+  border: 1px solid var(--bd);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.doc-table-header {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--bd);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.doc-table-header h3 {
+  margin: 0;
+  color: var(--tx);
+  font-size: .9rem;
+  font-weight: 800;
+}
+
+.doc-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--tx3);
+}
+
+.doc-search input {
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--tx);
+  font-size: .8rem;
+}
+
+.doc-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.doc-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: rgba(124, 119, 255, .12);
+  color: var(--pur);
+  flex-shrink: 0;
+}
+
+.doc-name span {
+  font-weight: 700;
+  max-width: 240px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.doc-type {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, .14);
+  color: var(--tx3);
+  padding: 4px 8px;
+  font-size: .7rem;
+  font-weight: 800;
+}
+
+.doc-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.doc-actions button {
+  border: 0;
+  background: transparent;
+  color: var(--tx3);
+  cursor: pointer;
+  padding: 4px;
+}
+
+.doc-actions button:hover {
+  color: var(--pur);
+}
+
+.doc-actions button.danger:hover {
+  color: #ef4444;
+}
+
+.empty-docs {
+  text-align: center;
+  color: var(--tx3);
+  padding: 28px;
+}
+
+@media (max-width: 800px) {
+  .doc-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .doc-table-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .doc-name span {
+    max-width: 150px;
+  }
+}

@@ -1,0 +1,143 @@
+<app-navbar [visibleLogo]="true"></app-navbar>
+
+<div class="admin-console-page">
+  <div class="admin-console-container">
+
+    <div class="admin-console-header">
+      <h1><i class="fa-solid fa-user-shield me-2"></i>Administration</h1>
+    </div>
+
+    <div class="ok-msg" *ngIf="success">
+      <i class="fa-solid fa-circle-check me-1"></i>{{ success }}
+    </div>
+    <div class="err-msg" *ngIf="error">
+      <i class="fa-solid fa-circle-exclamation me-1"></i>{{ error }}
+    </div>
+
+    <div class="tab-switch">
+      <button type="button" class="tab-sw-btn" [class.on]="tab === 'org'" (click)="tab = 'org'">
+        <i class="fa-solid fa-building me-1"></i>Organisation & abonnement
+      </button>
+      <button type="button" class="tab-sw-btn" [class.on]="tab === 'plans'" (click)="tab = 'plans'">
+        <i class="fa-solid fa-tags me-1"></i>Plans
+      </button>
+      <button type="button" class="tab-sw-btn" [class.on]="tab === 'members'" (click)="tab = 'members'">
+        <i class="fa-solid fa-users me-1"></i>Membres
+      </button>
+    </div>
+
+    <!-- ===================== ORGANISATION & ABONNEMENT ===================== -->
+    <div class="console-panel" *ngIf="tab === 'org'">
+
+      <h2>Organisation</h2>
+      <div class="org-name-form" *ngIf="organization">
+        <input class="oinp" type="text" [(ngModel)]="orgNameDraft" placeholder="Nom de l'organisation">
+        <button class="bgrd btn btn-sm" [disabled]="savingOrgName" (click)="saveOrgName()">
+          {{ savingOrgName ? 'Enregistrement…' : 'Enregistrer' }}
+        </button>
+      </div>
+
+      <h2 style="margin-top:28px">Abonnement</h2>
+      <div class="subscription-card" *ngIf="subscription">
+        <div class="sub-row">
+          <span class="sub-label">Plan actuel</span>
+          <span class="sub-value">{{ planName(subscription.plan) }}</span>
+        </div>
+        <div class="sub-row">
+          <span class="sub-label">Statut</span>
+          <span class="sub-value status-{{ subscription.status | lowercase }}">{{ subscription.status }}</span>
+        </div>
+        <div class="sub-row">
+          <span class="sub-label">Depuis le</span>
+          <span class="sub-value">{{ subscription.start_date | date:'dd/MM/yyyy' }}</span>
+        </div>
+
+        <div class="plan-picker" *ngIf="plans.length > 0">
+          <span class="sub-label">Changer de plan :</span>
+          <div class="plan-picker-options">
+            <button
+              type="button"
+              class="plan-pick-btn"
+              *ngFor="let p of plans"
+              [class.active]="p.id === subscription.plan"
+              (click)="changeSubscriptionPlan(p.id)">
+              {{ p.name }}
+            </button>
+          </div>
+        </div>
+      </div>
+      <p class="hint-text" *ngIf="!subscription && !loading">Aucun abonnement trouvé pour votre organisation.</p>
+
+    </div>
+
+    <!-- ===================== PLANS (CATALOGUE) ===================== -->
+    <div class="console-panel" *ngIf="tab === 'plans'">
+
+      <p class="hint-text">
+        <i class="fa-solid fa-circle-info me-1"></i>
+        Catalogue partagé par toutes les organisations de la plateforme : ces plans sont définis
+        au niveau de la plateforme, pas par chaque organisation.
+      </p>
+
+      <div class="plans-grid">
+        <div class="plan-card" *ngFor="let p of plans">
+          <h3>{{ p.name }}</h3>
+          <div class="plan-price">{{ p.price }} €</div>
+          <ul>
+            <li>{{ p.max_users }} utilisateurs max</li>
+            <li>{{ p.max_projects }} projets max</li>
+            <li>{{ p.max_ai_requests }} requêtes IA max</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ===================== MEMBRES ===================== -->
+    <div class="console-panel" *ngIf="tab === 'members'">
+
+      <div class="members-header">
+        <h2 style="margin:0">Membres de l'organisation</h2>
+        <a routerLink="/add-member" class="bgrd btn btn-sm">
+          <i class="fa-solid fa-user-plus me-1"></i>Ajouter un membre
+        </a>
+      </div>
+
+      <div class="members-table" *ngIf="members.length > 0">
+        <div class="member-row" *ngFor="let m of members">
+          <div class="member-identity">
+            <div class="member-name">{{ m.full_name || m.username }}</div>
+            <div class="member-email">{{ m.email }}</div>
+          </div>
+
+          <span class="member-status" [class.inactive]="!m.is_active">
+            {{ m.is_active ? 'Actif' : 'Désactivé' }}
+          </span>
+
+          <select
+            class="oinp role-select"
+            [ngModel]="m.role"
+            (ngModelChange)="changeRole(m, $event)"
+            [disabled]="m.role === 'ADMIN'">
+            <option *ngIf="m.role === 'ADMIN'" value="ADMIN">Administrateur</option>
+            <option *ngFor="let r of assignableRoles" [value]="r">{{ roleLabels[r] }}</option>
+          </select>
+
+          <div class="member-actions" *ngIf="m.role !== 'ADMIN'">
+            <button class="boc btn btn-sm" (click)="toggleActive(m)">
+              <i class="fa-solid" [class.fa-lock]="m.is_active" [class.fa-unlock]="!m.is_active"></i>
+              {{ m.is_active ? 'Désactiver' : 'Réactiver' }}
+            </button>
+            <button class="boc btn btn-sm danger" (click)="deleteMember(m)">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <p class="hint-text" *ngIf="members.length === 0 && !loading">Aucun membre pour l'instant.</p>
+
+    </div>
+
+  </div>
+</div>

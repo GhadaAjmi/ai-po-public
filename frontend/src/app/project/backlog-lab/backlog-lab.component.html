@@ -1,0 +1,155 @@
+<section class="db-section active">
+
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Backlog</h1>
+      <p class="section-sub">Valeur métier, dépendances, priorisation et roadmap — générés à partir des User Stories Requirements validées.</p>
+    </div>
+  </div>
+
+  <div class="bl-card" *ngIf="!requirementsValidated">
+    <p class="bl-hint">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      Aucune run Requirements validée pour ce projet. Lance et valide Requirements avant de pouvoir lancer Backlog.
+    </p>
+  </div>
+
+  <div class="bl-card" *ngIf="requirementsValidated">
+
+    <h3 class="bl-card-title">Contexte additionnel (optionnel)</h3>
+
+    <div class="bl-source-block">
+      <label class="bl-field-label"><i class="fa-solid fa-keyboard"></i> Prompt</label>
+      <textarea
+        class="bl-textarea"
+        rows="4"
+        placeholder="Précision, contrainte de planning ou priorité business à prendre en compte..."
+        [(ngModel)]="promptText"></textarea>
+    </div>
+
+    <div class="bl-source-block">
+      <label class="bl-field-label"><i class="fa-solid fa-file-lines"></i> Cahier(s) des charges</label>
+
+      <div class="bl-checklist" *ngIf="documents.length > 0">
+        <label class="bl-check-item" *ngFor="let doc of documents">
+          <input
+            type="checkbox"
+            [checked]="selectedDocumentIds.has(doc.id)"
+            (change)="toggleDocument(doc.id)">
+          <span>{{ doc.title }}</span>
+        </label>
+      </div>
+      <p class="bl-hint" *ngIf="documents.length === 0">Aucun document indexé pour ce projet.</p>
+
+      <label class="bl-upload-btn">
+        <i class="fa-solid fa-upload me-2"></i>
+        {{ uploading ? 'Envoi en cours...' : 'Déposer un nouveau document ici' }}
+        <input type="file" hidden [disabled]="uploading" (change)="onFileSelected($event)">
+      </label>
+    </div>
+
+    <div class="bl-source-block">
+      <label class="bl-field-label"><i class="fa-solid fa-microphone-lines"></i> Réunion(s) déjà analysée(s)</label>
+
+      <div class="bl-checklist" *ngIf="meetings.length > 0">
+        <label class="bl-check-item" *ngFor="let m of meetings">
+          <input
+            type="checkbox"
+            [checked]="selectedMeetingIds.has(m.id)"
+            (change)="toggleMeeting(m.id)">
+          <span>{{ m.title }}</span>
+        </label>
+      </div>
+      <p class="bl-hint" *ngIf="meetings.length === 0">Aucune réunion terminée n'est disponible pour ce projet.</p>
+    </div>
+
+    <button
+      *ngIf="canManage"
+      class="bgrd btn px-3 py-2 bl-launch-btn"
+      [disabled]="!canLaunch()"
+      (click)="launch()">
+      <i class="fa-solid fa-spinner fa-spin me-2" *ngIf="launching"></i>
+      <i class="fa-solid fa-play me-2" *ngIf="!launching"></i>
+      Lancer Backlog
+    </button>
+  </div>
+
+  <div class="bl-card" *ngIf="currentRun">
+
+    <div class="bl-result-head">
+      <h3 class="bl-card-title">Résultat</h3>
+      <span class="bst" [class]="statusClass()">{{ statusLabel() }}</span>
+    </div>
+
+    <div class="bl-error" *ngIf="currentRun.status === PipelineStatus.FAILED">
+      <i class="fa-solid fa-triangle-exclamation"></i> {{ currentRun.error }}
+    </div>
+
+    <ng-container *ngIf="output() as out">
+
+      <p class="bl-sources-used" *ngIf="out.intake_sources?.length">
+        <i class="fa-solid fa-layer-group"></i> Sources combinées : {{ out.intake_sources.join(' · ') }}
+      </p>
+
+      <!-- AGENT : Prioritization (avec valeur metier fusionnee) -->
+      <div class="bl-agent-block">
+        <h4 class="bl-section-title"><i class="fa-solid fa-arrow-down-1-9"></i> Agents Business Value &amp; Prioritization ({{ out.prioritized_backlog.length }})</h4>
+
+        <div class="bl-story" *ngFor="let item of out.prioritized_backlog">
+          <div class="bl-story-head">
+            <span class="bl-order">#{{ item.order }}</span>
+            <strong>{{ item.story_title }}</strong>
+            <div class="bl-story-badges">
+              <span class="bst" [class]="priorityClass(item.priority)">{{ item.priority }}</span>
+              <span class="bl-value">VM {{ businessValueFor(item.story_title) ?? '—' }}</span>
+            </div>
+          </div>
+          <p>{{ item.rationale }}</p>
+        </div>
+        <p class="bl-hint" *ngIf="out.prioritized_backlog.length === 0">Aucune story priorisée.</p>
+      </div>
+
+      <!-- AGENT : Dependency Analysis -->
+      <div class="bl-agent-block">
+        <h4 class="bl-section-title"><i class="fa-solid fa-diagram-project"></i> Agent Dependency Analysis ({{ out.dependencies.length }})</h4>
+
+        <div class="bl-dependency" *ngFor="let dep of out.dependencies">
+          <span>{{ dep.source_title }}</span>
+          <span class="bst" [class]="dependencyClass(dep.dependency_type)">{{ dep.dependency_type }}</span>
+          <span>{{ dep.target_title }}</span>
+        </div>
+        <p class="bl-hint" *ngIf="out.dependencies.length === 0">Aucune dépendance détectée.</p>
+      </div>
+
+      <!-- AGENT : Roadmap -->
+      <div class="bl-agent-block">
+        <h4 class="bl-section-title"><i class="fa-solid fa-map"></i> Agent Roadmap ({{ out.roadmap_milestones.length }})</h4>
+
+        <div class="bl-milestone" *ngFor="let m of out.roadmap_milestones">
+          <div class="bl-milestone-head">
+            <span class="bl-order">#{{ m.target_order }}</span>
+            <strong>{{ m.title }}</strong>
+          </div>
+          <p>{{ m.description }}</p>
+          <div class="bl-milestone-stories" *ngIf="m.story_titles?.length">
+            {{ m.story_titles.join(' · ') }}
+          </div>
+        </div>
+        <p class="bl-hint" *ngIf="out.roadmap_milestones.length === 0">Aucun jalon proposé.</p>
+      </div>
+
+      <button
+        class="btn px-3 py-2 bl-launch-btn"
+        *ngIf="canManage && currentRun.status === PipelineStatus.COMPLETED"
+        [disabled]="validating"
+        (click)="validate()">
+        <i class="fa-solid fa-spinner fa-spin me-2" *ngIf="validating"></i>
+        <i class="fa-solid fa-check me-2" *ngIf="!validating"></i>
+        Valider et appliquer au tableau
+      </button>
+
+    </ng-container>
+
+  </div>
+
+</section>

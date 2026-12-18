@@ -1,0 +1,25 @@
+<div class="dashboard-root" *ngIf="isVisible">
+
+  <!-- Navbar -->
+  <app-navbar
+    (logoutEvent)="onLogout()">
+  </app-navbar>
+
+  <!-- Sidebar -->
+  <app-sidebar
+    [activeSection]="activeSection"
+    (sectionChange)="onSectionChange($event)"
+    (logoutEvent)="onLogout()">
+  </app-sidebar>
+
+  
+  <!-- Main content -->
+  <main class="db-main">
+    <div class="db-content">
+
+     <router-outlet></router-outlet>
+
+    </div>
+  </main>
+
+</div>

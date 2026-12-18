@@ -1,0 +1,65 @@
+<section class="db-section active">
+
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Diagramme de Gantt</h1>
+      <p class="section-sub">
+        Jalons (Backlog) et sprints (Delivery), positionnés sur un axe temps calculé à partir de la date de
+        début du projet et de la durée de chaque sprint estimée par le Sprint Planning Agent — aucune date
+        calendaire n'est générée directement par l'IA, seule la durée l'est.
+      </p>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="empty-state">
+    <i class="fa-solid fa-spinner fa-spin me-2"></i> Chargement...
+  </div>
+
+  <div *ngIf="!loading && !hasData" class="empty-state">
+    Aucun sprint disponible. Lance et valide la phase Delivery (avec au moins un jalon Backlog validé) pour générer le Gantt.
+  </div>
+
+  <div class="gantt-wrapper" *ngIf="!loading && hasData">
+
+    <div class="gantt-range">
+      <span>{{ formatDate(timelineStart) }}</span>
+      <span>{{ formatDate(timelineEnd) }}</span>
+    </div>
+
+    <div class="gantt-section" *ngIf="milestoneBars.length > 0">
+      <div class="gantt-section-label"><i class="fa-solid fa-flag"></i> Jalons (roadmap)</div>
+
+      <div class="gantt-row" *ngFor="let bar of milestoneBars">
+        <div class="gantt-row-label" [title]="bar.subtitle">{{ bar.label }}</div>
+        <div class="gantt-track">
+          <div
+            class="gantt-bar gantt-bar-milestone"
+            [style.left.%]="bar.leftPercent"
+            [style.width.%]="bar.widthPercent"
+            [title]="formatDate(bar.startDate) + ' → ' + formatDate(bar.endDate)">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gantt-section">
+      <div class="gantt-section-label"><i class="fa-solid fa-calendar-check"></i> Sprints (Delivery)</div>
+
+      <div class="gantt-row" *ngFor="let bar of sprintBars">
+        <div class="gantt-row-label" [title]="bar.subtitle">{{ bar.label }}</div>
+        <div class="gantt-track">
+          <div
+            class="gantt-bar gantt-bar-sprint"
+            [style.left.%]="bar.leftPercent"
+            [style.width.%]="bar.widthPercent"
+            [title]="formatDate(bar.startDate) + ' → ' + formatDate(bar.endDate) + ' · ' + bar.progressPercent + '% terminé'">
+            <div class="gantt-bar-fill" [style.width.%]="bar.progressPercent"></div>
+            <span class="gantt-bar-text">{{ bar.subtitle }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</section>

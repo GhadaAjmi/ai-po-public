@@ -1,0 +1,26 @@
+<div class="toast-stack" aria-live="polite" aria-atomic="true">
+
+  <div
+    class="app-toast"
+    [class.t-success]="n.type === 'success'"
+    [class.t-error]="n.type === 'error'"
+    [class.t-warning]="n.type === 'warning'"
+    [class.t-info]="n.type === 'info'"
+    *ngFor="let n of (notifications$ | async)">
+
+    <div class="app-toast-icon">
+      <i [class]="icon(n.type)"></i>
+    </div>
+
+    <div class="app-toast-body">
+      <div class="app-toast-title">{{ n.title }}</div>
+      <div class="app-toast-message">{{ n.message }}</div>
+    </div>
+
+    <button class="app-toast-close" (click)="dismiss(n.id)" aria-label="Fermer">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+  </div>
+
+</div>

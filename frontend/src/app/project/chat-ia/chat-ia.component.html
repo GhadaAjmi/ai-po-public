@@ -1,0 +1,103 @@
+<section class="db-section active">
+
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Console Chat IA</h1>
+      <p class="section-sub">Interagissez avec votre assistant Product Owner.</p>
+    </div>
+
+    <button class="boc btn px-3 py-2" style="font-size:.82rem" (click)="clearChat()">
+      <i class="fa-solid fa-rotate-right me-1"></i>Nouvelle conversation
+    </button>
+  </div>
+
+  <div class="row g-3">
+
+    <div class="col-lg-8">
+      <div class="chat-wrap">
+
+        <div class="chat-header">
+          <div class="chat-ai-avatar">
+            <i class="fa-solid fa-robot"></i>
+          </div>
+
+          <div>
+            <div style="font-weight:600;font-size:.9rem">
+              Assistant Product Owner IA
+            </div>
+            <div class="chat-status">
+              <span class="chat-online-dot"></span>
+              En ligne — Multi-Agents LangGraph
+            </div>
+          </div>
+        </div>
+
+        <div class="chat-body" id="chatBody">
+          <div class="msg-group" *ngFor="let msg of chatMessages">
+            <div
+              class="msg"
+              [class.msg-ai]="msg.role === 'ai'"
+              [class.msg-user]="msg.role === 'user'">
+              {{ msg.text }}
+            </div>
+
+            <div
+              class="msg-time"
+              [class.ai-time]="msg.role === 'ai'"
+              [class.user-time]="msg.role === 'user'">
+              {{ msg.time }}
+            </div>
+          </div>
+
+          <div class="typing-ind" *ngIf="isTyping">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+          </div>
+        </div>
+
+        <div class="chat-input-wrap">
+          <textarea           
+            [(ngModel)]="chatInput"
+
+            class="chat-inp"
+            placeholder="Décrivez votre projet, demandez un backlog, analysez des besoins…"
+            rows="1"
+            (keydown)="onChatKeydown($event)">
+          </textarea>
+
+          <button
+            class="chat-send"
+            (click)="sendChat()"
+            [disabled]="!chatInput.trim() || isTyping">
+            <i class="fa-solid fa-paper-plane fa-sm"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="quick-actions-card">
+
+        <div class="qa-title">
+          <i class="fa-solid fa-bolt" style="color:var(--pur)"></i>
+          Actions rapides
+        </div>
+
+        <div class="qa-list">
+          <button
+            class="qa-btn boc btn"
+            *ngFor="let qa of quickActions"
+            (click)="quickMsg(qa.prompt)">
+            <i [class]="qa.icon" [style.color]="qa.color"></i>
+            {{ qa.label }}
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+
+</section>

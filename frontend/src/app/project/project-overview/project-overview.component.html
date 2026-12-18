@@ -1,0 +1,297 @@
+
+<section class="db-section active" *ngIf="!loading && overview as o">
+
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">{{ o.name }}</h1>
+      <p class="section-sub">
+        Vue d'ensemble du projet, de ses agents IA et de son avancement produit.
+      </p>
+    </div>
+
+    <button
+      class="bgrd btn px-3 py-2"
+      style="font-size:.85rem;white-space:nowrap"
+      (click)="openProjectChat()">
+      <i class="fa-solid fa-robot me-2"></i>Interroger le projet
+    </button>
+  </div>
+
+  <!-- KPI cards -->
+  <div class="kpi-grid mb-4">
+
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <div class="kpi-icon" style="background:rgba(139,92,246,.14)">
+          <i class="fa-solid fa-layer-group" style="color:#a78bfa"></i>
+        </div>
+        <span class="kpi-delta up" *ngIf="o.newStoriesThisMonth">↑ {{ o.newStoriesThisMonth }} ce mois</span>
+      </div>
+      <div class="kpi-val gt">{{ o.userStories }}</div>
+      <div class="kpi-lbl">User Stories du projet</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <div class="kpi-icon" style="background:rgba(52,211,153,.12)">
+          <i class="fa-solid fa-circle-check" style="color:#34d399"></i>
+        </div>
+      </div>
+      <div class="kpi-val" style="color:#34d399">{{ o.storiesDone }}</div>
+      <div class="kpi-lbl">Stories terminées</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <div class="kpi-icon" style="background:rgba(59,130,246,.12)">
+          <i class="fa-solid fa-diagram-project" style="color:#60a5fa"></i>
+        </div>
+        <span class="kpi-delta" style="color:#60a5fa">{{ o.progress }}% terminé</span>
+      </div>
+      <div class="kpi-val" style="color:#60a5fa">{{ o.epics }}</div>
+      <div class="kpi-lbl">Epics créés</div>
+    </div>
+
+    <div class="kpi-card">
+      <div class="kpi-top">
+        <div class="kpi-icon" style="background:rgba(245,158,11,.1)">
+          <i class="fa-solid fa-robot" style="color:#fbbf24"></i>
+        </div>
+        <span class="kpi-delta up">{{ activeAgentsCount }}/{{ agents.length }} actifs</span>
+      </div>
+      <div class="kpi-val" style="color:#fbbf24">{{ activeAgentsCount }}</div>
+      <div class="kpi-lbl">Agents IA actifs</div>
+    </div>
+
+  </div>
+
+  <!-- Project body -->
+  <div class="row g-3">
+
+    <div class="col-lg-8">
+      <div class="chart-card">
+        <div class="chart-card-header">
+          <div class="chart-card-title">
+            <i class="fa-solid fa-chart-area" style="color:var(--pur)"></i>
+            Avancement du projet
+          </div>
+          <div class="chart-period">{{ o.progress }}% des stories terminées</div>
+        </div>
+
+        <div class="mb-4">
+          <div class="rtbar" style="height:12px">
+            <div
+              class="rtfill"
+              [style.width]="o.progress + '%'"
+              style="background:linear-gradient(90deg,var(--pur),#34d399)">
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-3" *ngFor="let metric of projectMetrics">
+            <div class="db-stat-card">
+              <div class="d-flex justify-content-between mb-3">
+                <div class="kpi-icon" [style.background]="metric.iconBg">
+                  <i [class]="metric.icon" [style.color]="metric.color" style="font-size:.85rem"></i>
+                </div>
+              </div>
+              <div class="db-stat-val" [style.color]="metric.color">{{ metric.value }}</div>
+              <div class="db-stat-lbl">{{ metric.label }}</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="col-lg-4">
+      <div class="live-card">
+        <div class="live-card-header">
+          <span class="live-card-title">Activité projet</span>
+          <div class="live-indicator">
+            <span class="live-dot"></span>
+            <span>Live</span>
+          </div>
+        </div>
+
+        <div class="live-feed">
+          <div class="live-item" *ngFor="let item of liveItems">
+            <span class="live-item-dot" [style.background]="item.color"></span>
+            <span class="live-item-text">{{ item.text }}</span>
+            <span class="live-item-time">{{ item.time }}</span>
+          </div>
+
+          <p *ngIf="!liveItems.length" style="color:var(--tx3);font-size:.85rem;text-align:center;padding:20px 0">
+            Aucune activité récente sur ce projet.
+          </p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+<div class="analytics-section mt-4">
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Analytics</h1>
+      <p class="section-sub">Activité réelle du projet, sprints et usage des agents IA.</p>
+    </div>
+
+    <div class="range-tabs">
+      <button
+        *ngFor="let range of ranges"
+        [class.active]="selectedRange === range"
+        (click)="setRange(range)"
+      >
+        {{ range }}
+      </button>
+    </div>
+  </div>
+
+  <div class="kpi-grid mb-4">
+    <div class="kpi-card" *ngFor="let kpi of analyticsKpis">
+      <div class="kpi-top">
+        <div class="kpi-icon" [style.background]="kpi.iconBg">
+          <i [class]="kpi.icon" [style.color]="kpi.color"></i>
+        </div>
+        <span class="kpi-delta" style="opacity:.7">{{ kpi.delta }}</span>
+      </div>
+
+      <div class="kpi-val" [style.color]="kpi.color">{{ kpi.value }}</div>
+      <div class="kpi-lbl">{{ kpi.label }}</div>
+    </div>
+  </div>
+
+  <div class="analytics-grid">
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <div class="chart-card-title">
+          <i class="fa-solid fa-chart-area" style="color:var(--pur)"></i>
+          Charge par sprint (points)
+        </div>
+        <div class="chart-period">Delivery validé</div>
+      </div>
+
+      <ng-container *ngIf="velocityData.length; else noVelocity">
+        <div class="velocity-chart">
+          <div class="velocity-item" *ngFor="let item of velocityData">
+            <div class="velocity-bars">
+              <div class="velocity-bar planned" [style.height.%]="getVelocityHeight(item.planned)"></div>
+              <div class="velocity-bar actual" [style.height.%]="getVelocityHeight(item.actual)"></div>
+            </div>
+            <span>{{ item.sprint }}</span>
+          </div>
+        </div>
+
+        <div class="chart-legend">
+          <span><i class="legend-dot planned-dot"></i> Points planifiés</span>
+          <span><i class="legend-dot actual-dot"></i> Points terminés</span>
+        </div>
+      </ng-container>
+      <ng-template #noVelocity>
+        <p style="color:var(--tx3);font-size:.85rem;text-align:center;padding:30px 0">
+          Aucun sprint validé — lance et valide la phase Delivery pour voir la charge réelle.
+        </p>
+      </ng-template>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <div class="chart-card-title">
+          <i class="fa-solid fa-chart-pie" style="color:#34d399"></i>
+          Répartition du Backlog
+        </div>
+        <div class="chart-period">{{ o.userStories }} stories</div>
+      </div>
+
+      <ng-container *ngIf="statusBreakdown.length; else noBacklog">
+        <div class="team-metrics">
+          <div class="team-metric" *ngFor="let item of statusBreakdown">
+            <div class="metric-top">
+              <span>{{ item.label }}</span>
+              <strong>{{ item.count }} · {{ item.percent }}%</strong>
+            </div>
+            <div class="metric-bar">
+              <div [style.width.%]="item.percent" [style.background]="item.color"></div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+      <ng-template #noBacklog>
+        <p style="color:var(--tx3);font-size:.85rem;text-align:center;padding:30px 0">
+          Aucune user story pour l'instant.
+        </p>
+      </ng-template>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <div class="chart-card-title">
+          <i class="fa-solid fa-chart-column" style="color:#22d3ee"></i>
+          User Stories créées (6 dernières semaines)
+        </div>
+        <div class="chart-period">6 semaines</div>
+      </div>
+
+      <ng-container *ngIf="weeklyOutput.length; else noWeekly">
+        <div class="weekly-chart">
+          <div class="weekly-item" *ngFor="let item of weeklyOutput">
+            <div class="stack-bar">
+              <div class="stack stories" [style.height.%]="getWeeklyHeight(item.done)"></div>
+              <div class="stack features" [style.height.%]="getWeeklyHeight(item.inProgress)"></div>
+              <div class="stack bugs" [style.height.%]="getWeeklyHeight(item.other)"></div>
+            </div>
+            <span>{{ item.week }}</span>
+          </div>
+        </div>
+
+        <div class="chart-legend">
+          <span><i class="legend-dot stories-dot"></i> Terminées</span>
+          <span><i class="legend-dot features-dot"></i> En cours</span>
+          <span><i class="legend-dot bugs-dot"></i> Autres</span>
+        </div>
+      </ng-container>
+      <ng-template #noWeekly>
+        <p style="color:var(--tx3);font-size:.85rem;text-align:center;padding:30px 0">
+          Aucune user story pour l'instant.
+        </p>
+      </ng-template>
+    </div>
+
+    <div class="chart-card">
+      <div class="chart-card-header">
+        <div class="chart-card-title">
+          <i class="fa-solid fa-robot" style="color:#a78bfa"></i>
+          Usage des agents IA
+        </div>
+        <div class="chart-period">Runs par phase</div>
+      </div>
+
+      <ng-container *ngIf="agentUsage.length; else noUsage">
+        <div class="agent-usage">
+          <div class="agent-row" *ngFor="let agent of agentUsage">
+            <div class="agent-row-top">
+              <span>{{ agent.name }}</span>
+              <strong>{{ agent.calls | number }} · {{ agent.percent }}%</strong>
+            </div>
+            <div class="agent-progress">
+              <div [style.width.%]="agent.percent" [style.background]="agent.color"></div>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+      <ng-template #noUsage>
+        <p style="color:var(--tx3);font-size:.85rem;text-align:center;padding:30px 0">
+          Aucune phase IA lancée pour l'instant.
+        </p>
+      </ng-template>
+    </div>
+  </div>
+</div>
+</section>
+
+<div *ngIf="loading" class="loading-state" style="padding:40px;text-align:center;color:var(--tx3)">
+  <i class="fa-solid fa-spinner fa-spin me-2"></i>
+  Chargement des analytics...
+</div>

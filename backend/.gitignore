@@ -1,0 +1,36 @@
+# --- Secrets / configuration locale ---
+.env
+.env.txt
+.env.*
+!.env.example
+
+# --- Environnement Python ---
+venv/
+.venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# --- Bases de donnees et index locaux ---
+db.sqlite3
+*.sqlite3
+chroma-data/
+
+# --- Fichiers uploades / donnees reelles (MEDIA_ROOT) ---
+documents/
+meetings/
+media/
+
+# --- IDE / outils ---
+.idea/
+.vscode/
+.claude/
+**/.claude/
+
+# --- Divers ---
+*.log
+.DS_Store
+Thumbs.db
+staticfiles/

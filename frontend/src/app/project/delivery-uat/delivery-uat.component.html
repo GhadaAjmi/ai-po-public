@@ -1,0 +1,101 @@
+<section class="db-section active">
+
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Tests de recette (UAT)</h1>
+      <p class="section-sub">Scénarios générés par l'IA à partir des User Stories et de leurs critères d'acceptation — à valider manuellement.</p>
+    </div>
+
+    <button class="bgrd btn px-3 py-2" style="font-size:.85rem" [disabled]="loading" (click)="loadScenarios()">
+      <i class="fa-solid fa-spinner fa-spin me-2" *ngIf="loading"></i>
+      <i class="fa-solid fa-rotate me-2" *ngIf="!loading"></i>
+      Actualiser
+    </button>
+  </div>
+
+  <div class="backlog-kpis" *ngIf="totalCount > 0">
+    <div class="backlog-kpi">
+      <div><span>Total scénarios</span><strong>{{ totalCount }}</strong></div>
+      <i class="fa-solid fa-vial"></i>
+    </div>
+    <div class="backlog-kpi">
+      <div><span>Réussis</span><strong>{{ passedCount }}</strong></div>
+      <i class="fa-solid fa-circle-check"></i>
+    </div>
+    <div class="backlog-kpi">
+      <div><span>Échoués</span><strong>{{ failedCount }}</strong></div>
+      <i class="fa-solid fa-circle-xmark"></i>
+    </div>
+    <div class="backlog-kpi">
+      <div><span>Avancement</span><strong>{{ progressPercent }}%</strong></div>
+      <i class="fa-solid fa-chart-line"></i>
+    </div>
+  </div>
+
+  <div class="uat-sprint-group" *ngFor="let sprint of sprintGroups">
+    <div class="uat-sprint-header">
+      <div>
+        <h2 class="uat-sprint-title"><i class="fa-solid fa-calendar-check"></i> {{ sprint.sprintName }}</h2>
+        <p class="uat-sprint-goal" *ngIf="sprint.sprintGoal">{{ sprint.sprintGoal }}</p>
+      </div>
+      <div class="uat-sprint-counts">
+        <span class="uat-sprint-count uat-sprint-count-total">{{ sprint.counts.total }} test{{ sprint.counts.total > 1 ? 's' : '' }}</span>
+        <span class="uat-sprint-count uat-sprint-count-pass" *ngIf="sprint.counts.passed">{{ sprint.counts.passed }} réussi{{ sprint.counts.passed > 1 ? 's' : '' }}</span>
+        <span class="uat-sprint-count uat-sprint-count-fail" *ngIf="sprint.counts.failed">{{ sprint.counts.failed }} échoué{{ sprint.counts.failed > 1 ? 's' : '' }}</span>
+        <span class="uat-sprint-count uat-sprint-count-progress">{{ sprint.counts.progressPercent }}%</span>
+      </div>
+    </div>
+
+    <div class="uat-story-group" *ngFor="let group of sprint.storyGroups">
+      <h3 class="uat-story-title">{{ group.storyTitle }}</h3>
+
+      <div class="uat-card" *ngFor="let s of group.scenarios">
+        <div class="uat-card-head">
+          <p class="uat-scenario-text">{{ s.scenario }}</p>
+          <span class="bst" [class]="statusClass(s.status)">{{ s.status }}</span>
+        </div>
+
+        <ol class="uat-steps" *ngIf="s.steps?.length">
+          <li *ngFor="let step of s.steps">{{ step }}</li>
+        </ol>
+
+        <div class="uat-expected"><i class="fa-solid fa-check"></i> {{ s.expected_result }}</div>
+
+        <div class="uat-actions">
+          <ng-container *ngIf="canManage">
+            <button
+              class="uat-btn uat-btn-pass"
+              [disabled]="updatingId === s.id"
+              [class.active]="s.status === 'PASSED'"
+              (click)="markResult(s, 'PASSED')">
+              <i class="fa-solid fa-check"></i> Réussi
+            </button>
+            <button
+              class="uat-btn uat-btn-fail"
+              [disabled]="updatingId === s.id"
+              [class.active]="s.status === 'FAILED'"
+              (click)="markResult(s, 'FAILED')">
+              <i class="fa-solid fa-xmark"></i> Échoué
+            </button>
+            <button
+              class="uat-btn"
+              [disabled]="updatingId === s.id"
+              [class.active]="s.status === 'PENDING'"
+              (click)="markResult(s, 'PENDING')">
+              <i class="fa-solid fa-clock"></i> En attente
+            </button>
+          </ng-container>
+
+          <span class="uat-tested-by" *ngIf="s.tested_by_name">
+            <i class="fa-solid fa-user-check"></i> Testé par {{ s.tested_by_name }}
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="empty-state" *ngIf="!loading && totalCount === 0">
+    Aucun scénario UAT trouvé. Lance et valide la phase Delivery pour en générer.
+  </div>
+
+</section>

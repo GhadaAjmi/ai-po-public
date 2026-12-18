@@ -1,0 +1,800 @@
+<!-- ============================================================ -->
+<!-- PAGE PRINCIPALE : ESPACE PRODUCT OWNER                        -->
+<!-- Ce template gère l'affichage du tableau de bord Product Owner -->
+<!-- avec la gestion des projets, skills, agents IA et profil     -->
+<!-- ============================================================ -->
+
+<div class="workspace-page">
+
+  <!-- ========================================================== -->
+  <!-- NAVBAR : Barre de navigation principale                     -->
+  <!-- visibleLogo : affiche le logo de l'application             -->
+  <!-- ========================================================== -->
+  <app-navbar [visibleLogo]="true"></app-navbar>
+
+  <!-- ========================================================== -->
+  <!-- CONTENU PRINCIPAL                                          -->
+  <!-- ========================================================== -->
+  <main>
+    <div>
+
+      <!-- ======================================================== -->
+      <!-- SECTION PRINCIPALE : Tableau de bord du Product Owner   -->
+      <!-- Contient le profil, les projets, les agents et les skills -->
+      <!-- ======================================================== -->
+      <section class="db-section active">
+
+        <!-- ====================================================== -->
+        <!-- EN-TÊTE DE SECTION                                      -->
+        <!-- Titre, sous-titre et bouton d'ajout de projet         -->
+        <!-- ====================================================== -->
+        <div class="section-header">
+          <div>
+            <h1 class="section-title">Espace Product Owner</h1>
+            <p class="section-sub">
+              Gérez votre profil, vos projets, vos skills et vos agents IA depuis un tableau de bord centralisé.
+            </p>
+          </div>
+
+          <!-- Bouton : Ajouter un projet -->
+          <button class="bgrd btn px-3 py-2" style="font-size:.85rem" (click)="openAddProject()">
+            <i class="fa-solid fa-plus me-2"></i>Ajouter un projet
+          </button>
+        </div>
+
+        <!-- ====================================================== -->
+        <!-- GRILLE PRINCIPALE : 2 colonnes                         -->
+        <!-- Colonne 1 : Profil utilisateur                         -->
+        <!-- Colonne 2 : Liste des projets                          -->
+        <!-- ====================================================== -->
+        <div class="row g-3">
+
+          <!-- ==================================================== -->
+          <!-- COLONNE 1 : CARTE PROFIL UTILISATEUR                 -->
+          <!-- Affiche les infos du PO, organisation, stats        -->
+          <!-- ==================================================== -->
+          <div class="col-xl-3 col-lg-4">
+            <div class="settings-card h-100">
+
+              <!-- ================================================== -->
+              <!-- SECTION AVATAR & IDENTITÉ                          -->
+              <!-- Affiche l'avatar, le nom, l'email et le rôle     -->
+              <!-- ================================================== -->
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <div class="db-avatar" style="width:64px;height:64px;border-radius:18px;font-size:1.4rem;flex-shrink:0">
+                  {{ currentUser.first_name ? currentUser.first_name.charAt(0) : '?' }}
+                </div>
+
+                <div>
+                  <div style="font-weight:700;font-size:1.05rem">
+                    {{ currentUser.first_name }} {{ currentUser.last_name }}
+                  </div>
+                  <div style="font-size:.82rem;color:var(--tx3)">
+                    {{ currentUser.email }}
+                  </div>
+                  <span class="bst son" style="font-size:.68rem;margin-top:6px;display:inline-block">
+                    {{ currentUser.role }}
+                  </span>
+                </div>
+              </div>
+
+              <!-- ================================================== -->
+              <!-- INFORMATIONS STATIQUES                             -->
+              <!-- Organisation, nombre de projets, agents          -->
+              <!-- ================================================== -->
+              <div class="mb-3">
+                <div style="font-size:.78rem;color:var(--tx3)">Organisation</div>
+                <div style="font-weight:600">{{ organizationName || currentUser.organization }}</div>
+              </div>
+
+              <div class="mb-3">
+                <div style="font-size:.78rem;color:var(--tx3)">Projets actifs</div>
+                <div style="font-weight:600;color:var(--pur)">{{ projects.length }}</div>
+              </div>
+
+              <!-- ================================================== -->
+              <!-- SECTION SKILLS : Liste des compétences            -->
+              <!-- Affichage avec niveau, années d'expérience       -->
+              <!-- ================================================== -->
+              <div class="mb-4">
+
+                <!-- En-tête skills -->
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                  <div>
+                    <div style="font-size:.78rem;color:var(--tx3)">Skills</div>
+                    <div style="font-weight:700;color:#3b82f6">
+                      {{ userSkills.length }} skill(s)
+                    </div>
+                  </div>
+
+                  <!-- Bouton : Créer un nouveau skill -->
+                  <button class="boc btn px-3 py-2"
+                          style="font-size:.76rem;border-radius:10px"
+                          (click)="openCreateSkill()">
+                    <i class="fa-solid fa-plus me-1"></i>
+                    Créer
+                  </button>
+                </div>
+
+                <!-- Message d'erreur skills -->
+                <div class="err-msg" *ngIf="skillError" style="font-size:.76rem;margin-bottom:10px">
+                  <i class="fa-solid fa-circle-exclamation me-1"></i>
+                  <span>{{ skillError }}</span>
+                </div>
+
+                <!-- Indicateur de chargement -->
+                <div *ngIf="loadingSkills"
+                     style="font-size:.78rem;color:var(--tx3);padding:12px;border-radius:12px;background:rgba(59,130,246,.08)">
+                  Chargement des skills...
+                </div>
+
+                <!-- Message si aucun skill -->
+                <div *ngIf="!loadingSkills && userSkills.length === 0"
+                     style="font-size:.78rem;color:var(--tx3);padding:12px;border:1px dashed rgba(59,130,246,.35);border-radius:12px;background:rgba(59,130,246,.06)">
+                  Aucun skill ajouté au profil.
+                </div>
+
+                <!-- Liste des skills -->
+                <div class="d-flex flex-column gap-2" *ngIf="!loadingSkills && userSkills.length > 0">
+
+                  <!-- Carte skill individuelle -->
+                  <div *ngFor="let userSkill of userSkills"
+                       class="d-flex align-items-center justify-content-between gap-2"
+                       style="padding:10px 12px;border-radius:14px;border:1px solid rgba(59,130,246,.18);background:linear-gradient(135deg,rgba(59,130,246,.10),rgba(139,92,246,.08));">
+
+                    <!-- Informations du skill -->
+                    <div style="min-width:0">
+                      <div class="d-flex align-items-center gap-2 mb-1">
+                        <!-- Indicateur de niveau (couleur) -->
+                        <span style="width:9px;height:9px;border-radius:999px;flex-shrink:0"
+                              [style.background]="userSkill.level === 'EXPERT'
+                                ? '#f59e0b'
+                                : userSkill.level === 'ADVANCED'
+                                  ? '#8b5cf6'
+                                  : userSkill.level === 'INTERMEDIATE'
+                                    ? '#3b82f6'
+                                    : '#10b981'">
+                        </span>
+
+                        <!-- Nom du skill -->
+                        <strong style="font-size:.86rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+                          {{ userSkill.skill_name }}
+                        </strong>
+                      </div>
+
+                      <!-- Badges : niveau, années, certification -->
+                      <div class="d-flex align-items-center flex-wrap gap-1"
+                           style="font-size:.68rem;color:var(--tx3)">
+
+                        <!-- Niveau -->
+                        <span style="padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.55);color:#4f46e5;font-weight:600">
+                          {{ getSkillLevelLabel(userSkill.level) }}
+                        </span>
+
+                        <!-- Années d'expérience -->
+                        <span style="padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.55)">
+                          {{ userSkill.years_of_experience }} an(s)
+                        </span>
+
+                        <!-- Certification -->
+                        <span *ngIf="userSkill.certified"
+                              style="padding:3px 8px;border-radius:999px;background:rgba(16,185,129,.12);color:#059669;font-weight:600">
+                          <i class="fa-solid fa-certificate me-1"></i>
+                          Certifié
+                        </span>
+
+                      </div>
+                    </div>
+
+                    <!-- Bouton : Retirer le skill -->
+                    <button type="button"
+                            class="btn"
+                            title="Retirer ce skill"
+                            (click)="deleteUserSkill(userSkill)"
+                            style="width:30px;height:30px;border-radius:10px;padding:0;background:rgba(239,68,68,.10);color:#ef4444;font-size:.78rem;flex-shrink:0">
+                      <i class="fa-solid fa-xmark"></i>
+                    </button>
+
+                  </div>
+
+                </div>
+
+                <!-- Bouton : Ajouter un skill au profil -->
+                <button class="bgrd btn w-100 py-2 mt-3"
+                        style="font-size:.82rem;border-radius:12px"
+                        (click)="openAddSkill()">
+                  <i class="fa-solid fa-plus me-2"></i>
+                  Ajouter un skill au profil
+                </button>
+
+              </div>
+
+              <!-- Bouton : Modifier le profil -->
+              <button class="boc btn w-100 py-2 mb-2" style="font-size:.82rem" (click)="openEditProfile()">
+                <i class="fa-regular fa-pen-to-square me-2"></i>Modifier profil
+              </button>
+
+            </div>
+          </div>
+
+          <!-- ==================================================== -->
+          <!-- COLONNE 2 : LISTE DES PROJETS                        -->
+          <!-- Affiche tous les projets avec leur statut et stats  -->
+          <!-- ==================================================== -->
+          <div class="col-xl-9 col-lg-8">
+            <div class="chart-card h-100">
+
+              <!-- En-tête des projets -->
+              <div class="chart-card-header">
+                <div class="chart-card-title">
+                  <i class="fa-solid fa-folder-tree" style="color:var(--pur)"></i>
+                  Projets
+                </div>
+
+                <!-- Bouton : Nouveau projet -->
+                <button
+                  class="bgrd btn px-3 py-2"
+                  style="font-size:.8rem"
+                  (click)="openAddProject()">
+                  <i class="fa-solid fa-plus me-1"></i>
+                  Nouveau
+                </button>
+              </div>
+
+              <!-- Message d'erreur projets -->
+              <div class="err-msg" *ngIf="projectError">
+                <i class="fa-solid fa-circle-exclamation me-1"></i>
+                <span>{{ projectError }}</span>
+              </div>
+
+              <!-- Indicateur de chargement -->
+              <div
+                *ngIf="loadingProjects"
+                style="font-size:.85rem;color:var(--tx3)">
+                Chargement des projets...
+              </div>
+
+              <!-- Message si aucun projet -->
+              <div
+                *ngIf="!loadingProjects && projects.length === 0"
+                style="font-size:.85rem;color:var(--tx3)">
+                Aucun projet pour le moment.
+              </div>
+
+              <!-- Liste des projets -->
+              <div
+                class="d-flex flex-column gap-3"
+                *ngIf="!loadingProjects">
+
+                <!-- Carte projet individuelle -->
+                <div
+                  class="agent-card"
+                  *ngFor="let project of projects">
+
+                  <!-- En-tête du projet -->
+                  <div class="agent-card-top">
+
+                    <!-- Icône du projet -->
+                    <div
+                      class="agent-icon"
+                      style="background:rgba(139,92,246,.14);border-color:rgba(139,92,246,.28)">
+                      <i
+                        class="fa-solid fa-diagram-project"
+                        style="color:#a78bfa">
+                      </i>
+                    </div>
+
+                    <!-- Informations du projet -->
+                    <div class="agent-info">
+
+                      <div class="agent-name-row">
+
+                        <!-- Nom du projet -->
+                        <strong>{{ project.name }}</strong>
+
+                        <!-- Badge statut -->
+                        <span
+                          class="bst"
+                          [class]="getProjectStatusClass(project.status)">
+                          {{ getProjectStatusLabel(project.status) }}
+                        </span>
+
+                      </div>
+
+                      <!-- Description -->
+                      <div class="agent-sub">
+                        {{ project.description }}
+                      </div>
+
+                    </div>
+
+                  </div>
+
+                  <!-- Statistiques du projet -->
+                  <div class="agent-stats">
+
+                    <!-- Nombre d'Epics -->
+                    <div class="agent-stat">
+                      <div
+                        class="agent-stat-val"
+                        style="color:var(--pur)">
+                        {{ project['epics_count'] || 0 }}
+                      </div>
+                      <div class="agent-stat-lbl">
+                        Epics
+                      </div>
+                    </div>
+
+                    <!-- Nombre de membres (adhesions ACCEPTED uniquement) -->
+                    <div class="agent-stat">
+                      <div
+                        class="agent-stat-val"
+                        style="color:#34d399">
+                        {{ project['members']?.length || 0 }}
+                      </div>
+                      <div class="agent-stat-lbl">
+                        Membres
+                      </div>
+                    </div>
+
+                    <!-- Pourcentage d'avancement -->
+                    <div class="agent-stat">
+                      <div
+                        class="agent-stat-val"
+                        style="color:#60a5fa">
+                        {{ getProjectProgress(project) }}%
+                      </div>
+                      <div class="agent-stat-lbl">
+                        Avancement
+                      </div>
+                    </div>
+
+                  </div>
+
+                  <!-- Barre de progression -->
+                  <div class="rtbar mt-2 mb-3">
+
+                    <div
+                      class="rtfill"
+                      [style.width.%]="getProjectProgress(project)"
+                      style="background:linear-gradient(90deg,var(--pur),#34d399)">
+                    </div>
+
+                  </div>
+
+                  <!-- Actions du projet -->
+                  <div class="agent-actions">
+
+                    <!-- Bouton : Consulter -->
+                    <button
+                      class="boc btn flex-fill py-2"
+                      style="font-size:.82rem"
+                      (click)="consultProject(project)">
+                      <i class="fa-solid fa-eye me-1"></i>
+                      Consulter
+                    </button>
+
+                    <!-- Bouton : Backlog -->
+                    <button
+                      class="bgrd btn flex-fill py-2"
+                      style="font-size:.82rem"
+                      (click)="goToBacklog(project)">
+                      <i class="fa-solid fa-list-check me-1"></i>
+                      Backlog
+                    </button>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ============================================================ -->
+  <!-- MODAL : MODIFICATION DU PROFIL                               -->
+  <!-- Overlay + carte de modification des informations utilisateur -->
+  <!-- ============================================================ -->
+
+  <!-- Overlay -->
+  <div class="mob-overlay visible" *ngIf="showProfileModal" (click)="closeModals()"></div>
+
+  <!-- Carte modal -->
+  <div class="settings-card"
+       *ngIf="showProfileModal"
+       style="position:fixed;z-index:1100;top:50%;left:50%;transform:translate(-50%,-50%);width:min(520px,92vw)">
+
+    <!-- Titre du modal -->
+    <div class="settings-card-title">
+      <i class="fa-regular fa-user" style="color:var(--pur)"></i>
+      Modifier profil
+    </div>
+
+    <!-- Champ : Nom complet -->
+    <div class="mb-3">
+      <label class="olbl">Nom</label>
+      <input class="oinp" type="text" [(ngModel)]="profileForm.full_name">
+    </div>
+
+    <!-- Champ : Email -->
+    <div class="mb-3">
+      <label class="olbl">Email</label>
+      <input class="oinp" type="email" [(ngModel)]="profileForm.email">
+    </div>
+
+    <!-- Champ : Organisation -->
+    <div class="mb-4">
+      <label class="olbl">Organisation</label>
+      <input class="oinp" type="text" [(ngModel)]="profileForm.organization">
+    </div>
+
+    <!-- Boutons d'action -->
+    <div class="d-flex gap-2 justify-content-end">
+      <button class="boc btn px-3 py-2" style="font-size:.82rem" (click)="closeModals()">Annuler</button>
+      <button class="bgrd btn px-3 py-2" style="font-size:.82rem" (click)="saveProfile()">Sauvegarder</button>
+    </div>
+  </div>
+
+<!-- ============================================================ -->
+<!-- MODAL : CRÉATION D'UN PROJET                                 -->
+<!-- Formulaire complet avec selects dynamiques basés sur les enums -->
+<!-- ============================================================ -->
+
+<!-- Overlay -->
+<div class="mob-overlay visible" *ngIf="showProjectModal" (click)="closeModals()"></div>
+
+<!-- Carte modal -->
+<div class="settings-card"
+     *ngIf="showProjectModal"
+     style="position:fixed;
+            z-index:1100;
+            top:50%;
+            left:50%;
+            transform:translate(-50%,-50%);
+            width:min(720px,95vw);
+            max-height:90vh;
+            overflow-y:auto;">
+
+  <!-- Titre du modal -->
+  <div class="settings-card-title">
+    <i class="fa-solid fa-folder-plus" style="color:var(--pur)"></i>
+    Créer un nouveau projet
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Message d'erreur                                             -->
+  <!-- ============================================================ -->
+  <div
+    class="err-msg"
+    *ngIf="projectError"
+    style="margin-bottom:14px">
+
+    <i class="fa-solid fa-circle-exclamation me-1"></i>
+    <span>{{ projectError }}</span>
+
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Champ : Nom du projet                                        -->
+  <!-- ============================================================ -->
+  <div class="mb-3">
+    <label class="olbl">
+      Nom du projet
+      <span style="color:#ef4444;">*</span>
+    </label>
+
+    <input
+      class="oinp"
+      type="text"
+      placeholder="Ex : AI Product Owner Assistant"
+      [(ngModel)]="projectForm.name">
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Champ : Description                                          -->
+  <!-- ============================================================ -->
+  <div class="mb-3">
+    <label class="olbl">Description</label>
+
+    <textarea
+      class="oinp"
+      rows="3"
+      placeholder="Décrivez brièvement votre projet..."
+      [(ngModel)]="projectForm.description">
+    </textarea>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Champ : Vision                                               -->
+  <!-- ============================================================ -->
+  <div class="mb-3">
+    <label class="olbl">Vision</label>
+
+    <textarea
+      class="oinp"
+      rows="3"
+      placeholder="Quelle est la vision globale du produit ?"
+      [(ngModel)]="projectForm.vision">
+    </textarea>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Champ : Objectif métier                                      -->
+  <!-- ============================================================ -->
+  <div class="mb-4">
+    <label class="olbl">Objectif métier</label>
+
+    <textarea
+      class="oinp"
+      rows="3"
+      placeholder="Quel problème métier souhaitez-vous résoudre ?"
+      [(ngModel)]="projectForm.business_goal">
+    </textarea>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- CONFIGURATION : SELECTS DYNAMIQUES                           -->
+  <!-- Basés sur les enums TypeScript via EnumUtilsService          -->
+  <!-- ============================================================ -->
+  <div class="row g-3 mb-3">
+
+    <!-- Statut -->
+    <div class="col-md-4">
+      <label class="olbl">Statut</label>
+
+      <select class="oinp" [(ngModel)]="projectForm.status">
+        <option
+          *ngFor="let option of statusOptions"
+          [value]="option.value">
+          {{ option.label }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Méthodologie -->
+    <div class="col-md-4">
+      <label class="olbl">Méthodologie</label>
+
+      <select class="oinp" [(ngModel)]="projectForm.methodology">
+        <option
+          *ngFor="let option of methodologyOptions"
+          [value]="option.value">
+          {{ option.label }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Priorité -->
+    <div class="col-md-4">
+      <label class="olbl">Priorité</label>
+
+      <select class="oinp" [(ngModel)]="projectForm.priority">
+        <option
+          *ngFor="let option of priorityOptions"
+          [value]="option.value">
+          {{ option.label }}
+        </option>
+      </select>
+    </div>
+
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Type de produit                                              -->
+  <!-- ============================================================ -->
+  <div class="mb-3">
+    <label class="olbl">Type de produit</label>
+
+    <select class="oinp" [(ngModel)]="projectForm.product_type">
+      <option
+        *ngFor="let option of productTypeOptions"
+        [value]="option.value">
+        {{ option.label }}
+      </option>
+    </select>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Dates : Début et Fin                                         -->
+  <!-- ============================================================ -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-md-6">
+      <label class="olbl">Date de début</label>
+
+      <input
+        class="oinp"
+        type="date"
+        [(ngModel)]="projectForm.start_date">
+    </div>
+
+    <div class="col-md-6">
+      <label class="olbl">Date de fin</label>
+
+      <input
+        class="oinp"
+        type="date"
+        [(ngModel)]="projectForm.end_date">
+    </div>
+
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Section : Membres (information)                              -->
+  <!-- ============================================================ -->
+  <div class="mb-4">
+
+    <label class="olbl">Membres</label>
+
+    <div style="padding:14px;border-radius:12px;background:rgba(59,130,246,.06);border:1px dashed rgba(59,130,246,.25);color:var(--tx3);font-size:.82rem;">
+      <i class="fa-solid fa-users me-2"></i>
+      Les membres pourront être ajoutés après la création du projet.
+    </div>
+
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Information : Création intelligente                          -->
+  <!-- ============================================================ -->
+  <div style="padding:14px;border-radius:14px;background:linear-gradient(135deg,rgba(139,92,246,.10),rgba(59,130,246,.08));border:1px solid rgba(139,92,246,.18);margin-bottom:20px;">
+
+    <div style="font-size:.82rem;font-weight:700;margin-bottom:6px;">
+      <i class="fa-solid fa-circle-info me-1" style="color:var(--pur)"></i>
+      Création intelligente
+    </div>
+
+    <div style="font-size:.76rem;color:var(--tx3);">
+      Le projet sera créé via l'API Django puis ajouté automatiquement au tableau de bord. Les Epics, Features, User Stories et les agents IA pourront ensuite être générés automatiquement.
+    </div>
+
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- Boutons d'action                                             -->
+  <!-- ============================================================ -->
+  <div class="d-flex justify-content-end gap-2">
+
+    <!-- Annuler -->
+    <button
+      class="boc btn px-3 py-2"
+      style="font-size:.82rem"
+      (click)="closeModals()">
+      Annuler
+    </button>
+
+    <!-- Créer -->
+    <button
+      class="bgrd btn px-3 py-2"
+      style="font-size:.82rem"
+      [disabled]="!projectForm.name || !projectForm.name.trim()"
+      (click)="addProject()">
+      <i class="fa-solid fa-plus me-1"></i>
+      Créer le projet
+    </button>
+
+  </div>
+
+</div>
+<!-- ============================================================ -->
+<!-- FIN MODAL : CRÉATION D'UN PROJET                             -->
+<!-- ============================================================ -->
+
+  <!-- ============================================================ -->
+  <!-- MODAL : AJOUT D'UN SKILL AU PROFIL                           -->
+  <!-- Sélectionner un skill existant et définir le niveau          -->
+  <!-- ============================================================ -->
+
+  <!-- Overlay -->
+  <div class="mob-overlay visible" *ngIf="showSkillModal" (click)="closeModals()"></div>
+
+  <!-- Carte modal -->
+  <div class="settings-card"
+       *ngIf="showSkillModal"
+       style="position:fixed;z-index:1100;top:50%;left:50%;transform:translate(-50%,-50%);width:min(540px,92vw)">
+
+    <!-- Titre -->
+    <div class="settings-card-title">
+      <i class="fa-solid fa-code" style="color:var(--pur)"></i>
+      Ajouter un skill au profil
+    </div>
+
+    <!-- Sélection du skill -->
+    <div class="mb-3">
+      <label class="olbl">Skill</label>
+      <select class="oinp" [(ngModel)]="skillForm.skill">
+        <option [ngValue]="null">Choisir un skill</option>
+        <option *ngFor="let skill of skills" [ngValue]="skill.id">
+          {{ skill.name }} - {{ skill.category }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Sélection du niveau -->
+    <div class="mb-3">
+      <label class="olbl">Niveau</label>
+      <select class="oinp" [(ngModel)]="skillForm.level">
+        <option value="BEGINNER">Débutant</option>
+        <option value="INTERMEDIATE">Intermédiaire</option>
+        <option value="ADVANCED">Avancé</option>
+        <option value="EXPERT">Expert</option>
+      </select>
+    </div>
+
+    <!-- Années d'expérience -->
+    <div class="mb-3">
+      <label class="olbl">Années d'expérience</label>
+      <input class="oinp" type="number" min="0" [(ngModel)]="skillForm.years_of_experience">
+    </div>
+
+    <!-- Certification -->
+    <div class="mb-4">
+      <label class="olbl" style="display:flex;align-items:center;gap:8px">
+        <input type="checkbox" [(ngModel)]="skillForm.certified">
+        Certifié
+      </label>
+    </div>
+
+    <!-- Boutons d'action -->
+    <div class="d-flex gap-2 justify-content-end">
+      <button class="boc btn px-3 py-2" style="font-size:.82rem" (click)="closeModals()">Annuler</button>
+      <button class="bgrd btn px-3 py-2" style="font-size:.82rem" (click)="addUserSkill()">Ajouter</button>
+    </div>
+
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- MODAL : CRÉATION D'UN NOUVEAU SKILL                          -->
+  <!-- Créer un skill personnalisé avant de l'ajouter au profil    -->
+  <!-- ============================================================ -->
+
+  <!-- Overlay -->
+  <div class="mob-overlay visible" *ngIf="showCreateSkillModal" (click)="closeModals()"></div>
+
+  <!-- Carte modal -->
+  <div class="settings-card"
+       *ngIf="showCreateSkillModal"
+       style="position:fixed;z-index:1100;top:50%;left:50%;transform:translate(-50%,-50%);width:min(540px,92vw)">
+
+    <!-- Titre -->
+    <div class="settings-card-title">
+      <i class="fa-solid fa-sparkles" style="color:var(--pur)"></i>
+      Créer un nouveau skill
+    </div>
+
+    <!-- Nom du skill -->
+    <div class="mb-3">
+      <label class="olbl">Nom du skill</label>
+      <input class="oinp" type="text" [(ngModel)]="createSkillForm.name">
+    </div>
+
+    <!-- Catégorie -->
+    <div class="mb-4">
+      <label class="olbl">Catégorie</label>
+      <select class="oinp" [(ngModel)]="createSkillForm.category" name="category">
+        <option [ngValue]="null" disabled>-- Sélectionner une catégorie --</option>
+        <option *ngFor="let category of skillCategories" [value]="category.value">
+          {{ category.label }}
+        </option>
+      </select>
+    </div>
+
+    <!-- Boutons d'action -->
+    <div class="d-flex gap-2 justify-content-end">
+      <button class="boc btn px-3 py-2" style="font-size:.82rem" (click)="closeModals()">Annuler</button>
+      <button class="bgrd btn px-3 py-2" style="font-size:.82rem" (click)="createSkill()">Créer</button>
+    </div>
+
+  </div>
+
+</div>
+<!-- ============================================================ -->
+<!-- FIN DU TEMPLATE : ESPACE PRODUCT OWNER                       -->
+<!-- ============================================================ -->

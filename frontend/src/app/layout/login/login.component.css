@@ -1,0 +1,69 @@
+/*
+ * La regle globale .err-msg { display: none } (assets/landing/css/style.css)
+ * cache ce message par defaut -- ce composant n'avait aucun style local
+ * pour le rendre visible malgre le *ngIf Angular qui l'ajoute bien au DOM.
+ * On le rend visible ici, et on ajoute les styles pour les nouveaux
+ * messages (succes inscription, renvoi de verification).
+ */
+.err-msg {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  background: rgba(248, 113, 113, 0.1);
+  border: 1px solid rgba(248, 113, 113, 0.25);
+  color: #f87171;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  margin-bottom: 12px;
+}
+
+.ok-msg {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(52, 211, 153, 0.1);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  color: #059669;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.82rem;
+  margin-bottom: 12px;
+}
+
+.resend-verification {
+  margin: -6px 0 14px;
+}
+
+.resend-verification button {
+  background: none;
+  border: none;
+  color: var(--pur, #8b5cf6);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+
+.resend-verification button:hover { text-decoration: underline; }
+.resend-verification button:disabled { opacity: 0.6; cursor: default; }
+
+.resend-message {
+  margin-top: 6px;
+  font-size: 0.78rem;
+  color: var(--tx3, #64748b);
+}
+
+.signup-scope-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  background: rgba(139, 92, 246, 0.08);
+  border: 1px solid rgba(139, 92, 246, 0.2);
+  color: var(--tx2, #475569);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  margin-bottom: 12px;
+}

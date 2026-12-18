@@ -1,0 +1,127 @@
+.memory-hint,
+.memory-empty {
+  color: var(--tx3);
+  font-size: .82rem;
+  font-style: italic;
+  padding: 10px 0;
+}
+
+.memory-entry {
+  padding: 10px 0;
+  border-top: 1px solid var(--bd);
+}
+
+.memory-entry:first-of-type {
+  border-top: none;
+  padding-top: 0;
+}
+
+.memory-entry-tag {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: .65rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  margin-bottom: 6px;
+}
+
+.memory-entry p {
+  margin: 0;
+  color: var(--tx2);
+  font-size: .78rem;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.memory-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.memory-kpi {
+  background: var(--sf);
+  border: 1px solid var(--bd);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.memory-kpi span {
+  display: block;
+  font-size: .72rem;
+  color: var(--tx3);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  margin-bottom: 6px;
+}
+
+.memory-kpi strong {
+  display: block;
+  color: var(--tx);
+  font-size: 1.4rem;
+}
+
+.memory-kpi small {
+  color: var(--tx3);
+  font-size: .74rem;
+}
+
+.memory-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.memory-panel {
+  background: var(--sf);
+  border: 1px solid var(--bd);
+  border-radius: 16px;
+  padding: 16px;
+}
+
+.memory-panel h3 {
+  margin: 0 0 14px;
+  color: var(--tx);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.breakdown-item {
+  margin-bottom: 13px;
+}
+
+.breakdown-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--tx3);
+  font-size: .76rem;
+  margin-bottom: 6px;
+}
+
+.breakdown-top strong {
+  color: var(--tx);
+}
+
+.breakdown-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, .16);
+  overflow: hidden;
+}
+
+.breakdown-bar div {
+  height: 100%;
+  border-radius: inherit;
+}
+
+@media (max-width: 950px) {
+  .memory-kpis,
+  .memory-layout {
+    grid-template-columns: 1fr;
+  }
+}

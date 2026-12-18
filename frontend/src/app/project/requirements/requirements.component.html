@@ -1,0 +1,188 @@
+<section class="db-section active">
+
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Requirements</h1>
+      <p class="section-sub">Vision produit, exigences métier, user stories, critères d'acceptation, NFR et risques — générés à partir des opportunités Discovery validées.</p>
+    </div>
+  </div>
+
+  <div class="req-card" *ngIf="!discoveryValidated">
+    <p class="req-hint">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      Aucune run Discovery validée pour ce projet. Lance et valide Discovery avant de pouvoir lancer Requirements.
+    </p>
+  </div>
+
+  <div class="req-card" *ngIf="discoveryValidated">
+
+    <h3 class="req-card-title">Contexte additionnel (optionnel)</h3>
+
+    <div class="req-source-block">
+      <label class="req-field-label"><i class="fa-solid fa-keyboard"></i> Prompt</label>
+      <textarea
+        class="req-textarea"
+        rows="4"
+        placeholder="Précision, contrainte ou besoin supplémentaire à prendre en compte..."
+        [(ngModel)]="promptText"></textarea>
+    </div>
+
+    <div class="req-source-block">
+      <label class="req-field-label"><i class="fa-solid fa-file-lines"></i> Cahier(s) des charges</label>
+
+      <div class="req-checklist" *ngIf="documents.length > 0">
+        <label class="req-check-item" *ngFor="let doc of documents">
+          <input
+            type="checkbox"
+            [checked]="selectedDocumentIds.has(doc.id)"
+            (change)="toggleDocument(doc.id)">
+          <span>{{ doc.title }}</span>
+        </label>
+      </div>
+      <p class="req-hint" *ngIf="documents.length === 0">Aucun document indexé pour ce projet.</p>
+
+      <label class="req-upload-btn">
+        <i class="fa-solid fa-upload me-2"></i>
+        {{ uploading ? 'Envoi en cours...' : 'Déposer un nouveau document ici' }}
+        <input type="file" hidden [disabled]="uploading" (change)="onFileSelected($event)">
+      </label>
+    </div>
+
+    <div class="req-source-block">
+      <label class="req-field-label"><i class="fa-solid fa-microphone-lines"></i> Réunion(s) déjà analysée(s)</label>
+
+      <div class="req-checklist" *ngIf="meetings.length > 0">
+        <label class="req-check-item" *ngFor="let m of meetings">
+          <input
+            type="checkbox"
+            [checked]="selectedMeetingIds.has(m.id)"
+            (change)="toggleMeeting(m.id)">
+          <span>{{ m.title }}</span>
+        </label>
+      </div>
+      <p class="req-hint" *ngIf="meetings.length === 0">Aucune réunion terminée n'est disponible pour ce projet.</p>
+    </div>
+
+    <button
+      *ngIf="canManage"
+      class="bgrd btn px-3 py-2 req-launch-btn"
+      [disabled]="!canLaunch()"
+      (click)="launch()">
+      <i class="fa-solid fa-spinner fa-spin me-2" *ngIf="launching"></i>
+      <i class="fa-solid fa-play me-2" *ngIf="!launching"></i>
+      Lancer Requirements
+    </button>
+  </div>
+
+  <div class="req-card" *ngIf="currentRun">
+
+    <div class="req-result-head">
+      <h3 class="req-card-title">Résultat</h3>
+      <span class="bst" [class]="statusClass()">{{ statusLabel() }}</span>
+    </div>
+
+    <div class="req-error" *ngIf="currentRun.status === PipelineStatus.FAILED">
+      <i class="fa-solid fa-triangle-exclamation"></i> {{ currentRun.error }}
+    </div>
+
+    <ng-container *ngIf="output() as out">
+
+      <p class="req-sources-used" *ngIf="out.intake_sources?.length">
+        <i class="fa-solid fa-layer-group"></i> Sources combinées : {{ out.intake_sources.join(' · ') }}
+      </p>
+
+      <!-- AGENT : Product Vision -->
+      <div class="req-agent-block" *ngIf="out.product_vision as vision">
+        <h4 class="req-section-title"><i class="fa-solid fa-bullseye"></i> Agent Product Vision</h4>
+
+        <div class="req-vision-card">
+          <div class="req-vision-head">
+            <strong>{{ vision.name }}</strong>
+            <span class="req-tagline">{{ vision.tagline }}</span>
+          </div>
+          <p><strong>Problème :</strong> {{ vision.problem }}</p>
+          <p><strong>Solution :</strong> {{ vision.solution }}</p>
+
+          <div class="req-value-list" *ngIf="vision.business_value?.length">
+            <span class="req-value-item" *ngFor="let v of vision.business_value">{{ v }}</span>
+          </div>
+
+          <div class="req-personas" *ngIf="vision.personas?.length">
+            <div class="req-persona" *ngFor="let p of vision.personas">
+              <i class="fa-solid fa-user"></i>
+              <div>
+                <strong>{{ p.name }}</strong>
+                <div class="req-persona-actions">{{ p.actions.join(' · ') }}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AGENT : Business Requirements + User Story + Acceptance Criteria -->
+      <div class="req-agent-block">
+        <h4 class="req-section-title"><i class="fa-solid fa-layer-group"></i> Exigences métier, User Stories &amp; Critères d'acceptation ({{ out.business_requirements.length }})</h4>
+
+        <div class="req-requirement" *ngFor="let req of out.business_requirements">
+          <div class="req-requirement-head">
+            <strong>{{ req.title }}</strong>
+            <span class="bst" [class]="priorityClass(req.priority)">{{ req.priority }}</span>
+          </div>
+          <p>{{ req.description }}</p>
+
+          <div class="req-story" *ngFor="let story of storiesFor(req.title)">
+            <div class="req-story-title">{{ story.title }}</div>
+            <div class="req-story-fmt">En tant que {{ story.as_a }}, je veux {{ story.i_want }}, afin de {{ story.so_that }}.</div>
+            <ul class="req-ac-list" *ngIf="criteriaFor(story.title).length">
+              <li *ngFor="let ac of criteriaFor(story.title)">{{ ac.description }}</li>
+            </ul>
+          </div>
+        </div>
+        <p class="req-hint" *ngIf="out.business_requirements.length === 0">Aucune exigence métier produite.</p>
+      </div>
+
+      <!-- AGENT : Non-Functional Requirements -->
+      <div class="req-agent-block">
+        <h4 class="req-section-title"><i class="fa-solid fa-shield-halved"></i> Agent Non-Functional Requirements</h4>
+
+        <div class="req-nfr-category" *ngFor="let cat of out.non_functional_requirements">
+          <div class="req-nfr-title">{{ cat.category }}</div>
+          <ul class="req-nfr-list">
+            <li *ngFor="let item of cat.items">{{ item }}</li>
+          </ul>
+        </div>
+        <p class="req-hint" *ngIf="out.non_functional_requirements.length === 0">Aucune exigence non fonctionnelle identifiée.</p>
+      </div>
+
+      <!-- AGENT : Risk Analysis -->
+      <div class="req-agent-block">
+        <h4 class="req-section-title"><i class="fa-solid fa-triangle-exclamation"></i> Agent Risk Analysis ({{ out.risks.length }})</h4>
+
+        <div class="req-risk" *ngFor="let risk of out.risks">
+          <div class="req-risk-head">
+            <strong>{{ risk.title }}</strong>
+            <div class="req-risk-badges">
+              <span class="bst" [class]="riskClass(risk.impact)">Impact {{ risk.impact }}</span>
+              <span class="bst" [class]="riskClass(risk.probability)">Proba {{ risk.probability }}</span>
+            </div>
+          </div>
+          <p>{{ risk.mitigation }}</p>
+        </div>
+        <p class="req-hint" *ngIf="out.risks.length === 0">Aucun risque identifié.</p>
+      </div>
+
+      <button
+        class="btn px-3 py-2 req-launch-btn"
+        *ngIf="canManage && currentRun.status === PipelineStatus.COMPLETED"
+        [disabled]="validating"
+        (click)="validate()">
+        <i class="fa-solid fa-spinner fa-spin me-2" *ngIf="validating"></i>
+        <i class="fa-solid fa-check me-2" *ngIf="!validating"></i>
+        Valider et créer le backlog
+      </button>
+
+    </ng-container>
+
+  </div>
+
+</section>

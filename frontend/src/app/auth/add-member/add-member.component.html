@@ -1,0 +1,49 @@
+<div class="add-member-page">
+  <div class="add-member-card">
+
+    <div class="add-member-header">
+      <div class="add-member-icon"><i class="fa-solid fa-user-plus"></i></div>
+      <h1>Ajouter un membre</h1>
+      <p>Le membre recevra un email pour définir son propre mot de passe et activer son compte.</p>
+    </div>
+
+    <div class="ok-msg" *ngIf="successMessage">
+      <i class="fa-solid fa-circle-check me-1"></i>
+      <span>{{ successMessage }}</span>
+    </div>
+
+    <div class="err-msg" *ngIf="errorMessage">
+      <i class="fa-solid fa-circle-exclamation me-1"></i>
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+      <label class="olbl">Prénom</label>
+      <input class="oinp" type="text" formControlName="first_name" placeholder="Prénom" [class.is-invalid]="isInvalid('first_name')">
+
+      <label class="olbl">Nom</label>
+      <input class="oinp" type="text" formControlName="last_name" placeholder="Nom" [class.is-invalid]="isInvalid('last_name')">
+
+      <label class="olbl">Adresse e-mail</label>
+      <input class="oinp" type="email" formControlName="email" placeholder="membre@exemple.com" [class.is-invalid]="isInvalid('email')">
+
+      <label class="olbl">Rôle</label>
+      <select class="oinp" formControlName="role">
+        <option *ngFor="let r of roles" [value]="r.value">{{ r.label }}</option>
+      </select>
+
+      <button type="submit" class="bgrd btn w-100 py-3" [disabled]="loading">
+        <span *ngIf="!loading"><i class="fa-solid fa-paper-plane me-2"></i>Envoyer l'invitation</span>
+        <span *ngIf="loading"><i class="fa-solid fa-spinner fa-spin me-1"></i>Envoi…</span>
+      </button>
+
+    </form>
+
+    <a routerLink="/dashboard" class="back-link">
+      <i class="fa-solid fa-arrow-left me-1"></i>
+      Retour au tableau de bord
+    </a>
+
+  </div>
+</div>

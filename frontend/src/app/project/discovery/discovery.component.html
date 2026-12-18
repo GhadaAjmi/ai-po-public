@@ -1,0 +1,172 @@
+<section class="db-section active">
+
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Discovery</h1>
+      <p class="section-sub">Combine un prompt et/ou un ou plusieurs documents et/ou une ou plusieurs réunions pour en extraire des opportunités produit.</p>
+    </div>
+  </div>
+
+  <div class="disco-card">
+
+    <h3 class="disco-card-title">Sources d'analyse (combinables)</h3>
+
+    <!-- PROMPT -->
+    <div class="disco-source-block">
+      <label class="disco-field-label"><i class="fa-solid fa-keyboard"></i> Prompt (optionnel)</label>
+      <textarea
+        class="disco-textarea"
+        rows="5"
+        placeholder="Décris l'idée produit, le besoin exprimé par le client, ou colle un extrait de brief..."
+        [(ngModel)]="promptText"></textarea>
+    </div>
+
+    <!-- DOCUMENTS -->
+    <div class="disco-source-block">
+      <label class="disco-field-label"><i class="fa-solid fa-file-lines"></i> Cahier(s) des charges (optionnel, plusieurs possibles)</label>
+
+      <div class="disco-checklist" *ngIf="documents.length > 0">
+        <label class="disco-check-item" *ngFor="let doc of documents">
+          <input
+            type="checkbox"
+            [checked]="selectedDocumentIds.has(doc.id)"
+            (change)="toggleDocument(doc.id)">
+          <span>{{ doc.title }}</span>
+        </label>
+      </div>
+      <p class="disco-hint" *ngIf="documents.length === 0">Aucun document indexé pour ce projet pour le moment.</p>
+
+      <label class="disco-upload-btn">
+        <i class="fa-solid fa-upload me-2"></i>
+        {{ uploading ? 'Envoi en cours...' : 'Déposer un nouveau document ici' }}
+        <input type="file" hidden [disabled]="uploading" (change)="onFileSelected($event)">
+      </label>
+    </div>
+
+    <!-- MEETINGS -->
+    <div class="disco-source-block">
+      <label class="disco-field-label"><i class="fa-solid fa-microphone-lines"></i> Réunion(s) déjà analysée(s) (optionnel, plusieurs possibles)</label>
+
+      <div class="disco-checklist" *ngIf="meetings.length > 0">
+        <label class="disco-check-item" *ngFor="let m of meetings">
+          <input
+            type="checkbox"
+            [checked]="selectedMeetingIds.has(m.id)"
+            (change)="toggleMeeting(m.id)">
+          <span>{{ m.title }}</span>
+        </label>
+      </div>
+      <p class="disco-hint" *ngIf="meetings.length === 0">Aucune réunion terminée n'est disponible pour ce projet.</p>
+    </div>
+
+    <button
+      *ngIf="canManage"
+      class="bgrd btn px-3 py-2 disco-launch-btn"
+      [disabled]="!canLaunch()"
+      (click)="launch()">
+      <i class="fa-solid fa-spinner fa-spin me-2" *ngIf="launching"></i>
+      <i class="fa-solid fa-play me-2" *ngIf="!launching"></i>
+      Lancer Discovery
+    </button>
+  </div>
+
+  <div class="disco-card" *ngIf="currentRun">
+
+    <div class="disco-result-head">
+      <h3 class="disco-card-title">Résultat</h3>
+      <span class="bst" [class]="statusClass()">{{ statusLabel() }}</span>
+    </div>
+
+    <div class="disco-error" *ngIf="currentRun.status === PipelineStatus.FAILED">
+      <i class="fa-solid fa-triangle-exclamation"></i> {{ currentRun.error }}
+    </div>
+
+    <ng-container *ngIf="output() as out">
+
+      <p class="disco-sources-used" *ngIf="out.intake_sources?.length">
+        <i class="fa-solid fa-layer-group"></i> Sources combinées : {{ out.intake_sources.join(' · ') }}
+      </p>
+
+      <!-- AGENT : Opportunity Synthesis -->
+      <div class="disco-agent-block">
+        <h4 class="disco-section-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Agent Synthèse d'opportunités</h4>
+
+        <div class="disco-opportunity" *ngFor="let opp of out.opportunities">
+          <div class="disco-opportunity-head">
+            <strong>{{ opp.title }}</strong>
+            <span class="bst" [class]="impactClass(opp.estimated_impact)">{{ opp.estimated_impact }}</span>
+          </div>
+          <p>{{ opp.description }}</p>
+          <div class="disco-evidence" *ngIf="opp.evidence_sources?.length">
+            <i class="fa-solid fa-quote-left"></i>
+            {{ opp.evidence_sources.join(' · ') }}
+          </div>
+        </div>
+        <p class="disco-hint" *ngIf="out.opportunities.length === 0">Aucune opportunité de synthèse produite à partir des sources ci-dessous.</p>
+      </div>
+
+      <!-- AGENT : Voice of Customer -->
+      <div class="disco-agent-block">
+        <h4 class="disco-section-title"><i class="fa-solid fa-comment-dots"></i> Agent Voice of Customer ({{ out.voc_opportunities.length }})</h4>
+
+        <div class="disco-raw-item" *ngFor="let v of out.voc_opportunities">
+          <div class="disco-opportunity-head">
+            <strong>{{ v.pain }}</strong>
+          </div>
+          <p><i class="fa-solid fa-arrow-right disco-muted"></i> {{ v.desired_outcome }}</p>
+          <div class="disco-evidence" *ngIf="v.evidence_excerpt">
+            <i class="fa-solid fa-quote-left"></i> {{ v.evidence_excerpt }}
+          </div>
+        </div>
+        <p class="disco-hint" *ngIf="out.voc_opportunities.length === 0">Aucune douleur client extraite.</p>
+      </div>
+
+      <!-- AGENT : Market Insight -->
+      <div class="disco-agent-block">
+        <h4 class="disco-section-title"><i class="fa-solid fa-chart-line"></i> Agent Market Insight</h4>
+
+        <p class="disco-field-label" style="margin-top:8px">Tendances marché ({{ out.market_trends.length }})</p>
+        <div class="disco-raw-item" *ngFor="let t of out.market_trends">
+          <div class="disco-opportunity-head">
+            <span>{{ t.trend }}</span>
+            <span class="bst progress">confiance {{ t.confidence | number:'1.0-2' }}</span>
+          </div>
+          <div class="disco-evidence">
+            <i class="fa-solid fa-link"></i> {{ t.source_type }} · {{ t.source_reference }}
+          </div>
+        </div>
+        <p class="disco-hint" *ngIf="out.market_trends.length === 0">Aucune tendance identifiée.</p>
+
+        <p class="disco-field-label" style="margin-top:16px">Concurrents ({{ out.market_competitors.length }})</p>
+        <div class="disco-raw-item" *ngFor="let c of out.market_competitors">
+          <div class="disco-opportunity-head">
+            <strong>{{ c.name }}</strong>
+            <span class="bst" [class]="positioningClass(c.positioning)">{{ c.positioning }}</span>
+          </div>
+          <p>Segment : {{ c.target_segment || 'non précisé' }} · Prix : {{ c.pricing_model || 'inconnu' }}</p>
+          <div class="disco-strengths" *ngIf="c.strengths.length">
+            <i class="fa-solid fa-plus disco-muted"></i> {{ c.strengths.join(' · ') }}
+          </div>
+          <div class="disco-weaknesses" *ngIf="c.weaknesses.length">
+            <i class="fa-solid fa-minus disco-muted"></i> {{ c.weaknesses.join(' · ') }}
+          </div>
+          <div class="disco-evidence" *ngIf="c.notes">{{ c.notes }}</div>
+        </div>
+        <p class="disco-hint" *ngIf="out.market_competitors.length === 0">Aucun concurrent identifié.</p>
+      </div>
+
+      <button
+        class="btn px-3 py-2 disco-launch-btn"
+        *ngIf="canManage && currentRun.status === PipelineStatus.COMPLETED"
+        [disabled]="validating"
+        (click)="validate()">
+        <i class="fa-solid fa-spinner fa-spin me-2" *ngIf="validating"></i>
+        <i class="fa-solid fa-check me-2" *ngIf="!validating"></i>
+        Valider ces opportunités
+      </button>
+
+    </ng-container>
+
+  </div>
+
+</section>

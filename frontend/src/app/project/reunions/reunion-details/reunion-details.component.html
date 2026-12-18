@@ -1,0 +1,216 @@
+<section class="details-page" *ngIf="!loading">
+
+  <div class="details-header">
+    <button class="btn-back" (click)="goBack()">
+      <i class="fa-solid fa-arrow-left"></i> Retour aux réunions
+    </button>
+  </div>
+
+  <div *ngIf="notFound" class="empty-state">
+    <i class="fa-solid fa-circle-exclamation"></i>
+    <p>Réunion introuvable</p>
+  </div>
+
+  <ng-container *ngIf="meeting">
+
+    <!-- EN-TÊTE -->
+    <div class="meeting-card details-title-card">
+      <div class="details-title-row">
+        <div>
+          <h1>{{ meeting.title }}</h1>
+          <p class="details-sub">
+            {{ getMeetingTypeLabel(meeting.meeting_type) }} ·
+            {{ meeting.scheduled_at | date:'dd/MM/yyyy à HH:mm' }}
+          </p>
+        </div>
+        <span class="bst" [class]="getMeetingStatusColor(meeting.status)">
+          {{ getMeetingStatusLabel(meeting.status) }}
+        </span>
+      </div>
+
+      <p *ngIf="meeting.description" class="details-description">{{ meeting.description }}</p>
+      <p *ngIf="meeting.objectives" class="details-description"><strong>Objectifs :</strong> {{ meeting.objectives }}</p>
+
+      <div class="details-processing-banner" *ngIf="[MeetingStatus.TRANSCRIBING, MeetingStatus.ANALYZING].includes(meeting.status)">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        Traitement IA en cours — cette page se met à jour automatiquement...
+      </div>
+
+      <button class="btn-relaunch" *ngIf="meeting.status === MeetingStatus.FAILED" (click)="launchProcessing()">
+        <i class="fa-solid fa-rotate-right"></i> Relancer le traitement IA
+      </button>
+    </div>
+
+    <!-- RÉSUMÉ IA -->
+    <div class="meeting-card">
+      <div class="card-head">
+        <h3>Résumé IA</h3>
+        <span class="ai-badge" *ngIf="summary">
+          {{ (summary.confidence * 100) | number:'1.0-0' }}% de confiance
+        </span>
+        <span class="ai-badge" *ngIf="!summary">Non disponible</span>
+      </div>
+
+      <ng-container *ngIf="summary; else noSummary">
+        <p class="summary-text">{{ summary.executive_summary }}</p>
+
+        <div class="key-points" *ngIf="summary.key_points?.length">
+          <h5>Points clés</h5>
+          <ul><li *ngFor="let point of summary.key_points">{{ point }}</li></ul>
+        </div>
+
+        <div class="risks" *ngIf="summary.risks?.length">
+          <h5 style="color:#f87171;">⚠️ Risques identifiés</h5>
+          <ul><li *ngFor="let risk of summary.risks">{{ risk }}</li></ul>
+        </div>
+
+        <div class="questions" *ngIf="summary.open_questions?.length">
+          <h5 style="color:#60a5fa;">❓ Questions ouvertes</h5>
+          <ul><li *ngFor="let q of summary.open_questions">{{ q }}</li></ul>
+        </div>
+
+        <div class="validated-badge" *ngIf="summary.is_validated">
+          <i class="fa-solid fa-check-circle" style="color:#34d399;"></i>
+          Validé par {{ summary.validated_by_name || 'un utilisateur' }}
+        </div>
+      </ng-container>
+      <ng-template #noSummary>
+        <div class="empty-state">
+          <i class="fa-solid fa-wand-magic-sparkles"></i>
+          <p>Aucun résumé disponible</p>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- TRANSCRIPTION -->
+    <div class="meeting-card">
+      <div class="card-head">
+        <h3>Transcription</h3>
+        <span class="ai-badge green" *ngIf="transcript">
+          {{ (transcript.confidence * 100) | number:'1.0-0' }}% de précision · {{ transcript.language }}
+        </span>
+        <span class="ai-badge" *ngIf="!transcript">Non disponible</span>
+      </div>
+
+      <ng-container *ngIf="transcript; else noTranscript">
+        <div class="transcript-list" *ngIf="transcript.speaker_segments?.length">
+          <div class="transcript-line" *ngFor="let line of transcript.speaker_segments">
+            <strong>{{ line.speaker }}</strong>
+            <p>{{ line.text }}</p>
+          </div>
+        </div>
+        <p *ngIf="!transcript.speaker_segments?.length" class="summary-text">{{ transcript.cleaned_text || transcript.raw_text }}</p>
+      </ng-container>
+      <ng-template #noTranscript>
+        <div class="empty-state">
+          <i class="fa-solid fa-microphone-slash"></i>
+          <p>Aucune transcription disponible</p>
+        </div>
+      </ng-template>
+    </div>
+
+    <!-- DÉCISIONS -->
+    <div class="meeting-card">
+      <div class="card-head">
+        <h3>Décisions ({{ decisions.length }})</h3>
+      </div>
+      <ul class="decisions-list" *ngIf="decisions.length; else noDecisions">
+        <li *ngFor="let d of decisions">
+          <p>{{ d.text }}</p>
+          <div class="details-meta">
+            <span *ngIf="d.made_by"><i class="fa-solid fa-user"></i> {{ d.made_by }}</span>
+            <span *ngIf="d.rationale"><i class="fa-solid fa-comment"></i> {{ d.rationale }}</span>
+          </div>
+        </li>
+      </ul>
+      <ng-template #noDecisions>
+        <div class="empty-state"><p>Aucune décision identifiée</p></div>
+      </ng-template>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="meeting-card">
+      <div class="card-head">
+        <h3>Actions extraites ({{ actions.length }})</h3>
+      </div>
+      <ul class="actions-box" *ngIf="actions.length; else noActions">
+        <li *ngFor="let a of actions">
+          <span class="action-priority" [class]="'priority-' + a.priority">{{ a.priority_display || a.priority }}</span>
+          <strong>{{ a.title }}</strong>
+          <p>{{ a.description }}</p>
+          <div class="action-meta">
+            <span *ngIf="a.assignee_name"><i class="fa-solid fa-user"></i> {{ a.assignee_name }}</span>
+            <span *ngIf="a.due_date"><i class="fa-solid fa-calendar"></i> {{ a.due_date | date:'dd/MM/yyyy' }}</span>
+            <span class="status-badge" [class]="'status-' + a.status">{{ a.status_display || a.status }}</span>
+          </div>
+        </li>
+      </ul>
+      <ng-template #noActions>
+        <div class="empty-state"><p>Aucune action identifiée</p></div>
+      </ng-template>
+    </div>
+
+    <!-- INSIGHTS -->
+    <div class="meeting-card">
+      <div class="card-head">
+        <h3>Insights produit ({{ insights.length }})</h3>
+      </div>
+      <ul class="insights-list" *ngIf="insights.length; else noInsights">
+        <li *ngFor="let i of insights">
+          <span class="insight-category">{{ i.category_display || i.category }}</span>
+          <strong>{{ i.title }}</strong>
+          <p>{{ i.description }}</p>
+          <p class="evidence" *ngIf="i.evidence">« {{ i.evidence }} »</p>
+        </li>
+      </ul>
+      <ng-template #noInsights>
+        <div class="empty-state"><p>Aucun insight identifié</p></div>
+      </ng-template>
+    </div>
+
+    <!-- RECOMMANDATIONS -->
+    <div class="meeting-card">
+      <div class="card-head">
+        <h3>Recommandations ({{ recommendations.length }})</h3>
+      </div>
+      <ul class="recommendations-list" *ngIf="recommendations.length; else noRecos">
+        <li *ngFor="let r of recommendations">
+          <div class="reco-head">
+            <span class="reco-category">{{ r.category_display || r.category }}</span>
+            <span class="reco-priority" [class]="'priority-' + r.priority">{{ r.priority_display || r.priority }}</span>
+          </div>
+          <strong>{{ r.title }}</strong>
+          <p>{{ r.description }}</p>
+          <p class="reco-impact" *ngIf="r.impact"><strong>Impact :</strong> {{ r.impact }}</p>
+        </li>
+      </ul>
+      <ng-template #noRecos>
+        <div class="empty-state"><p>Aucune recommandation disponible</p></div>
+      </ng-template>
+    </div>
+
+    <!-- PARTICIPANTS -->
+    <div class="meeting-card">
+      <div class="card-head">
+        <h3>Participants ({{ participants.length }})</h3>
+      </div>
+      <div class="participant-list" *ngIf="participants.length; else noParticipants">
+        <div class="participant" *ngFor="let p of participants">
+          <div class="avatar">{{ p.display_name.charAt(0) }}</div>
+          <span>{{ p.display_name }}</span>
+          <span class="participant-role" *ngIf="p.role_display">{{ p.role_display }}</span>
+        </div>
+      </div>
+      <ng-template #noParticipants>
+        <div class="empty-state"><p>Aucun participant identifié</p></div>
+      </ng-template>
+    </div>
+  </ng-container>
+</section>
+
+<section class="details-page" *ngIf="loading">
+  <div class="empty-state">
+    <i class="fa-solid fa-spinner fa-spin"></i>
+    <p>Chargement des détails...</p>
+  </div>
+</section>

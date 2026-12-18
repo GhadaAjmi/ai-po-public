@@ -1,0 +1,146 @@
+<!-- ══ PRODUCT VISION + REQUIREMENTS ═════════════════════════════════════════ -->
+<section class="db-section" [class.active]="activeSection === 'vision'">
+
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Product Vision</h1>
+      <p class="section-sub">Vision produit, exigences, acteurs et risques détectés par l'IA.</p>
+    </div>
+  </div>
+
+  <div class="vision-kpis">
+    <div class="vision-kpi">
+      <span>Exigences</span>
+      <strong>{{ functionalRequirements.length }}</strong>
+      <small>Total détecté</small>
+    </div>
+
+    <div class="vision-kpi">
+      <span>Validées</span>
+      <strong>{{ approvedRequirements }}</strong>
+      <small>Approved</small>
+    </div>
+
+    <div class="vision-kpi">
+      <span>À revoir</span>
+      <strong>{{ reviewRequirements }}</strong>
+      <small>Review</small>
+    </div>
+
+    <div class="vision-kpi">
+      <span>Brouillons</span>
+      <strong>{{ draftRequirements }}</strong>
+      <small>Draft</small>
+    </div>
+  </div>
+
+  <div class="vision-tabs">
+    <button [class.active]="activeTab === 'vision'" (click)="setTab('vision')">Vision Produit</button>
+    <button [class.active]="activeTab === 'functional'" (click)="setTab('functional')">Fonctionnelles</button>
+    <button [class.active]="activeTab === 'nonfunctional'" (click)="setTab('nonfunctional')">Non Fonctionnelles</button>
+    <button [class.active]="activeTab === 'actors'" (click)="setTab('actors')">Acteurs</button>
+    <button [class.active]="activeTab === 'risks'" (click)="setTab('risks')">Risques</button>
+  </div>
+
+  <div *ngIf="activeTab === 'vision'" class="vision-layout">
+    <div class="vision-card main-vision">
+      <span class="vision-label">Produit</span>
+      <h2>{{ productVision.name }}</h2>
+      <p class="tagline">{{ productVision.tagline }}</p>
+
+      <div class="vision-block">
+        <h3>Problème</h3>
+        <p>{{ productVision.problem }}</p>
+      </div>
+
+      <div class="vision-block">
+        <h3>Solution</h3>
+        <p>{{ productVision.solution }}</p>
+      </div>
+    </div>
+
+    <div class="vision-card">
+      <h3>Utilisateurs cibles</h3>
+      <div class="chip-list">
+        <span *ngFor="let user of productVision.targetUsers">{{ user }}</span>
+      </div>
+
+      <h3 style="margin-top:18px">Valeur métier</h3>
+      <ul class="clean-list">
+        <li *ngFor="let value of productVision.businessValue">
+          <i class="fa-solid fa-circle-check"></i>
+          {{ value }}
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab === 'functional'" class="requirements-list">
+    <div class="requirement-card" *ngFor="let req of functionalRequirements">
+      <span class="req-id">{{ req.id }}</span>
+
+      <div class="req-content">
+        <div class="req-title">
+          <h3>{{ req.title }}</h3>
+          <span class="priority-tag" [ngClass]="req.priorityClass">{{ req.priority }}</span>
+        </div>
+
+        <p>{{ req.description }}</p>
+      </div>
+
+      <span class="status-pill" [ngClass]="getStatusClass(req.status)">
+        {{ req.status }}
+      </span>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab === 'nonfunctional'" class="nfr-grid">
+    <div class="vision-card" *ngFor="let nfr of nonFunctionalRequirements">
+      <div class="card-title">
+        <i class="fa-solid" [ngClass]="nfr.icon"></i>
+        <h3>{{ nfr.category }}</h3>
+      </div>
+
+      <ul class="clean-list">
+        <li *ngFor="let item of nfr.items">
+          <i class="fa-solid fa-circle-check"></i>
+          {{ item }}
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab === 'actors'" class="actors-grid">
+    <div class="actor-card" *ngFor="let actor of actors">
+      <div class="actor-icon" [style.color]="actor.color" [style.background]="actor.color + '18'">
+        <i class="fa-solid" [ngClass]="actor.icon"></i>
+      </div>
+
+      <h3 [style.color]="actor.color">{{ actor.name }}</h3>
+
+      <ul class="clean-list">
+        <li *ngFor="let action of actor.actions">
+          <i class="fa-solid fa-chevron-right"></i>
+          {{ action }}
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div *ngIf="activeTab === 'risks'" class="requirements-list">
+    <div class="risk-card" *ngFor="let risk of risks">
+      <span class="risk-id">{{ risk.id }}</span>
+
+      <div class="req-content">
+        <div class="req-title">
+          <h3>{{ risk.title }}</h3>
+          <span class="status-pill status-risk">{{ risk.impact }}</span>
+          <span class="status-pill status-draft">{{ risk.probability }}</span>
+        </div>
+
+        <p>{{ risk.mitigation }}</p>
+      </div>
+    </div>
+  </div>
+
+</section>

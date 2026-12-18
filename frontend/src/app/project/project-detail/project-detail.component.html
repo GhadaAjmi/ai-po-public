@@ -1,0 +1,463 @@
+<!-- ============================================================ -->
+<!-- PAGE : DÉTAIL DU PROJET                                       -->
+<!-- ============================================================ -->
+
+<div class="project-detail-page">
+
+  <!-- ========================================================== -->
+  <!-- EN-TÊTE DU PROJET                                          -->
+  <!-- ========================================================== -->
+  <div class="project-header">
+
+    <button class="boc btn back-btn" (click)="goBack()">
+      <i class="fa-solid fa-arrow-left me-2"></i>
+      Retour aux projets
+    </button>
+
+    <div class="project-header-content" *ngIf="!loading && project as p">
+
+      <div class="project-title-section">
+
+        <div class="project-icon">
+          <i class="fa-solid fa-diagram-project" style="color:#a78bfa;font-size:1.8rem;"></i>
+        </div>
+
+        <div class="project-info">
+          <h1 class="project-name">{{ p.name }}</h1>
+
+          <div class="project-meta">
+
+            <span class="project-status" [class]="getProjectStatusClass(p.status)">
+              {{ getProjectStatusLabel(p.status) }}
+            </span>
+
+            <span class="project-meta-item">
+              <i class="fa-regular fa-calendar me-1"></i>
+              Créé le {{ p.created_at | date:'dd/MM/yyyy' }}
+            </span>
+
+            <span class="project-meta-item" *ngIf="p.owner">
+              <i class="fa-regular fa-user me-1"></i>
+              {{ p.owner.full_name || p.owner.username }}
+            </span>
+
+            <span class="project-meta-item">
+              <i class="fa-solid fa-users me-1"></i>
+              {{ stats.members }} membre(s)
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="project-actions" *ngIf="canManage">
+        <select
+          class="status-select"
+          [ngModel]="p.status"
+          (ngModelChange)="changeStatus($event)"
+          [disabled]="changingStatus">
+          <option *ngFor="let s of statusOptions" [value]="s.value">{{ s.label }}</option>
+        </select>
+
+        <button class="boc btn danger" (click)="deleteProject()">
+          <i class="fa-solid fa-trash me-2"></i>
+          Supprimer le projet
+        </button>
+      </div>
+
+    </div>
+
+    <div *ngIf="loading" class="loading-state">
+      <i class="fa-solid fa-spinner fa-spin me-2"></i>
+      Chargement du projet...
+    </div>
+
+    <div *ngIf="error" class="err-msg">
+      <i class="fa-solid fa-circle-exclamation me-2"></i>
+      {{ error }}
+    </div>
+
+  </div>
+
+  <!-- ========================================================== -->
+  <!-- CORPS DE LA PAGE                                           -->
+  <!-- ========================================================== -->
+  <div class="project-body" *ngIf="!loading && project as p">
+
+    <!-- ======================================================== -->
+    <!-- BANNER : ÉTAT DU PROJET                                  -->
+    <!-- ======================================================== -->
+    <div class="empty-state-banner">
+
+      <div class="empty-state-content">
+
+        <div class="empty-state-icon">
+          <i class="fa-solid fa-rocket"></i>
+        </div>
+
+        <h2 class="empty-state-title">
+          Votre projet est prêt à démarrer !
+        </h2>
+
+        <p class="empty-state-description">
+          {{ p.name }} a été créé avec succès. Commencez par importer votre cahier des charges :
+          nos agents IA l'analyseront pour structurer automatiquement votre backlog.
+        </p>
+
+        <div class="empty-state-stats">
+
+          <div class="stat-item">
+            <div class="stat-value">{{ stats.documents }}</div>
+            <div class="stat-label">Documents</div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-value">{{ stats.epics }}</div>
+            <div class="stat-label">Epics</div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-value">{{ stats.stories }}</div>
+            <div class="stat-label">User Stories</div>
+          </div>
+
+          <div class="stat-item">
+            <div class="stat-value">{{ stats.members }}</div>
+            <div class="stat-label">Membres</div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- ACTIONS RAPIDES                                          -->
+    <!-- ======================================================== -->
+    <div class="quick-actions-section">
+
+      <h3 class="section-title">
+        <i class="fa-solid fa-bolt me-2" style="color:var(--pur);"></i>
+        Actions suggérées
+      </h3>
+
+      <div class="quick-actions-grid">
+
+        <div
+          *ngFor="let action of quickActions"
+          class="quick-action-card"
+          (click)="executeQuickAction(action.id)">
+
+          <div class="quick-action-icon" [style.background]="action.color">
+            <i [class]="action.icon"></i>
+          </div>
+
+          <div class="quick-action-content">
+            <h4 class="quick-action-title">{{ action.label }}</h4>
+            <p class="quick-action-desc">{{ action.description }}</p>
+          </div>
+
+          <div class="quick-action-arrow">
+            <i class="fa-solid fa-arrow-right"></i>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+   <!-- ======================================================== -->
+    <!-- PIPELINE IA — intégré directement dans l'accueil          -->
+    <!-- ======================================================== -->
+    <div id="pipeline-section" class="pipeline-embed-section">
+      <app-pipeline></app-pipeline>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- ÉQUIPE DU PROJET                                         -->
+    <!-- ======================================================== -->
+    <div class="team-section">
+
+      <div class="team-section-header">
+        <h3 class="section-title">
+          <i class="fa-solid fa-users me-2" style="color:var(--pur);"></i>
+          Équipe du projet
+        </h3>
+
+        <button class="boc btn btn-sm" (click)="openInviteMember()">
+          <i class="fa-solid fa-user-plus me-2"></i>
+          Inviter un membre
+        </button>
+      </div>
+
+      <!-- Liste des membres -->
+      <div class="team-grid" *ngIf="teamMembers.length > 0">
+
+        <div *ngFor="let member of teamMembers" class="team-member-card">
+
+          <div class="team-member-avatar" [style.background]="getRoleColor(member.role) + '22'">
+            <img *ngIf="member.user.avatar" [src]="member.user.avatar" [alt]="member.user.full_name" />
+            <span *ngIf="!member.user.avatar" [style.color]="getRoleColor(member.role)">
+              {{ getMemberInitials(member) }}
+            </span>
+          </div>
+
+          <div class="team-member-info">
+            <h4 class="team-member-name">{{ member.user.full_name || member.user.username }}</h4>
+            <span class="team-member-role" [style.color]="getRoleColor(member.role)">
+              <i [class]="getRoleIcon(member.role)" class="me-1"></i>
+              {{ getRoleLabel(member.role) }}
+            </span>
+            <span class="member-pending-badge" *ngIf="isPending(member)">
+              <i class="fa-regular fa-clock me-1"></i>
+              En attente de réponse
+            </span>
+          </div>
+
+          <button
+            class="team-member-remove"
+            *ngIf="member.role !== 'OWNER'"
+            (click)="removeMember(member, $event)"
+            [title]="isPending(member) ? 'Annuler l\'invitation' : 'Retirer du projet'">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+
+        </div>
+
+      </div>
+
+      <!-- État vide équipe -->
+      <div class="team-empty-state" *ngIf="teamMembers.length === 0">
+        <i class="fa-solid fa-user-group"></i>
+        <p>Aucun membre pour l'instant. Invitez votre équipe pour collaborer sur ce projet.</p>
+        <button class="bgrd btn" (click)="openInviteMember()">
+          <i class="fa-solid fa-user-plus me-2"></i>
+          Inviter le premier membre
+        </button>
+      </div>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- SUGGESTION DE MEMBRES PAR COMPÉTENCES (IA)               -->
+    <!-- ======================================================== -->
+    <div class="team-section suggestion-section">
+
+      <div class="team-section-header">
+        <h3 class="section-title">
+          <i class="fa-solid fa-wand-magic-sparkles me-2" style="color:var(--pur);"></i>
+          Suggestion de membres par compétences
+        </h3>
+      </div>
+
+      <p class="suggestion-hint">
+        Déclarez les compétences attendues sur ce projet ; le système classe les membres
+        de votre organisation qui ne sont pas encore sur le projet, selon leur niveau,
+        leurs années d'expérience et leurs certifications.
+      </p>
+
+      <!-- Compétences requises -->
+      <div class="required-skills-list" *ngIf="requiredSkills.length > 0">
+        <span class="required-skill-chip" *ngFor="let rs of requiredSkills">
+          {{ rs.skill.name }}
+          <small>({{ rs.min_level }} · {{ rs.priority }})</small>
+          <button (click)="removeRequiredSkill(rs.skill.id!)" title="Retirer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </span>
+      </div>
+
+      <div class="required-skill-form">
+        <select class="boc" [(ngModel)]="newRequiredSkill.skill_id">
+          <option [ngValue]="null">Choisir une compétence…</option>
+          <option *ngFor="let s of availableSkills" [ngValue]="s.id">{{ s.name }} ({{ s.category }})</option>
+        </select>
+
+        <select class="boc" [(ngModel)]="newRequiredSkill.min_level">
+          <option value="BEGINNER">Débutant min.</option>
+          <option value="INTERMEDIATE">Intermédiaire min.</option>
+          <option value="ADVANCED">Avancé min.</option>
+          <option value="EXPERT">Expert min.</option>
+        </select>
+
+        <select class="boc" [(ngModel)]="newRequiredSkill.priority">
+          <option value="LOW">Priorité basse</option>
+          <option value="MEDIUM">Priorité moyenne</option>
+          <option value="HIGH">Priorité haute</option>
+          <option value="CRITICAL">Priorité critique</option>
+        </select>
+
+        <button class="boc btn btn-sm" (click)="addRequiredSkill()">
+          <i class="fa-solid fa-plus me-1"></i>
+          Ajouter
+        </button>
+      </div>
+
+      <button
+        class="bgrd btn"
+        style="margin-top: 12px;"
+        [disabled]="requiredSkills.length === 0 || suggestionsLoading"
+        (click)="loadSuggestions()">
+        <i class="fa-solid fa-magnifying-glass me-2"></i>
+        {{ suggestionsLoading ? 'Calcul en cours…' : 'Suggérer des membres' }}
+      </button>
+
+      <!-- Résultats -->
+      <div class="suggestion-grid" *ngIf="suggestions.length > 0">
+        <div class="suggestion-card" *ngFor="let s of suggestions">
+
+          <div class="suggestion-card-header">
+            <h4>{{ s.user.full_name || s.user.username }}</h4>
+            <span class="suggestion-score">{{ s.score }} pts · {{ s.coverage * 100 | number:'1.0-0' }}% couverture</span>
+          </div>
+
+          <div class="suggestion-skills matched" *ngIf="s.matched_skills.length > 0">
+            <span *ngFor="let m of s.matched_skills" class="skill-pill matched">
+              <i class="fa-solid fa-check me-1"></i>
+              {{ m.skill }} ({{ m.level }}{{ m.certified ? ', certifié' : '' }})
+            </span>
+          </div>
+
+          <div class="suggestion-skills missing" *ngIf="s.missing_skills.length > 0">
+            <span *ngFor="let m of s.missing_skills" class="skill-pill missing">
+              <i class="fa-solid fa-xmark me-1"></i>
+              {{ m.skill }} ({{ m.min_level }} requis)
+            </span>
+          </div>
+
+          <button class="boc btn btn-sm" (click)="inviteSuggested(s)">
+            <i class="fa-solid fa-paper-plane me-2"></i>
+            Inviter
+          </button>
+
+        </div>
+      </div>
+
+      <div class="suggestion-empty" *ngIf="!suggestionsLoading && requiredSkills.length > 0 && suggestions.length === 0">
+        <p>Cliquez sur « Suggérer des membres » pour voir les candidats classés.</p>
+      </div>
+
+    </div>
+    <!-- ======================================================== -->
+    <!-- ATELIERS IA PAR PHASE                                    -->
+    <!-- ======================================================== -->
+    <div class="agents-section">
+
+      <h3 class="section-title">
+        <i class="fa-solid fa-robot me-2" style="color:var(--pur);"></i>
+        Ateliers IA par phase
+      </h3>
+
+      <div class="agents-grid">
+
+        <div
+          *ngFor="let phase of phaseLinks"
+          class="agent-card"
+          (click)="goToPhase(phase.route)">
+
+          <div class="agent-card-icon" [style.background]="phase.color + '22'">
+            <i [class]="phase.icon" [style.color]="phase.color"></i>
+          </div>
+
+          <div class="agent-card-content">
+            <h4 class="agent-card-title">{{ phase.name }}</h4>
+            <p class="agent-card-desc">{{ phase.description }}</p>
+          </div>
+
+          <div class="agent-card-action">
+            <button class="boc btn btn-sm" (click)="$event.stopPropagation(); goToPhase(phase.route)">
+              <i class="fa-solid fa-arrow-right me-1"></i>
+              Ouvrir
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- GUIDE DE DÉMARRAGE DÉTAILLÉ                              -->
+    <!-- ======================================================== -->
+    <div class="guide-section">
+
+      <h3 class="section-title">
+        <i class="fa-regular fa-compass me-2" style="color:var(--pur);"></i>
+        Guide de démarrage
+      </h3>
+
+      <div class="guide-steps">
+
+        <div
+          *ngFor="let step of guideSteps"
+          class="guide-step"
+          [class.completed]="step.done">
+
+          <div class="step-number">
+            <span *ngIf="!step.done">{{ step.step }}</span>
+            <i *ngIf="step.done" class="fa-solid fa-check"></i>
+          </div>
+
+          <div class="step-content">
+            <h4 class="step-title">
+              <i [class]="step.icon" class="me-2"></i>
+              {{ step.title }}
+              <span *ngIf="step.done" class="step-badge">Terminé</span>
+            </h4>
+            <p class="step-desc">{{ step.description }}</p>
+          </div>
+
+          <div class="step-status">
+            <i
+              *ngIf="step.done"
+              class="fa-solid fa-circle-check"
+              style="color:#10b981;font-size:1.4rem;">
+            </i>
+            <i
+              *ngIf="!step.done"
+              class="fa-regular fa-circle"
+              style="color:var(--tx3);font-size:1.4rem;">
+            </i>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- SECTION : BACKLOG - LIEN DIRECT                         -->
+    <!-- ======================================================== -->
+    <div class="backlog-cta-section">
+
+      <div class="backlog-cta-card">
+
+        <div class="backlog-cta-content">
+
+          <div class="backlog-cta-icon">
+            <i class="fa-solid fa-list-check"></i>
+          </div>
+
+          <div class="backlog-cta-text">
+            <h4>Accéder au backlog</h4>
+            <p>Visualisez et gérez tous les éléments de votre backlog une fois générés.</p>
+          </div>
+
+          <button class="bgrd btn backlog-cta-btn" (click)="goToBacklog()">
+            <i class="fa-solid fa-arrow-right me-2"></i>
+            Voir le backlog
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

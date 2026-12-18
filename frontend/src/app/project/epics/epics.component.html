@@ -1,0 +1,110 @@
+<!-- ══ EPICS ═════════════════════════════════════ -->
+<section class="db-section" [class.active]="activeSection === 'epics'">
+
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Epics</h1>
+      <p class="section-sub">Epics produit et progression générée par l'IA.</p>
+    </div>
+
+    <button
+      class="bgrd btn px-3 py-2"
+      style="font-size:.85rem"
+      (click)="generateEpic()"
+    >
+      <i class="fa-solid fa-wand-magic-sparkles me-2"></i>
+      Générer un Epic
+    </button>
+  </div>
+
+  <div class="epic-kpis">
+    <div class="epic-kpi">
+      <span>Total Epics</span>
+      <strong>{{ epics.length }}</strong>
+      <small>{{ approvedEpics }} validés</small>
+    </div>
+
+    <div class="epic-kpi">
+      <span>User Stories</span>
+      <strong>{{ totalStories }}</strong>
+      <small>Stories estimées</small>
+    </div>
+
+    <div class="epic-kpi">
+      <span>Progression</span>
+      <strong>{{ averageProgress }}%</strong>
+      <small>Moyenne globale</small>
+    </div>
+  </div>
+
+  <div class="epic-toolbar">
+    <div class="epic-search">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input
+        type="text"
+        placeholder="Rechercher un epic..."
+        [(ngModel)]="searchTerm"
+      >
+    </div>
+
+    <select [(ngModel)]="selectedStatus">
+      <option value="All">Tous les statuts</option>
+      <option value="Approved">Approved</option>
+      <option value="Review">Review</option>
+      <option value="Draft">Draft</option>
+    </select>
+  </div>
+
+  <div class="epic-grid">
+    <div class="epic-card" *ngFor="let epic of filteredEpics">
+      <div class="epic-card-top">
+        <div class="epic-icon" [style.background]="epic.color + '18'" [style.color]="epic.color">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+
+        <div class="epic-main">
+          <div class="epic-id">{{ epic.id }}</div>
+          <h3>{{ epic.title }}</h3>
+        </div>
+
+        <span class="bst" [class]="epic.statusClass">{{ epic.status }}</span>
+      </div>
+
+      <p class="epic-desc">{{ epic.description }}</p>
+
+      <div class="epic-meta">
+        <span class="priority-tag" [ngClass]="epic.priorityClass">
+          {{ epic.priority }}
+        </span>
+      </div>
+
+      <div class="epic-progress">
+        <div class="progress-top">
+          <span>Progression</span>
+          <strong>{{ epic.progress }}%</strong>
+        </div>
+
+        <div class="progress-bar">
+          <div [style.width.%]="epic.progress" [style.background]="epic.color"></div>
+        </div>
+      </div>
+
+      <div class="epic-stats">
+        <div>
+          <strong>{{ epic.stories }}</strong>
+          <span>Stories</span>
+        </div>
+
+        <div>
+          <strong>{{ epic.value }}</strong>
+          <span>Value</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="filteredEpics.length === 0" class="empty-epics">
+    Aucun epic trouvé.
+  </div>
+
+</section>

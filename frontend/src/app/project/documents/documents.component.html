@@ -1,0 +1,103 @@
+<section class="db-section" [class.active]="activeSection === 'documents'">
+
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Document Center</h1>
+      <p class="section-sub">RAG Pipeline · ChromaDB · documents indexés pour la mémoire projet.</p>
+    </div>
+
+    <label class="bgrd btn px-3 py-2" style="font-size:.85rem;cursor:pointer">
+      <i class="fa-solid fa-upload me-2"></i>
+      Upload Document
+      <input type="file" hidden multiple (change)="uploadDocument($event)">
+    </label>
+  </div>
+
+  <div class="doc-stats" *ngIf="stats">
+    <div class="doc-stat">
+      <div class="kpi-icon" style="background:rgba(124,119,255,.12)">
+        <i class="fa-solid fa-database" style="color:#7c77ff"></i>
+      </div>
+      <div><strong>{{ stats.total_documents }}</strong><span>Total Documents</span></div>
+    </div>
+    <div class="doc-stat">
+      <div class="kpi-icon" style="background:rgba(34,211,238,.12)">
+        <i class="fa-solid fa-hashtag" style="color:#22d3ee"></i>
+      </div>
+      <div><strong>{{ stats.total_chunks }}</strong><span>Chunks Indexed</span></div>
+    </div>
+  </div>
+
+  <div class="doc-table-card">
+    <div class="doc-table-header">
+      <h3>Documents</h3>
+      <div class="doc-search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" placeholder="Search..." [(ngModel)]="searchTerm">
+      </div>
+    </div>
+
+    <table class="db-table">
+      <thead>
+        <tr>
+          <th>Document</th>
+          <th>Type</th>
+          <th>Chunks</th>
+          <th>Status</th>
+          <th>Size</th>
+          <th>Date</th>
+          <th></th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let doc of filteredDocs">
+          <td>
+            <div class="doc-name">
+              <div class="doc-icon"><i [class]="getDocumentIcon(doc.document_type)"></i></div>
+              <span>{{ doc.title }}</span>
+            </div>
+          </td>
+
+          <td><span class="doc-type">{{ doc.document_type }}</span></td>
+
+          <td style="font-family:monospace;color:var(--tx3)">{{ doc.chunks_count }}</td>
+
+          <td>
+            <span class="bst" [class]="documentService.getStatusClass(doc.status)">
+              {{ documentService.getStatusLabel(doc.status) }}
+            </span>
+          </td>
+
+          <td style="font-family:monospace;color:var(--tx3)">
+            {{ documentService.formatFileSize(doc.file_size_bytes) }}
+          </td>
+
+          <td style="color:var(--tx3)">{{ doc.created_at | date:'yyyy-MM-dd' }}</td>
+
+          <td>
+            <div class="doc-actions">
+              <button (click)="viewDocument(doc)" title="Voir le document">
+                <i class="fa-solid fa-eye"></i>
+              </button>
+              <button (click)="inspectDocument(doc)" title="Inspecter">
+                <i class="fa-solid fa-file-magnifying-glass"></i>
+              </button>
+              <button *ngIf="doc.status === 'FAILED'" (click)="reindexDocument(doc)" title="Relancer l'indexation">
+                <i class="fa-solid fa-rotate-right"></i>
+              </button>
+              <button class="danger" (click)="deleteDocument(doc.id)" title="Supprimer">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+
+        <tr *ngIf="filteredDocs.length === 0">
+          <td colspan="7" class="empty-docs">Aucun document trouvé.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</section>

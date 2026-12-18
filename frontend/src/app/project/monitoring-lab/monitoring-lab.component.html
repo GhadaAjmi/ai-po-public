@@ -1,0 +1,181 @@
+<section class="db-section active">
+
+  <div class="section-header">
+    <div>
+      <h1 class="section-title">Monitoring</h1>
+      <p class="section-sub">KPIs réels, estimation d'adoption et risques post-livraison — dernière phase du cycle.</p>
+    </div>
+  </div>
+
+  <div class="mon-card" *ngIf="!deliveryValidated">
+    <p class="mon-hint">
+      <i class="fa-solid fa-triangle-exclamation"></i>
+      Aucune run Delivery validée pour ce projet. Lance et valide Delivery avant de pouvoir lancer Monitoring.
+    </p>
+  </div>
+
+  <div class="mon-card" *ngIf="deliveryValidated">
+
+    <h3 class="mon-card-title">Contexte additionnel (optionnel)</h3>
+
+    <div class="mon-source-block">
+      <label class="mon-field-label"><i class="fa-solid fa-keyboard"></i> Prompt</label>
+      <textarea
+        class="mon-textarea"
+        rows="4"
+        placeholder="Signal terrain, retour client, contexte de lancement..."
+        [(ngModel)]="promptText"></textarea>
+    </div>
+
+    <div class="mon-source-block">
+      <label class="mon-field-label"><i class="fa-solid fa-file-lines"></i> Cahier(s) des charges</label>
+
+      <div class="mon-checklist" *ngIf="documents.length > 0">
+        <label class="mon-check-item" *ngFor="let doc of documents">
+          <input
+            type="checkbox"
+            [checked]="selectedDocumentIds.has(doc.id)"
+            (change)="toggleDocument(doc.id)">
+          <span>{{ doc.title }}</span>
+        </label>
+      </div>
+      <p class="mon-hint" *ngIf="documents.length === 0">Aucun document indexé pour ce projet.</p>
+
+      <label class="mon-upload-btn">
+        <i class="fa-solid fa-upload me-2"></i>
+        {{ uploading ? 'Envoi en cours...' : 'Déposer un nouveau document ici' }}
+        <input type="file" hidden [disabled]="uploading" (change)="onFileSelected($event)">
+      </label>
+    </div>
+
+    <div class="mon-source-block">
+      <label class="mon-field-label"><i class="fa-solid fa-microphone-lines"></i> Réunion(s) déjà analysée(s)</label>
+
+      <div class="mon-checklist" *ngIf="meetings.length > 0">
+        <label class="mon-check-item" *ngFor="let m of meetings">
+          <input
+            type="checkbox"
+            [checked]="selectedMeetingIds.has(m.id)"
+            (change)="toggleMeeting(m.id)">
+          <span>{{ m.title }}</span>
+        </label>
+      </div>
+      <p class="mon-hint" *ngIf="meetings.length === 0">Aucune réunion terminée n'est disponible pour ce projet.</p>
+    </div>
+
+    <button
+      *ngIf="canManage"
+      class="bgrd btn px-3 py-2 mon-launch-btn"
+      [disabled]="!canLaunch()"
+      (click)="launch()">
+      <i class="fa-solid fa-spinner fa-spin me-2" *ngIf="launching"></i>
+      <i class="fa-solid fa-play me-2" *ngIf="!launching"></i>
+      Lancer Monitoring
+    </button>
+  </div>
+
+  <div class="mon-card" *ngIf="currentRun">
+
+    <div class="mon-result-head">
+      <h3 class="mon-card-title">Résultat</h3>
+      <span class="bst" [class]="statusClass()">{{ statusLabel() }}</span>
+    </div>
+
+    <div class="mon-error" *ngIf="currentRun.status === PipelineStatus.FAILED">
+      <i class="fa-solid fa-triangle-exclamation"></i> {{ currentRun.error }}
+    </div>
+
+    <ng-container *ngIf="output() as out">
+
+      <p class="mon-sources-used" *ngIf="out.intake_sources?.length">
+        <i class="fa-solid fa-layer-group"></i> Sources combinées : {{ out.intake_sources.join(' · ') }}
+      </p>
+
+      <!-- AGENT : KPI -->
+      <div class="mon-agent-block">
+        <h4 class="mon-section-title"><i class="fa-solid fa-gauge-high"></i> Agent KPI ({{ out.kpis.length }})</h4>
+
+        <div class="mon-kpi-grid">
+          <div class="mon-kpi" *ngFor="let kpi of out.kpis">
+            <span>{{ kpi.name }}</span>
+            <strong>{{ kpi.value }}</strong>
+            <small>{{ kpi.trend }}</small>
+          </div>
+        </div>
+        <p class="mon-hint" *ngIf="out.kpis.length === 0">Aucun KPI généré.</p>
+
+        <div class="mon-real-metrics" *ngIf="out.real_metrics as m">
+          <span>{{ m.done_stories }} / {{ m.total_stories }} stories terminées ({{ m.completion_rate_pct }}%)</span>
+          <span>Vélocité moyenne : {{ m.average_velocity }} pts/sprint</span>
+        </div>
+      </div>
+
+      <!-- AGENT : Adoption -->
+      <div class="mon-agent-block">
+        <h4 class="mon-section-title"><i class="fa-solid fa-chart-line"></i> Agent Adoption</h4>
+        <p class="mon-adoption-disclaimer">
+          <i class="fa-solid fa-circle-info"></i>
+          Estimation qualitative — aucune donnée d'usage réelle n'est disponible dans cette application.
+        </p>
+
+        <div class="mon-feedback-list" *ngIf="out.real_feedback as fb">
+          <div class="mon-feedback-item" *ngFor="let f of fb.feedback_insights">
+            <span class="mon-feedback-tag">FEEDBACK réel</span>
+            <span>{{ f.title }} — {{ f.description }}</span>
+          </div>
+          <div class="mon-feedback-item" *ngFor="let r of fb.review_retro_meetings">
+            <span class="mon-feedback-tag">{{ r.meeting_type === 'SPRINT_REVIEW' ? 'REVIEW réel' : 'RETRO réel' }}</span>
+            <span>{{ r.summary }}</span>
+          </div>
+        </div>
+
+        <div class="mon-adoption-estimate">{{ out.adoption_rate_estimate }}</div>
+
+        <div class="mon-list-block" *ngIf="out.adoption_blockers?.length">
+          <span class="mon-list-title">Freins à l'adoption</span>
+          <ul>
+            <li *ngFor="let b of out.adoption_blockers">{{ b }}</li>
+          </ul>
+        </div>
+
+        <div class="mon-list-block" *ngIf="out.adoption_recommendations?.length">
+          <span class="mon-list-title">Recommandations</span>
+          <ul>
+            <li *ngFor="let r of out.adoption_recommendations">{{ r }}</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- AGENT : Risk Monitoring -->
+      <div class="mon-agent-block">
+        <h4 class="mon-section-title"><i class="fa-solid fa-triangle-exclamation"></i> Agent Risk Monitoring ({{ out.risks.length }})</h4>
+
+        <div class="mon-risk" *ngFor="let risk of out.risks">
+          <div class="mon-risk-head">
+            <strong>{{ risk.title }}</strong>
+            <span class="mon-category">{{ risk.category }}</span>
+          </div>
+          <div class="mon-risk-badges">
+            <span class="bst" [class]="riskClass(risk.impact)">Impact {{ risk.impact }}</span>
+            <span class="bst" [class]="riskClass(risk.probability)">Proba {{ risk.probability }}</span>
+          </div>
+          <p>{{ risk.mitigation }}</p>
+        </div>
+        <p class="mon-hint" *ngIf="out.risks.length === 0">Aucun risque identifié.</p>
+      </div>
+
+      <button
+        class="btn px-3 py-2 mon-launch-btn"
+        *ngIf="canManage && currentRun.status === PipelineStatus.COMPLETED"
+        [disabled]="validating"
+        (click)="validate()">
+        <i class="fa-solid fa-spinner fa-spin me-2" *ngIf="validating"></i>
+        <i class="fa-solid fa-check me-2" *ngIf="!validating"></i>
+        Valider
+      </button>
+
+    </ng-container>
+
+  </div>
+
+</section>

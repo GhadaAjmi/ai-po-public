@@ -1,0 +1,214 @@
+<aside class="db-sidebar" id="dbSidebar">
+
+  <!-- Logo / Project context -->
+  <div class="db-logo">
+    <div class="logo-i">
+      <i class="fa-solid fa-brain"></i>
+    </div>
+
+    <div style="min-width:0">
+      <span class="logo-txt">AI Product Owner</span>
+      <div style="font-size:.72rem;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">
+        {{ selectedProject?.name || 'Projet sélectionné' }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Project status -->
+  <div class="db-plan-badge" style="margin-bottom:14px">
+    <div class="plan-info">
+      <span class="plan-label">Projet actif</span>
+      <span class="plan-name">{{ selectedProject?.status || 'En cours' }}</span>
+    </div>
+    <span class="plan-dot"></span>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="db-nav">
+
+    <button class="db-nl"
+            [class.active]="activeSection === 'project-home'"
+            [routerLink]="['/project', selectedProject?.id, 'details']">
+      <i class="fa-solid fa-house"></i>
+      <span>Accueil</span>
+    </button>
+
+    <button class="db-nl"
+            [class.active]="activeSection === 'project-dashboard'"
+            [routerLink]="['/project', selectedProject?.id, 'dashboard']">
+      <i class="fa-solid fa-gauge-high"></i>
+      <span>Dashboard</span>
+    </button>
+
+    <div class="db-nav-section db-nav-section-launch">
+      <span>Discovery</span>
+      <button class="db-launch-icon"
+              [class.active]="activeSection === 'discovery-lab'"
+              [routerLink]="['/project', selectedProject?.id, 'discovery-lab']"
+              title="Lancer Discovery">
+        <i class="fa-solid fa-play"></i>
+      </button>
+    </div>
+
+    <button class="db-nl"
+            [class.active]="activeSection === 'discovery-overview'"
+            [routerLink]="['/project', selectedProject?.id, 'discovery-overview']">
+      <i class="fa-solid fa-compass"></i>
+      <span>Résultats Discovery</span>
+    </button>
+
+    <div class="db-nav-section db-nav-section-launch">
+      <span>Requirements</span>
+      <button class="db-launch-icon"
+              [class.active]="activeSection === 'requirements-lab'"
+              [routerLink]="['/project', selectedProject?.id, 'requirements-lab']"
+              title="Lancer Requirements">
+        <i class="fa-solid fa-play"></i>
+      </button>
+    </div>
+
+    <button class="db-nl"
+            [class.active]="activeSection === 'product-vision'"
+            [routerLink]="['/project', selectedProject?.id, 'vision']">
+      <i class="fa-solid fa-bullseye"></i>
+      <span>Vision produit</span>
+    </button>
+
+    <button class="db-nl"
+            [class.active]="activeSection === 'epics'"
+            [routerLink]="['/project', selectedProject?.id, 'epics']">
+      <i class="fa-solid fa-layer-group"></i>
+      <span>Epics</span>
+    </button>
+
+    <div class="db-nav-section db-nav-section-launch">
+      <span>Backlog</span>
+      <button class="db-launch-icon"
+              [class.active]="activeSection === 'backlog-lab'"
+              [routerLink]="['/project', selectedProject?.id, 'backlog-lab']"
+              title="Lancer Backlog">
+        <i class="fa-solid fa-play"></i>
+      </button>
+    </div>
+
+    <button class="db-nl"
+            [class.active]="activeSection === 'project-backlog'"
+            [routerLink]="['/project', selectedProject?.id, 'backlog']">
+      <i class="fa-solid fa-list-check"></i>
+      <span>Backlog</span>
+      <span class="db-badge">{{ selectedProject?.epics_count }}</span>
+    </button>
+
+    <button class="db-nl"
+            [class.active]="activeSection === 'backlog-board'"
+            [routerLink]="['/project', selectedProject?.id, 'backlog-board']">
+      <i class="fa-solid fa-table-columns"></i>
+      <span>Tableau Backlog</span>
+    </button>
+
+    <div class="db-nav-section db-nav-section-launch">
+      <span>Delivery</span>
+      <button class="db-launch-icon"
+              [class.active]="activeSection === 'delivery-lab'"
+              [routerLink]="['/project', selectedProject?.id, 'delivery-lab']"
+              title="Lancer Delivery">
+        <i class="fa-solid fa-play"></i>
+      </button>
+    </div>
+
+    <button class="db-nl"
+            [class.active]="activeSection === 'sprint-board'"
+            [routerLink]="['/project', selectedProject?.id, 'sprint-board']">
+      <i class="fa-solid fa-table-columns"></i>
+      <span>Sprint Board</span>
+    </button>
+
+    <button class="db-nl"
+            [class.active]="activeSection === 'sprint-distribution'"
+            [routerLink]="['/project', selectedProject?.id, 'sprint-distribution']">
+      <i class="fa-solid fa-chart-column"></i>
+      <span>Répartition par sprint</span>
+    </button>
+
+    <button class="db-nl"
+            [class.active]="activeSection === 'delivery-gantt'"
+            [routerLink]="['/project', selectedProject?.id, 'delivery-gantt']">
+      <i class="fa-solid fa-bars-staggered"></i>
+      <span>Diagramme de Gantt</span>
+    </button>
+
+    <button class="db-nl"
+            [class.active]="activeSection === 'delivery-uat'"
+            [routerLink]="['/project', selectedProject?.id, 'delivery-uat']">
+      <i class="fa-solid fa-vial"></i>
+      <span>Tests UAT</span>
+    </button>
+
+    <div class="db-nav-section db-nav-section-launch">
+      <span>Monitoring</span>
+      <button class="db-launch-icon"
+              [class.active]="activeSection === 'monitoring-lab'"
+              [routerLink]="['/project', selectedProject?.id, 'monitoring-lab']"
+              title="Lancer Monitoring">
+        <i class="fa-solid fa-play"></i>
+      </button>
+    </div>
+
+    <button class="db-nl"
+            [class.active]="activeSection === 'monitoring'"
+            [routerLink]="['/project', selectedProject?.id, 'dashboard']">
+      <i class="fa-solid fa-chart-line"></i>
+      <span>Suivi projet</span>
+    </button>
+
+    <button class="db-nl"
+            [class.active]="activeSection === 'monitoring-dashboard'"
+            [routerLink]="['/project', selectedProject?.id, 'monitoring-dashboard']">
+      <i class="fa-solid fa-magnifying-glass-chart"></i>
+      <span>Résultats Monitoring</span>
+    </button>
+
+    <div class="db-nav-section">Outils IA</div>
+
+    <button class="db-nl"
+            [class.active]="activeSection === 'project-chat'"
+            [routerLink]="['/project', selectedProject?.id, 'chat']">
+      <i class="fa-regular fa-comments"></i>
+      <span>Chat projet</span>
+      <span class="db-badge live">Live</span>
+    </button>
+
+    <button class="db-nl"
+            [class.active]="activeSection === 'voice-assistant'"
+            [routerLink]="['/project', selectedProject?.id, 'reunions']">
+      <i class="fa-solid fa-microphone-lines"></i>
+      <span>Assistant voice</span>
+    </button>
+
+    <button class="db-nl"
+            [class.active]="activeSection === 'project-memory'"
+            [routerLink]="['/project', selectedProject?.id, 'memory']">
+      <i class="fa-solid fa-database"></i>
+      <span>Mémoire RAG</span>
+    </button>
+
+    <button class="db-nl"
+            [routerLink]="['/project', selectedProject?.id, 'documents']"
+            routerLinkActive="active">
+      <i class="fa-solid fa-file-lines"></i>
+      <span>Documents</span>
+    </button>
+
+  </nav>
+
+  <!-- Bottom actions -->
+  <div class="db-bottom">
+
+    <button class="db-nl" routerLink="/dashboard">
+      <i class="fa-solid fa-arrow-left"></i>
+      <span>Retour projets</span>
+    </button>
+
+  </div>
+
+</aside>
